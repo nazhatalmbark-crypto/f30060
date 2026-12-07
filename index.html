@@ -2603,139 +2603,6 @@
       openSection('sec-receipt-invoice');
     }
 
-    function renderCustomerDetailView() {
-      const a = acc();
-      if (!a) return;
-      const c = a.customers.find(x => x.id === selectedCustomerId) || a.customers[0];
-      const detailCard = document.getElementById('customer-detail-card');
-      const histList = document.getElementById('customer-history-list');
-
-      if (!c) {
-        if (detailCard) detailCard.innerHTML = 'اختر عميلاً من قائمة العملاء.';
-        if (histList) histList.innerHTML = '';
-        return;
-      }
-
-      selectedCustomerId = c.id;
-      const debt = Number(c.debt || 0);
-      const debtHtml = debt > 0
-        ? `<strong style="color:#dc2626;">${money(debt)} د.ع (عليه دين)</strong>`
-        : debt < 0
-          ? `<strong style="color:#16a34a;">${money(Math.abs(debt))} د.ع (له رصيد)</strong>`
-          : `<strong style="color:#16a34a;">0 د.ع (مصفر)</strong>`;
-
-      if (detailCard) {
-        detailCard.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="margin:0; font-size:16px;">${c.name}</h3>
-            <span class="badge-qty">${arabicDayName()} • ${todayISO()}</span>
-          </div>
-          <div class="info-kv"><span>رقم الهاتف:</span><strong>${c.phone || '-'}</strong></div>
-          <div class="info-kv"><span>الموقع:</span><strong>${c.location || '-'}</strong></div>
-          <div class="info-kv"><span>أقرب شارع:</span><strong>${c.nearestStreet || '-'}</strong></div>
-          <div class="info-kv"><span>الحساب الحالي:</span>${debtHtml}</div>
-        `;
-      }
-
-      const custVouchers = a.finance.filter(f => f.customerId === c.id || (f.note || '').includes(c.name));
-      const custInvoices = a.invoices.filter(i => i.customer === c.name);
-
-      const combined = [
-        ...custVouchers.map(v => ({
-          kind: 'voucher',
-          id: v.id,
-          title: 'سند قبض #' + (v.receiptNumber || ''),
-          sub: `${v.dayName || arabicDayName()} ${v.date} ${v.qtyText ? '• ' + v.qtyText : ''}`,
-          amount: v.amount
-        })),
-        ...custInvoices.map(inv => ({
-          kind: 'invoice',
-          id: inv.id,
-          title: 'فاتورة بيع #' + inv.id,
-          sub: `${inv.dayName || ''} ${inv.date} • واصل: ${money(inv.paid)}`,
-          amount: inv.total
-        }))
-      ];
-
-      if (histList) {
-        if (!combined.length) {
-          histList.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">لا توجد سندات أو فواتير سابقة لهذا العميل.</div>';
-        } else {
-          histList.innerHTML = combined.map(item => `
-            <div class="entity-card" onclick="${item.kind === 'voucher' ? `openReceiptInvoice('${item.id}')` : `selectInvoice(${item.id}); openSection('sec-invoices');`}">
-              <div>
-                <div style="font-weight:800; font-size:13px;">${item.title}</div>
-                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${item.sub}</div>
-              </div>
-              <strong style="color:${item.kind === 'voucher' ? '#16a34a' : 'var(--primary-dark)'};">${money(item.amount)} د.ع</strong>
-            </div>
-          `).join('');
-        }
-      }
-    }
-
-    function renderReceiptInvoiceView() {
-      const a = acc();
-      const sheet = document.getElementById('receipt-invoice-sheet');
-      if (!a || !sheet) return;
-
-      const deposits = a.finance.filter(f => f.type === 'deposit');
-      const v = deposits.find(x => x.id === selectedReceiptVoucherId) || deposits[0];
-
-      if (!v) {
-        sheet.innerHTML = '<div style="text-align:center; color:var(--text-muted);">لا يوجد سند قبض صادر لعرض فاتورته.</div>';
-        return;
-      }
-
-      const custObj = a.customers.find(c => c.id === v.customerId || c.name === v.customerName);
-      const currentDebt = custObj ? Number(custObj.debt || 0) : Number(v.newDebt || 0);
-
-      sheet.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1.5px solid var(--border); padding-bottom:10px; gap:8px;">
-          <div>
-            <strong style="font-size:15px; color:var(--primary-dark);">فاتورة سند قبض #${v.receiptNumber || ''}</strong>
-            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">الجهة: ${a.owner}</div>
-          </div>
-          <div style="text-align:left; font-size:11.5px; color:var(--text-muted);">
-            <div><strong>اليوم:</strong> ${v.dayName || arabicDayName()}</div>
-            <div><strong>التاريخ:</strong> ${v.date}</div>
-            ${v.timeText ? `<div><strong>الوقت:</strong> ${v.timeText}</div>` : ''}
-          </div>
-        </div>
-
-        <div style="margin-top:10px; background:var(--bg-muted); border-radius:12px; padding:10px 12px; font-size:12px;">
-          <div style="font-weight:800; margin-bottom:6px; color:var(--primary-dark);">معلومات العميل</div>
-          <div class="info-kv"><span>الاسم:</span><strong>${v.customerName || '-'}</strong></div>
-          <div class="info-kv"><span>الهاتف:</span><strong>${v.customerPhone || '-'}</strong></div>
-          <div class="info-kv"><span>الموقع:</span><strong>${v.customerLocation || '-'}</strong></div>
-          <div class="info-kv"><span>أقرب شارع:</span><strong>${v.customerStreet || '-'}</strong></div>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>البيان / التفاصيل</th>
-              <th>الكمية</th>
-              <th>المبلغ المقبوض</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>${v.note || 'سند قبض'}</td>
-              <td>${v.qtyText || '-'}</td>
-              <td><strong>${money(v.amount)} د.ع</strong></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div style="margin-top:12px; font-size:12.5px; line-height:1.9;">
-          <div>المبلغ المقبوض: <strong style="color:#16a34a;">${money(v.amount)} د.ع</strong></div>
-          ${v.prevDebt ? `<div>الحساب السابق: <strong>${money(v.prevDebt)} د.ع</strong></div>` : ''}
-          <div>الحساب المتبقي للعميل: <strong>${money(currentDebt)} د.ع</strong></div>
-        </div>
-      `;
-    }
-
     function addSupplierItem() {
       const a = acc();
       if (!a) return;
@@ -3198,94 +3065,6 @@
       `;
     }
 
-    function addSupplierItem() {
-      const a = acc();
-      if (!a) return;
-      const name = (document.getElementById('supp-name-in').value || '').trim();
-      const note = (document.getElementById('supp-note-in').value || '').trim() || '-';
-      if (!name) return;
-      a.suppliers.push({ id: 'su_' + Date.now(), name, note });
-      document.getElementById('supp-name-in').value = '';
-      document.getElementById('supp-note-in').value = '';
-      persist();
-      renderAll();
-    }
-
-    function setInvoiceSetting(key, val) {
-      const a = acc();
-      if (!a) return;
-      a.invoiceSettings[key] = val;
-      persist();
-      renderInvoiceSettingsView();
-      renderCartView();
-    }
-
-    function toggleInvoiceBool(key) {
-      const a = acc();
-      if (!a) return;
-      a.invoiceSettings[key] = !a.invoiceSettings[key];
-      persist();
-      renderInvoiceSettingsView();
-      renderCartView();
-    }
-
-    function selectInvoice(id) {
-      const a = acc();
-      if (!a) return;
-      a.selectedInvoiceId = id;
-      persist();
-      renderInvoicesView();
-    }
-
-    function downloadBackupFile() {
-      const a = acc();
-      if (!a) return;
-      const payload = {
-        app: 'pos_local_backup',
-        exportedAt: new Date().toISOString(),
-        accountName: appState.currentUser,
-        data: a
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'pos-backup-' + (appState.currentUser || 'account') + '-' + todayISO() + '.json';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      document.getElementById('backup-msg').textContent = 'تم تنزيل ملف النسخة الاحتياطية بنجاح.';
-    }
-
-    function restoreBackupFile(event) {
-      const file = event.target.files && event.target.files[0];
-      const msg = document.getElementById('backup-msg');
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const restored = parsed && parsed.data ? parsed.data : parsed;
-          if (!restored || typeof restored !== 'object') throw new Error('invalid');
-          appState.accounts[appState.currentUser] = {
-            ...defaultAccount(appState.currentUser),
-            ...restored,
-            owner: appState.currentUser
-          };
-          persist();
-          msg.style.color = '#16a34a';
-          msg.textContent = 'تمت استعادة النسخة الاحتياطية بنجاح.';
-          renderAll();
-        } catch (err) {
-          msg.style.color = '#dc2626';
-          msg.textContent = 'تعذر قراءة ملف النسخة الاحتياطية.';
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
     function renderInvoiceSettingsView() {
       const a = acc();
       if (!a) return;
@@ -3457,7 +3236,15 @@
       updateHeaderForSection(currentSection);
       renderLicenseCountdown();
       renderProductsGrid();
-      renderCartView(
+      renderCartView();
+      renderFinanceView();
+      renderCustomersView();
+      renderCustomerDetailView();
+      renderReceiptInvoiceView();
+      renderInvoiceSettingsView();
+      renderInvoicesView();
+      renderWarehousesAndReports();
+    }
 
     setInterval(() => {
       if (appState.currentUser) {
@@ -3476,4 +3263,3 @@
   </script>
 </body>
 </html>
-<script src="lang.js"></script>
