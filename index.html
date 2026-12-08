@@ -16,7 +16,6 @@
       --text-muted: #767687;
       --border: #e4e3ee;
       --danger: #dc2626;
-      --warn: #b45309;
       --success: #16a34a;
     }
 
@@ -57,16 +56,16 @@
 
     .login-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
       background: var(--bg-card);
       border-radius: 24px;
-      padding: 24px 20px;
+      padding: 28px 22px;
       box-shadow: 0 20px 45px rgba(23, 23, 34, 0.25);
       text-align: center;
     }
 
     .login-card h1 {
-      margin: 0 0 6px;
+      margin: 0 0 18px;
       font-size: 21px;
       color: var(--primary-dark);
     }
@@ -75,46 +74,9 @@
       color: #c7c2f5;
     }
 
-    .login-card p {
-      margin: 0 0 16px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-muted);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--bg-card);
-      color: var(--primary-dark);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    body.dark-theme .mode-btn.active {
-      color: #d5d0fa;
-    }
-
     .form-group {
       text-align: start;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
 
     .form-row-2 {
@@ -188,37 +150,10 @@
       border: 1px solid var(--border);
     }
 
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
     .btn-full {
       width: 100%;
       padding: 11px;
       font-size: 13.5px;
-    }
-
-    .code-box {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--bg-muted);
-      border: 1px dashed var(--primary);
-      font-size: 12.5px;
-      text-align: start;
-    }
-
-    .code-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .code-item:last-child {
-      border-bottom: none;
     }
 
     .app-shell {
@@ -228,7 +163,7 @@
       margin: 0 auto;
       min-height: 100vh;
       background: var(--bg-app);
-      padding-bottom: 86px;
+      padding-bottom: 84px;
       box-shadow: 0 0 40px rgba(23, 23, 34, 0.14);
       position: relative;
     }
@@ -677,179 +612,163 @@
 </head>
 <body>
 
-  <!-- شاشة تسجيل الدخول + الأدمن + اختيار اللغة -->
+  <!-- واجهة تسجيل الدخول: حقل اسم المستخدم وحقل باسوورد فقط -->
   <div id="login-screen" class="login-screen">
     <div class="login-card">
-      <h1 data-i18n="appTitle">إدارة المبيعات والمخازن</h1>
-      <p data-i18n="appSubtitle">نظام متكامل للملابس، الأحذية، الأكل، والمخازن</p>
-
-      <div class="mode-switch">
-        <button type="button" id="tab-user-login" class="mode-btn active" onclick="switchAuthMode('user')" data-i18n="userLoginTab">دخول مستخدم / متجر</button>
-        <button type="button" id="tab-admin-login" class="mode-btn" onclick="switchAuthMode('admin')" data-i18n="adminLoginTab">حساب الأدمن (الأكواد)</button>
+      <h1>تسجيل الدخول</h1>
+      <div class="form-group">
+        <label for="login-username">اسم المستخدم</label>
+        <input type="text" id="login-username" placeholder="أدخل اسم المستخدم" autocomplete="off" />
       </div>
-
-      <div id="auth-user-panel">
-        <div class="form-group">
-          <label for="login-name" data-i18n="loginLabel">اسم المستخدم أو المتجر</label>
-          <input type="text" id="login-name" data-i18n-ph="loginPh" placeholder="مثال: متجر الأحذية الحديثة" autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="login-code" data-i18n="codeLabel">كود الدخول (اختياري)</label>
-          <input type="text" id="login-code" data-i18n-ph="codePh" placeholder="أدخل الكود المولد من الأدمن إن وجد" autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="login-business-type" data-i18n="bizTypeLabel">نوع النشاط</label>
-          <select id="login-business-type">
-            <option value="general" data-i18n="bizGeneral">متجر عام / متنوع</option>
-            <option value="clothes" data-i18n="bizClothes">محل ملابس</option>
-            <option value="shoes" data-i18n="bizShoes">محل أحذية</option>
-            <option value="food" data-i18n="bizFood">مطعم / أكل / مواد غذائية</option>
-          </select>
-        </div>
-        <button type="button" class="btn btn-primary btn-full" onclick="loginUser()" data-i18n="loginBtn">دخول للنظام</button>
+      <div class="form-group">
+        <label for="login-password">باسوورد</label>
+        <input type="password" id="login-password" placeholder="أدخل الباسوورد" autocomplete="off" />
       </div>
-
-      <div id="auth-admin-panel" style="display:none;">
-        <div class="form-group">
-          <label for="admin-pass" data-i18n="adminPassLabel">رمز الأدمن</label>
-          <input type="password" id="admin-pass" placeholder="ADMIN123" />
-        </div>
-        <div class="form-group">
-          <label for="code-for-user" data-i18n="codeForUserLabel">توليد كود لمستخدم أو متجر</label>
-          <input type="text" id="code-for-user" data-i18n-ph="codeForUserPh" placeholder="مثال: فرع البصرة أو أحمد" />
-        </div>
-        <button type="button" class="btn btn-primary btn-full" onclick="generateAccessCode()" data-i18n="btnGenCode">توليد كود جديد</button>
-        <div id="admin-msg" class="status-msg"></div>
-        <div id="generated-codes-list" class="code-box"></div>
-      </div>
-
-      <div style="margin-top:14px; display:flex; justify-content:center; gap:8px;">
-        <button type="button" class="btn btn-muted" onclick="setLanguage('ar')" id="btn-lang-ar">العربية</button>
-        <button type="button" class="btn btn-muted" onclick="setLanguage('en')" id="btn-lang-en">English</button>
-      </div>
+      <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">دخول</button>
+      <div id="login-err" class="status-msg" style="color:#dc2626;"></div>
     </div>
   </div>
 
-  <!-- واجهة التطبيق الرئيسية -->
+  <!-- داخل التطبيق -->
   <div id="app-shell" class="app-shell">
     <header class="top-bar no-print">
       <div class="top-bar-side">
-        <button type="button" id="top-theme-btn" class="top-icon-btn" onclick="toggleTheme()" title="Theme">🌙</button>
-        <button type="button" id="top-lang-btn" class="top-icon-btn" onclick="toggleLanguage()" title="Language">EN</button>
+        <button type="button" id="top-theme-btn" class="top-icon-btn" onclick="toggleTheme()" title="الوضع">🌙</button>
       </div>
       <div class="top-title-wrap">
         <span id="header-title">الرئيسية</span>
         <span id="header-badge" class="count-pill" style="display:none;">0</span>
       </div>
       <div class="top-bar-side">
-        <button type="button" class="top-icon-btn" onclick="openSection('sec-ai')" title="المساعد الذكي">🤖</button>
         <button type="button" class="top-icon-btn" onclick="logoutUser()" title="خروج">↪</button>
       </div>
     </header>
 
     <main class="content-area">
-      <!-- الرئيسية -->
+      <!-- الرئيسية: جميع الخانات كدامك -->
       <section id="sec-home" class="view-section active">
-        <div class="section-subtitle-pill" id="active-biz-banner">النشاط: متجر عام / متنوع</div>
+        <div class="section-subtitle-pill" id="session-banner">الحساب: —</div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-lbl" data-i18n="kpiSales">المبيعات</div>
+            <div class="kpi-lbl">المبيعات</div>
             <div class="kpi-val" id="kpi-sales">0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-lbl" data-i18n="kpiDebts">الديون</div>
+            <div class="kpi-lbl">الديون</div>
             <div class="kpi-val" id="kpi-debts">0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-lbl" data-i18n="kpiItems">المواد</div>
+            <div class="kpi-lbl">المواد</div>
             <div class="kpi-val" id="kpi-items">0</div>
           </div>
         </div>
 
         <div class="hub-grid">
-          <div class="hub-card" onclick="openSection('sec-sales')">
-            <div class="hub-icon">🏪</div>
-            <div class="hub-title" data-i18n="hubPos">نقطة البيع</div>
-            <div class="hub-desc" data-i18n="hubPosDesc">اختيار المواد والبيع</div>
-          </div>
-          <div class="hub-card" onclick="openSection('sec-warehouse')">
-            <div class="hub-icon">📦</div>
-            <div class="hub-title" data-i18n="hubWarehouse">المخزن والجرد</div>
-            <div class="hub-desc" data-i18n="hubWarehouseDesc">القياسات، الألوان، والكميات</div>
-          </div>
           <div class="hub-card" onclick="openSection('sec-add-product')">
             <div class="hub-icon">➕</div>
-            <div class="hub-title" data-i18n="hubAddItem">إضافة مادة / حذاء</div>
-            <div class="hub-desc" data-i18n="hubAddItemDesc">لون، قياسات متعددة، وكمية</div>
+            <div class="hub-title">إضافة مادة</div>
+            <div class="hub-desc">لون، قياسات متعددة، وكميات</div>
           </div>
+
           <div class="hub-card" onclick="openSection('sec-ai')">
             <div class="hub-icon">🤖</div>
-            <div class="hub-title" data-i18n="hubAi">المساعد الذكي</div>
-            <div class="hub-desc" data-i18n="hubAiDesc">جرد، لصق فاتورة، وفحص الديون</div>
+            <div class="hub-title">المساعد الذكي</div>
+            <div class="hub-desc">جرد، لصق فاتورة، وفحص الديون</div>
           </div>
+
           <div class="hub-card" onclick="openSection('sec-customers')">
-            <div class="hub-icon">👥</div>
-            <div class="hub-title" data-i18n="hubCustomers">العملاء والديون</div>
-            <div class="hub-desc" data-i18n="hubCustomersDesc">إدارة الحسابات والواصل</div>
+            <div class="hub-icon">👤</div>
+            <div class="hub-title">إضافة عميل</div>
+            <div class="hub-desc">إضافة زبون وحسابه</div>
           </div>
-          <div class="hub-card" onclick="openSection('sec-backup')">
-            <div class="hub-icon">💾</div>
-            <div class="hub-title" data-i18n="hubBackup">النسخ الاحتياطي</div>
-            <div class="hub-desc" data-i18n="hubBackupDesc">حفظ واستعادة البيانات</div>
+
+          <div class="hub-card" onclick="openSection('sec-debts')">
+            <div class="hub-icon">💳</div>
+            <div class="hub-title">الديون</div>
+            <div class="hub-desc">متابعة الديون والواصل</div>
+          </div>
+
+          <div class="hub-card" onclick="openSection('sec-sales')">
+            <div class="hub-icon">🏪</div>
+            <div class="hub-title">نقطة البيع</div>
+            <div class="hub-desc">بيع واختيار المواد</div>
+          </div>
+
+          <div class="hub-card" onclick="openSection('sec-warehouse')">
+            <div class="hub-icon">📦</div>
+            <div class="hub-title">المخزن</div>
+            <div class="hub-desc">القياسات والألوان والرصيد</div>
+          </div>
+
+          <div class="hub-card" onclick="openSection('sec-invoices')">
+            <div class="hub-icon">📄</div>
+            <div class="hub-title">سجل الفواتير</div>
+            <div class="hub-desc">عرض وطباعة الفواتير</div>
+          </div>
+
+          <div class="hub-card" id="admin-hub-card" style="display:none;" onclick="openSection('sec-admin-codes')">
+            <div class="hub-icon">🔑</div>
+            <div class="hub-title">لوحة توليد الأكواد</div>
+            <div class="hub-desc">أكواد شهرية (30 يوم) وتناقصها</div>
           </div>
         </div>
       </section>
 
-      <!-- إضافة مادة مع قياسات متعددة ولون -->
+      <!-- لوحة توليد الأكواد داخل حساب الأدمن (ياسر) -->
+      <section id="sec-admin-codes" class="view-section">
+        <div class="box-card">
+          <h3 style="margin-top:0;">لوحة توليد الأكواد (نسخ مدفوعة — 30 يوم)</h3>
+          <div class="form-group">
+            <label for="gen-code-label">اسم الزبون / النسخة</label>
+            <input type="text" id="gen-code-label" placeholder="مثال: نسخة محل أبو علي" />
+          </div>
+          <div class="form-group">
+            <label for="gen-code-days">المدة بالأيام (الافتراضي: 30 يوم / شهر)</label>
+            <input type="number" id="gen-code-days" value="30" min="1" max="365" />
+          </div>
+          <button type="button" class="btn btn-primary btn-full" onclick="createMonthlyCode()">توليد كود شهر كامل</button>
+          <div id="admin-gen-msg" class="status-msg"></div>
+        </div>
+
+        <div class="box-card">
+          <h4 style="margin-top:0;">الأكواد المولدة وعدّاد الأيام المتبقية</h4>
+          <div id="codes-tracker-list"></div>
+        </div>
+      </section>
+
+      <!-- إضافة مادة مع اللون وجميع القياسات والكميات -->
       <section id="sec-add-product" class="view-section">
         <div class="box-card">
-          <h3 style="margin-top:0;" data-i18n="addItemTitle">إضافة مادة مع كل القياسات</h3>
+          <h3 style="margin-top:0;">إضافة مادة جديدة</h3>
           <div class="form-group">
-            <label data-i18n="lblName">الاسم</label>
-            <input type="text" id="p-name" data-i18n-ph="phName" placeholder="مثال: حذاء رياضي أو قميص" />
+            <label for="p-name">اسم المادة</label>
+            <input type="text" id="p-name" placeholder="مثال: حذاء رياضي أو قميص" />
           </div>
-
           <div class="form-row-2">
             <div class="form-group">
-              <label data-i18n="lblColor">اللون</label>
-              <input type="text" id="p-color" data-i18n-ph="phColor" placeholder="مثال: أسود أو أبيض" />
+              <label for="p-color">اللون</label>
+              <input type="text" id="p-color" placeholder="مثال: أسود" />
             </div>
             <div class="form-group">
-              <label data-i18n="lblPrice">سعر البيع</label>
+              <label for="p-price">سعر البيع</label>
               <input type="number" id="p-price" min="0" placeholder="25000" />
             </div>
           </div>
 
           <div class="form-group">
-            <label data-i18n="lblSelectSizes">اختر كل القياسات الموجودة لهذه المادة (أكثر من قياس)</label>
+            <label>اختر كل القياسات الموجودة لهذه المادة</label>
             <div id="size-selector-chips" class="chips-row"></div>
           </div>
 
           <div id="selected-sizes-qty-wrap" class="form-group" style="display:none;">
-            <label data-i18n="lblPerSizeQty">كمية كل قياس مختار</label>
+            <label>كمية كل قياس</label>
             <div id="size-qty-inputs" class="size-qty-grid"></div>
           </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label data-i18n="lblUnit">الوحدة</label>
-              <select id="p-unit">
-                <option value="زوج">زوج / Pair</option>
-                <option value="قطعة">قطعة / Piece</option>
-                <option value="وجبة">وجبة / Meal</option>
-                <option value="كارتون">كارتون / Carton</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label data-i18n="lblExpiry">تاريخ الصلاحية (اختياري)</label>
-              <input type="date" id="p-expiry" />
-            </div>
-          </div>
-
           <div class="form-actions-end">
-            <button type="button" class="btn btn-muted" onclick="openSection('sec-warehouse')" data-i18n="btnGoWarehouse">المخزن</button>
-            <button type="button" class="btn btn-primary" onclick="saveProductWithSizes()" data-i18n="btnSave">حفظ المادة</button>
+            <button type="button" class="btn btn-muted" onclick="openSection('sec-warehouse')">المخزن</button>
+            <button type="button" class="btn btn-primary" onclick="saveProductWithSizes()">حفظ المادة</button>
           </div>
           <div id="p-msg" class="status-msg"></div>
         </div>
@@ -858,16 +777,71 @@
       <!-- المخزن -->
       <section id="sec-warehouse" class="view-section">
         <div class="search-row">
-          <input type="text" id="wh-search" data-i18n-ph="searchPh" placeholder="ابحث باسم المادة أو اللون أو القياس..." oninput="renderWarehouse()" />
-          <button type="button" class="btn btn-primary" onclick="openSection('sec-add-product')" data-i18n="btnPlus">+ إضافة</button>
+          <input type="text" id="wh-search" placeholder="ابحث باسم المادة أو اللون أو القياس..." oninput="renderWarehouse()" />
+          <button type="button" class="btn btn-primary" onclick="openSection('sec-add-product')">+ إضافة</button>
         </div>
         <div id="warehouse-list"></div>
       </section>
 
-      <!-- البيع -->
+      <!-- المساعد الذكي -->
+      <section id="sec-ai" class="view-section">
+        <div class="box-card">
+          <h3 style="margin-top:0;">المساعد الذكي</h3>
+          <div class="form-row-2" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-soft" onclick="runAiInventoryAudit()">📦 جرد المخزن كامل</button>
+            <button type="button" class="btn btn-soft" onclick="runAiDebtsAudit()">💳 فحص الديون</button>
+          </div>
+          <div style="margin-bottom:10px;">
+            <button type="button" class="btn btn-muted btn-full" onclick="runAiLowStockAlerts()">⚠️ تنبيه المواد والقياسات القريبة من النفاد</button>
+          </div>
+
+          <div class="form-group">
+            <label for="ai-paste-input">لصق فاتورة لإضافتها للمخزن أو أمر تعديل قياس</label>
+            <textarea id="ai-paste-input" placeholder="مثال لصق فاتورة:&#10;حذاء رياضي أسود مقاس 41, 42, 43 كمية 6 سعر 25000&#10;&#10;أو تعديل قياس:&#10;تعديل قياس 42 للحذاء الرياضي إلى 10"></textarea>
+          </div>
+
+          <div class="form-row-2">
+            <button type="button" class="btn btn-primary" onclick="runAiImportInvoice()">⚡ إضافة الفاتورة للمخزن</button>
+            <button type="button" class="btn btn-soft" onclick="runAiAdjustSizeQty()">✏️ تعديل قياس</button>
+          </div>
+
+          <div id="ai-output" class="ai-output-box">المساعد الذكي جاهز.</div>
+        </div>
+      </section>
+
+      <!-- إضافة عميل -->
+      <section id="sec-customers" class="view-section">
+        <div class="box-card">
+          <h3 style="margin-top:0;">إضافة عميل</h3>
+          <div class="form-group">
+            <label for="c-name">اسم العميل</label>
+            <input type="text" id="c-name" placeholder="اسم العميل" />
+          </div>
+          <div class="form-group">
+            <label for="c-phone">رقم الهاتف</label>
+            <input type="text" id="c-phone" placeholder="0770..." />
+          </div>
+          <button type="button" class="btn btn-primary btn-full" onclick="addCustomer()">حفظ العميل</button>
+          <div id="cust-msg" class="status-msg"></div>
+        </div>
+        <div id="customers-list"></div>
+      </section>
+
+      <!-- الديون -->
+      <section id="sec-debts" class="view-section">
+        <div class="box-card">
+          <div class="summary-line">
+            <span>إجمالي الديون المستحقة</span>
+            <strong id="debts-total-sum">0</strong>
+          </div>
+        </div>
+        <div id="debts-list"></div>
+      </section>
+
+      <!-- نقطة البيع -->
       <section id="sec-sales" class="view-section">
         <div class="search-row">
-          <input type="text" id="pos-search" data-i18n-ph="searchPh" placeholder="ابحث بالاسم أو اللون أو القياس..." oninput="renderProductsGrid()" />
+          <input type="text" id="pos-search" placeholder="ابحث بالاسم أو اللون أو القياس..." oninput="renderProductsGrid()" />
           <button type="button" class="btn btn-primary" onclick="openSection('sec-cart')">(<span id="cart-badge">0</span>)</button>
         </div>
         <div id="products-grid" class="products-grid"></div>
@@ -877,328 +851,84 @@
       <section id="sec-cart" class="view-section">
         <div class="box-card">
           <div class="form-group">
-            <label data-i18n="lblCustomer">العميل</label>
+            <label for="cart-customer">العميل</label>
             <select id="cart-customer"></select>
           </div>
           <div id="cart-items-list"></div>
           <div class="summary-line" style="margin-top:10px;">
-            <span data-i18n="lblTotal">المجموع</span>
+            <span>المجموع</span>
             <strong id="cart-total">0</strong>
           </div>
           <div class="form-group">
-            <label data-i18n="lblPaid">الواصل</label>
+            <label for="cart-paid">الواصل</label>
             <input type="number" id="cart-paid" class="paid-input" value="0" min="0" oninput="updateCartBalance()" />
           </div>
           <div class="summary-line">
-            <span data-i18n="lblRemaining">الباقي</span>
+            <span>الباقي</span>
             <strong id="cart-remaining">0</strong>
           </div>
-          <button type="button" class="btn btn-primary btn-full" onclick="checkoutInvoice()" data-i18n="btnCheckout">إتمام الفاتورة والطباعة</button>
-          <div id="cart-msg" class="status-msg"></div>
+          <button type="button" class="btn btn-primary btn-full" onclick="checkoutInvoice()">إتمام الفاتورة والطباعة</button>
         </div>
-      </section>
-
-      <!-- المساعد الذكي -->
-      <section id="sec-ai" class="view-section">
-        <div class="box-card">
-          <h3 style="margin-top:0;" data-i18n="aiTitle">المساعد الذكي</h3>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:0;" data-i18n="aiDesc">
-            جرد المخزن كامل، فحص الديون، تنبيه النفاد، تعديل كمية قياس، أو لصق فاتورة لإضافتها للمخزن.
-          </p>
-
-          <div class="form-row-2" style="margin-bottom:8px;">
-            <button type="button" class="btn btn-soft" onclick="runAiInventoryAudit()" data-i18n="btnAiInventory">📦 جرد المخزن كامل</button>
-            <button type="button" class="btn btn-soft" onclick="runAiDebtsAudit()" data-i18n="btnAiDebts">💳 فحص الديون</button>
-          </div>
-
-          <div style="margin-bottom:10px;">
-            <button type="button" class="btn btn-muted btn-full" onclick="runAiLowStockAlerts()" data-i18n="btnAiLowStock">⚠️ تنبيه المواد والقياسات القريبة من النفاد</button>
-          </div>
-
-          <div class="form-group">
-            <label for="ai-paste-input" data-i18n="lblAiPaste">لصق فاتورة أو أمر تعديل قياس</label>
-            <textarea id="ai-paste-input" data-i18n-ph="phAiPaste" placeholder="مثال لصق فاتورة:&#10;حذاء رياضي أسود مقاس 41, 42, 43 كمية 6 سعر 25000&#10;&#10;أو أمر تعديل قياس:&#10;تعديل قياس 42 للحذاء الرياضي إلى 10"></textarea>
-          </div>
-
-          <div class="form-row-2">
-            <button type="button" class="btn btn-primary" onclick="runAiImportInvoice()" data-i18n="btnAiImport">⚡ إضافة الفاتورة</button>
-            <button type="button" class="btn btn-soft" onclick="runAiAdjustSizeQty()" data-i18n="btnAiAdjustSize">✏️ تعديل قياس</button>
-          </div>
-
-          <div id="ai-output" class="ai-output-box" data-i18n="aiReady">المساعد الذكي جاهز. اختر أمراً أو الصق نص فاتورة أو أمر تعديل قياس.</div>
-        </div>
-      </section>
-
-      <!-- العملاء والديون -->
-      <section id="sec-customers" class="view-section">
-        <div class="box-card">
-          <h3 style="margin-top:0;" data-i18n="addCustTitle">إضافة عميل</h3>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label data-i18n="lblCustName">اسم العميل</label>
-              <input type="text" id="c-name" />
-            </div>
-            <div class="form-group">
-              <label data-i18n="lblPhone">الهاتف</label>
-              <input type="text" id="c-phone" />
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary btn-full" onclick="addCustomer()" data-i18n="btnAddCust">حفظ العميل</button>
-        </div>
-        <div id="customers-list"></div>
       </section>
 
       <!-- سجل الفواتير -->
       <section id="sec-invoices" class="view-section">
         <div style="display:flex; justify-content:space-between; align-items:center;" class="no-print">
-          <h3 style="margin:0;" data-i18n="hubInvoices">سجل الفواتير</h3>
-          <button type="button" class="btn btn-primary" onclick="window.print()" data-i18n="btnPrint">طباعة</button>
+          <h3 style="margin:0;">سجل الفواتير</h3>
+          <button type="button" class="btn btn-primary" onclick="window.print()">طباعة</button>
         </div>
-        <div id="invoices-list" class="no-print" style="margin-top:10px;"></div>
         <div id="invoice-preview" class="invoice-paper"></div>
-      </section>
-
-      <!-- النسخ الاحتياطي -->
-      <section id="sec-backup" class="view-section">
-        <div class="box-card">
-          <h3 style="margin-top:0;" data-i18n="hubBackup">النسخ الاحتياطي</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="exportBackup()" data-i18n="btnExport">تنزيل نسخة (.json)</button>
-            <label class="btn btn-soft" style="margin:0;">
-              <span data-i18n="btnImport">استعادة نسخة</span>
-              <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
-            </label>
-          </div>
-          <div id="bak-msg" class="status-msg"></div>
-        </div>
       </section>
     </main>
 
     <nav class="bottom-nav no-print">
       <button type="button" id="nav-sec-home" class="nav-item active" onclick="openSection('sec-home')">
-        <span>🏠</span><span data-i18n="navHome">الرئيسية</span>
+        <span>🏠</span><span>الرئيسية</span>
       </button>
-      <button type="button" id="nav-sec-sales" class="nav-item" onclick="openSection('sec-sales')">
-        <span>🏪</span><span data-i18n="navSales">البيع</span>
-      </button>
-      <button type="button" id="nav-sec-warehouse" class="nav-item" onclick="openSection('sec-warehouse')">
-        <span>📦</span><span data-i18n="navWarehouse">المخزن</span>
+      <button type="button" id="nav-sec-add-product" class="nav-item" onclick="openSection('sec-add-product')">
+        <span>➕</span><span>إضافة مادة</span>
       </button>
       <button type="button" id="nav-sec-ai" class="nav-item" onclick="openSection('sec-ai')">
-        <span>🤖</span><span data-i18n="navAi">المساعد الذكي</span>
+        <span>🤖</span><span>المساعد الذكي</span>
       </button>
-      <button type="button" id="nav-sec-invoices" class="nav-item" onclick="openSection('sec-invoices')">
-        <span>📄</span><span data-i18n="navInvoices">السجل</span>
+      <button type="button" id="nav-sec-debts" class="nav-item" onclick="openSection('sec-debts')">
+        <span>💳</span><span>الديون</span>
+      </button>
+      <button type="button" id="nav-sec-sales" class="nav-item" onclick="openSection('sec-sales')">
+        <span>🏪</span><span>البيع</span>
       </button>
     </nav>
   </div>
 
   <script>
-    const KEY = 'complete_pos_admin_ai_v3';
-    const ADMIN_SECRET = 'ADMIN123';
-
-    const TEXT = {
-      ar: {
-        appTitle: 'إدارة المبيعات والمخازن',
-        appSubtitle: 'نظام متكامل للملابس، الأحذية، الأكل، والمخازن',
-        userLoginTab: 'دخول مستخدم / متجر',
-        adminLoginTab: 'حساب الأدمن (الأكواد)',
-        loginLabel: 'اسم المستخدم أو المتجر',
-        loginPh: 'مثال: متجر الأحذية الحديثة',
-        codeLabel: 'كود الدخول (اختياري)',
-        codePh: 'أدخل الكود المولد من الأدمن إن وجد',
-        bizTypeLabel: 'نوع النشاط',
-        bizGeneral: 'متجر عام / متنوع',
-        bizClothes: 'محل ملابس',
-        bizShoes: 'محل أحذية',
-        bizFood: 'مطعم / أكل / مواد غذائية',
-        loginBtn: 'دخول للنظام',
-        adminPassLabel: 'رمز الأدمن',
-        codeForUserLabel: 'توليد كود لمستخدم أو متجر',
-        codeForUserPh: 'مثال: فرع البصرة أو أحمد',
-        btnGenCode: 'توليد كود جديد',
-        kpiSales: 'المبيعات',
-        kpiDebts: 'الديون',
-        kpiItems: 'المواد',
-        hubPos: 'نقطة البيع',
-        hubPosDesc: 'اختيار المواد والبيع',
-        hubWarehouse: 'المخزن والجرد',
-        hubWarehouseDesc: 'القياسات، الألوان، والكميات',
-        hubAddItem: 'إضافة مادة / حذاء',
-        hubAddItemDesc: 'لون، قياسات متعددة، وكمية',
-        hubAi: 'المساعد الذكي',
-        hubAiDesc: 'جرد، لصق فاتورة، وفحص الديون',
-        hubCustomers: 'العملاء والديون',
-        hubCustomersDesc: 'إدارة الحسابات والواصل',
-        hubBackup: 'النسخ الاحتياطي',
-        hubBackupDesc: 'حفظ واستعادة البيانات',
-        hubInvoices: 'سجل الفواتير',
-        addItemTitle: 'إضافة مادة مع كل القياسات',
-        lblName: 'الاسم',
-        phName: 'مثال: حذاء رياضي أو قميص',
-        lblColor: 'اللون',
-        phColor: 'مثال: أسود أو أبيض',
-        lblPrice: 'سعر البيع',
-        lblSelectSizes: 'اختر كل القياسات الموجودة لهذه المادة (أكثر من قياس)',
-        lblPerSizeQty: 'كمية كل قياس مختار',
-        lblUnit: 'الوحدة',
-        lblExpiry: 'تاريخ الصلاحية (اختياري)',
-        btnGoWarehouse: 'المخزن',
-        btnSave: 'حفظ المادة',
-        btnPlus: '+ إضافة',
-        searchPh: 'ابحث بالاسم أو اللون أو القياس...',
-        lblCustomer: 'العميل',
-        lblTotal: 'المجموع',
-        lblPaid: 'الواصل',
-        lblRemaining: 'الباقي',
-        btnCheckout: 'إتمام الفاتورة والطباعة',
-        aiTitle: 'المساعد الذكي',
-        aiDesc: 'جرد المخزن كامل، فحص الديون، تنبيه النفاد، تعديل كمية قياس، أو لصق فاتورة لإضافتها للمخزن.',
-        btnAiInventory: '📦 جرد المخزن كامل',
-        btnAiDebts: '💳 فحص الديون',
-        btnAiLowStock: '⚠️ تنبيه المواد والقياسات القريبة من النفاد',
-        lblAiPaste: 'لصق فاتورة أو أمر تعديل قياس',
-        phAiPaste: 'مثال لصق فاتورة:\nحذاء رياضي أسود مقاس 41, 42, 43 كمية 6 سعر 25000\n\nأو أمر تعديل قياس:\nتعديل قياس 42 للحذاء الرياضي إلى 10',
-        btnAiImport: '⚡ إضافة الفاتورة',
-        btnAiAdjustSize: '✏️ تعديل قياس',
-        aiReady: 'المساعد الذكي جاهز. اختر أمراً أو الصق نص فاتورة أو أمر تعديل قياس.',
-        addCustTitle: 'إضافة عميل',
-        lblCustName: 'اسم العميل',
-        lblPhone: 'الهاتف',
-        btnAddCust: 'حفظ العميل',
-        btnPrint: 'طباعة',
-        btnExport: 'تنزيل نسخة (.json)',
-        btnImport: 'استعادة نسخة',
-        navHome: 'الرئيسية',
-        navSales: 'البيع',
-        navWarehouse: 'المخزن',
-        navAi: 'المساعد الذكي',
-        navInvoices: 'السجل',
-        cashCustomer: 'زبون نقدي',
-        bizPrefix: 'النشاط: ',
-        addedOk: 'تم الحفظ بنجاح.',
-        fillErr: 'اكتب اسم المادة، اختر قياساً واحداً على الأقل، وحدد سعراً.',
-        noItems: 'لا توجد مواد في المخزن بعد.',
-        noInvoices: 'لا توجد فواتير بعد.',
-        sizesCountLabel: 'عدد القياسات: ',
-        colorsCountLabel: 'عدد الألوان: ',
-        totalQtyLabel: 'الرصيد الكلي: '
-      },
-      en: {
-        appTitle: 'Sales & Stock System',
-        appSubtitle: 'Built for Clothes, Shoes, Food & General Stores',
-        userLoginTab: 'User / Store Login',
-        adminLoginTab: 'Admin (Access Codes)',
-        loginLabel: 'User or Store Name',
-        loginPh: 'e.g., Modern Shoes Store',
-        codeLabel: 'Access Code (Optional)',
-        codePh: 'Enter admin-generated code if any',
-        bizTypeLabel: 'Business Type',
-        bizGeneral: 'General / Mixed Store',
-        bizClothes: 'Clothing Store',
-        bizShoes: 'Shoe Store',
-        bizFood: 'Food / Restaurant / Grocery',
-        loginBtn: 'Sign In',
-        adminPassLabel: 'Admin Passcode',
-        codeForUserLabel: 'Generate Code for User or Store',
-        codeForUserPh: 'e.g., Basra Branch or Ahmed',
-        btnGenCode: 'Generate Code',
-        kpiSales: 'Sales',
-        kpiDebts: 'Debts',
-        kpiItems: 'Items',
-        hubPos: 'Point of Sale',
-        hubPosDesc: 'Select items & sell',
-        hubWarehouse: 'Stock & Audit',
-        hubWarehouseDesc: 'Sizes, colors & quantities',
-        hubAddItem: 'Add Item / Shoe',
-        hubAddItemDesc: 'Color, multiple sizes & qty',
-        hubAi: 'AI Assistant',
-        hubAiDesc: 'Stock audit, paste bill & debts',
-        hubCustomers: 'Customers & Debt',
-        hubCustomersDesc: 'Balances & payments',
-        hubBackup: 'Backup',
-        hubBackupDesc: 'Save & restore data',
-        hubInvoices: 'Invoices Log',
-        addItemTitle: 'Add Item with All Sizes',
-        lblName: 'Name',
-        phName: 'e.g., Running Shoe or Shirt',
-        lblColor: 'Color',
-        phColor: 'e.g., Black or White',
-        lblPrice: 'Selling Price',
-        lblSelectSizes: 'Select all available sizes for this item (multi-select)',
-        lblPerSizeQty: 'Quantity per selected size',
-        lblUnit: 'Unit',
-        lblExpiry: 'Expiry Date (Optional)',
-        btnGoWarehouse: 'Warehouse',
-        btnSave: 'Save Item',
-        btnPlus: '+ Add',
-        searchPh: 'Search name, color, or size...',
-        lblCustomer: 'Customer',
-        lblTotal: 'Total',
-        lblPaid: 'Paid',
-        lblRemaining: 'Remaining',
-        btnCheckout: 'Complete Invoice & Print',
-        aiTitle: 'AI Assistant',
-        aiDesc: 'Full stock audit, check debts, low stock alerts, adjust size qty, or paste invoice text to add to stock.',
-        btnAiInventory: '📦 Full Stock Audit',
-        btnAiDebts: '💳 Check Debts',
-        btnAiLowStock: '⚠️ Low Stock & Size Alerts',
-        lblAiPaste: 'Paste invoice or size adjustment command',
-        phAiPaste: 'Example invoice:\nBlack running shoe size 41, 42, 43 qty 6 price 25000\n\nOr size adjustment:\nAdjust size 42 for running shoe to 10',
-        btnAiImport: '⚡ Add Invoice',
-        btnAiAdjustSize: '✏️ Adjust Size',
-        aiReady: 'AI Assistant ready. Choose an action or paste invoice/size command.',
-        addCustTitle: 'Add Customer',
-        lblCustName: 'Customer Name',
-        lblPhone: 'Phone',
-        btnAddCust: 'Save Customer',
-        btnPrint: 'Print',
-        btnExport: 'Download (.json)',
-        btnImport: 'Restore Backup',
-        navHome: 'Home',
-        navSales: 'Sell',
-        navWarehouse: 'Stock',
-        navAi: 'AI Assistant',
-        navInvoices: 'History',
-        cashCustomer: 'Cash Customer',
-        bizPrefix: 'Business: ',
-        addedOk: 'Saved successfully.',
-        fillErr: 'Enter item name, select at least one size, and set price.',
-        noItems: 'No items in stock yet.',
-        noInvoices: 'No invoices yet.',
-        sizesCountLabel: 'Sizes count: ',
-        colorsCountLabel: 'Colors count: ',
-        totalQtyLabel: 'Total stock: '
-      }
-    };
+    const STORAGE_KEY = 'yasir_pos_system_v1';
+    const ADMIN_USERS = ['ياسر', 'yasir', 'admin'];
+    const ADMIN_PASSWORDS = ['1234', 'yasir123', 'admin123'];
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
     const state = {
-      user: '',
-      lang: 'ar',
+      sessionUser: '',
+      isAdmin: false,
       theme: 'light',
-      codes: [],
+      codes: [], // { code, label, totalDays, createdAt }
       stores: {}
     };
 
     let selectedSizesDraft = [];
     let sizeQtyMapDraft = {};
 
-    function tr(k) {
-      return (TEXT[state.lang] && TEXT[state.lang][k]) || TEXT.ar[k] || k;
-    }
-
     function saveState() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const p = JSON.parse(raw);
         if (p && typeof p === 'object') {
-          state.user = p.user || '';
-          state.lang = p.lang === 'en' ? 'en' : 'ar';
+          state.sessionUser = p.sessionUser || '';
+          state.isAdmin = Boolean(p.isAdmin);
           state.theme = p.theme === 'dark' ? 'dark' : 'light';
           state.codes = Array.isArray(p.codes) ? p.codes : [];
           state.stores = p.stores && typeof p.stores === 'object' ? p.stores : {};
@@ -1206,13 +936,17 @@
       } catch (e) {}
     }
 
+    function getRemainingDays(codeObj) {
+      if (!codeObj) return 0;
+      const elapsedDays = Math.floor((Date.now() - Number(codeObj.createdAt || Date.now())) / DAY_MS);
+      return Math.max(0, Number(codeObj.totalDays || 30) - elapsedDays);
+    }
+
     function currentStore() {
-      if (!state.user) return null;
-      if (!state.stores[state.user]) {
-        state.stores[state.user] = {
-          name: state.user,
-          bizType: 'general',
-          currency: state.lang === 'en' ? 'IQD' : 'د.ع',
+      const key = state.isAdmin ? 'ADMIN_YASIR' : (state.sessionUser || 'DEFAULT');
+      if (!state.stores[key]) {
+        state.stores[key] = {
+          currency: 'د.ع',
           products: [],
           cart: [],
           customers: [],
@@ -1220,42 +954,12 @@
           selectedInvoiceId: null
         };
       }
-      return state.stores[state.user];
+      return state.stores[key];
     }
 
     function fmtMoney(n) {
       const s = currentStore();
-      const cur = (s && s.currency) || (state.lang === 'en' ? 'IQD' : 'د.ع');
-      return Number(n || 0).toLocaleString(state.lang === 'en' ? 'en-US' : 'ar-IQ') + ' ' + cur;
-    }
-
-    function applyLang() {
-      const isEn = state.lang === 'en';
-      document.documentElement.lang = isEn ? 'en' : 'ar';
-      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
-      document.title = tr('appTitle');
-      document.getElementById('top-lang-btn').textContent = isEn ? 'عربي' : 'EN';
-      document.getElementById('btn-lang-ar').classList.toggle('btn-primary', !isEn);
-      document.getElementById('btn-lang-ar').classList.toggle('btn-muted', isEn);
-      document.getElementById('btn-lang-en').classList.toggle('btn-primary', isEn);
-      document.getElementById('btn-lang-en').classList.toggle('btn-muted', !isEn);
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        el.textContent = tr(el.getAttribute('data-i18n'));
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        el.placeholder = tr(el.getAttribute('data-i18n-ph'));
-      });
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang === 'en' ? 'en' : 'ar';
-      applyLang();
-      saveState();
-      if (state.user) renderAll();
-    }
-
-    function toggleLanguage() {
-      setLanguage(state.lang === 'ar' ? 'en' : 'ar');
+      return Number(n || 0).toLocaleString('ar-IQ') + ' ' + ((s && s.currency) || 'د.ع');
     }
 
     function applyTheme() {
@@ -1269,111 +973,138 @@
       saveState();
     }
 
-    function switchAuthMode(mode) {
-      const isAdmin = mode === 'admin';
-      document.getElementById('tab-user-login').classList.toggle('active', !isAdmin);
-      document.getElementById('tab-admin-login').classList.toggle('active', isAdmin);
-      document.getElementById('auth-user-panel').style.display = isAdmin ? 'none' : 'block';
-      document.getElementById('auth-admin-panel').style.display = isAdmin ? 'block' : 'none';
-      if (isAdmin) renderGeneratedCodes();
-    }
+    function handleLogin() {
+      const username = (document.getElementById('login-username').value || '').trim();
+      const password = (document.getElementById('login-password').value || '').trim();
+      const errEl = document.getElementById('login-err');
+      errEl.textContent = '';
 
-    function generateAccessCode() {
-      const pass = (document.getElementById('admin-pass').value || '').trim();
-      const target = (document.getElementById('code-for-user').value || 'مستخدم').trim();
-      const msg = document.getElementById('admin-msg');
-      if (pass !== ADMIN_SECRET) {
-        msg.style.color = '#dc2626';
-        msg.textContent = 'رمز الأدمن غير صحيح (الافتراضي: ADMIN123)';
+      if (!username || !password) {
+        errEl.textContent = 'اكتب اسم المستخدم والباسوورد.';
         return;
       }
-      const code = 'POS-' + Math.random().toString(36).substring(2, 7).toUpperCase();
-      state.codes.unshift({ code, target, createdAt: new Date().toLocaleDateString('ar-IQ') });
-      saveState();
-      msg.style.color = '#16a34a';
-      msg.textContent = 'تم توليد الكود بنجاح.';
-      document.getElementById('code-for-user').value = '';
-      renderGeneratedCodes();
-    }
 
-    function renderGeneratedCodes() {
-      const wrap = document.getElementById('generated-codes-list');
-      if (!state.codes.length) {
-        wrap.innerHTML = '<div style="color:var(--text-muted); font-size:11.5px;">لا توجد أكواد مولدة بعد.</div>';
+      const isAdminMatch = ADMIN_USERS.includes(username.toLowerCase()) && ADMIN_PASSWORDS.includes(password);
+
+      if (isAdminMatch) {
+        state.sessionUser = 'ياسر';
+        state.isAdmin = true;
+        saveState();
+        showApp();
         return;
       }
-      wrap.innerHTML = state.codes.slice(0, 8).map(c => `
-        <div class="code-item">
-          <div><strong>${c.code}</strong> <span style="color:var(--text-muted);">(${c.target})</span></div>
-          <button type="button" class="btn btn-soft" style="padding:3px 8px; font-size:11px;" onclick="useGeneratedCode('${c.code}', '${c.target}')">استخدام</button>
-        </div>
-      `).join('');
-    }
 
-    function useGeneratedCode(code, target) {
-      document.getElementById('login-code').value = code;
-      if (target && target !== 'مستخدم' && !document.getElementById('login-name').value.trim()) {
-        document.getElementById('login-name').value = target;
-      }
-      switchAuthMode('user');
-    }
-
-    function loginUser() {
-      const u = (document.getElementById('login-name').value || '').trim();
-      if (!u) {
-        alert(state.lang === 'en' ? 'Enter a user or store name.' : 'اكتب اسم المستخدم أو المتجر أولاً.');
+      const foundCode = state.codes.find(c => c.code.toLowerCase() === password.toLowerCase());
+      if (foundCode) {
+        const remDays = getRemainingDays(foundCode);
+        if (remDays <= 0) {
+          errEl.textContent = 'انتهت مدة الكود (0 يوم متبقي) وتوقف الاشتراك.';
+          return;
+        }
+        state.sessionUser = `${username} (${remDays} يوم متبقي)`;
+        state.isAdmin = false;
+        saveState();
+        showApp();
         return;
       }
-      state.user = u;
-      const s = currentStore();
-      s.bizType = document.getElementById('login-business-type').value || 'general';
-      saveState();
+
+      errEl.textContent = 'بيانات الدخول أو كود الاشتراك غير صحيحة.';
+    }
+
+    function showApp() {
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('app-shell').style.display = 'block';
+      document.getElementById('admin-hub-card').style.display = state.isAdmin ? 'block' : 'none';
       openSection('sec-home');
     }
 
     function logoutUser() {
-      state.user = '';
+      state.sessionUser = '';
+      state.isAdmin = false;
       saveState();
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
       document.getElementById('app-shell').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
     }
 
     const TITLES = {
-      'sec-home': 'appTitle',
-      'sec-sales': 'hubPos',
-      'sec-warehouse': 'hubWarehouse',
-      'sec-add-product': 'hubAddItem',
-      'sec-ai': 'hubAi',
-      'sec-customers': 'hubCustomers',
-      'sec-invoices': 'hubInvoices',
-      'sec-backup': 'hubBackup'
+      'sec-home': 'الرئيسية',
+      'sec-admin-codes': 'لوحة توليد الأكواد',
+      'sec-add-product': 'إضافة مادة',
+      'sec-warehouse': 'المخزن',
+      'sec-ai': 'المساعد الذكي',
+      'sec-customers': 'إضافة عميل',
+      'sec-debts': 'الديون',
+      'sec-sales': 'نقطة البيع',
+      'sec-cart': 'الفاتورة الحالية',
+      'sec-invoices': 'سجل الفواتير'
     };
 
     function openSection(id) {
       document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === id));
-      document.getElementById('header-title').textContent = tr(TITLES[id] || 'appTitle');
+      document.getElementById('header-title').textContent = TITLES[id] || 'الرئيسية';
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.id === 'nav-' + id));
       renderAll();
     }
 
-    function getSizeOptionsForBiz() {
-      const s = currentStore();
-      const biz = (s && s.bizType) || 'general';
-      if (biz === 'shoes') return ['38', '39', '40', '41', '42', '43', '44', '45'];
-      if (biz === 'clothes') return ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
-      if (biz === 'food') return ['صغير', 'وسط', 'كبير', 'عائلي'];
-      return ['39', '40', '41', '42', '43', 'S', 'M', 'L', 'XL'];
+    function createMonthlyCode() {
+      if (!state.isAdmin) return;
+      const label = (document.getElementById('gen-code-label').value || 'نسخة شهرية').trim();
+      const totalDays = Math.max(1, Number(document.getElementById('gen-code-days').value || 30));
+      const code = 'M30-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+
+      state.codes.unshift({
+        code,
+        label,
+        totalDays,
+        createdAt: Date.now()
+      });
+      saveState();
+      document.getElementById('gen-code-label').value = '';
+      document.getElementById('admin-gen-msg').textContent = `تم توليد الكود (${code}) لمدة ${totalDays} يوم.`;
+      renderCodesTracker();
+    }
+
+    function decrementOneDay(codeStr) {
+      const item = state.codes.find(c => c.code === codeStr);
+      if (!item) return;
+      item.createdAt = Number(item.createdAt || Date.now()) - DAY_MS;
+      saveState();
+      renderCodesTracker();
+    }
+
+    function renderCodesTracker() {
+      const wrap = document.getElementById('codes-tracker-list');
+      if (!wrap) return;
+      if (!state.codes.length) {
+        wrap.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">لا توجد أكواد مولدة بعد.</div>';
+        return;
+      }
+      wrap.innerHTML = state.codes.map(c => {
+        const rem = getRemainingDays(c);
+        const statusLabel = rem > 0 ? `${rem} يوم متبقي` : 'منتهي (متوقف)';
+        return `
+          <div class="entity-card" style="cursor:default;">
+            <div>
+              <strong>${c.code}</strong> — <span>${c.label}</span>
+              <div style="font-size:11.5px; color:${rem > 0 ? 'var(--primary-dark)' : 'var(--danger)'}; font-weight:700; margin-top:2px;">
+                ${statusLabel}
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft" style="padding:5px 9px; font-size:11px;" onclick="decrementOneDay('${c.code}')">-1 يوم</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderSizeSelector() {
       const chipsWrap = document.getElementById('size-selector-chips');
       const qtyWrap = document.getElementById('selected-sizes-qty-wrap');
       const qtyInputs = document.getElementById('size-qty-inputs');
-      const opts = getSizeOptionsForBiz();
+      const allSizes = ['38', '39', '40', '41', '42', '43', '44', '45', 'S', 'M', 'L', 'XL', 'XXL'];
 
-      chipsWrap.innerHTML = opts.map(sz => {
+      chipsWrap.innerHTML = allSizes.map(sz => {
         const active = selectedSizesDraft.includes(sz);
         return `<button type="button" class="chip-btn ${active ? 'selected' : ''}" onclick="toggleSizeDraft('${sz}')">${sz}</button>`;
       }).join('');
@@ -1413,17 +1144,14 @@
 
     function saveProductWithSizes() {
       const s = currentStore();
-      if (!s) return;
       const name = (document.getElementById('p-name').value || '').trim();
       const color = (document.getElementById('p-color').value || 'افتراضي').trim() || 'افتراضي';
       const price = Number(document.getElementById('p-price').value || 0);
-      const unit = document.getElementById('p-unit').value || 'زوج';
-      const expiry = document.getElementById('p-expiry').value || '';
       const msg = document.getElementById('p-msg');
 
       if (!name || price <= 0 || !selectedSizesDraft.length) {
         msg.style.color = '#dc2626';
-        msg.textContent = tr('fillErr');
+        msg.textContent = 'اكتب اسم المادة، حدد سعراً، واختر قياساً واحداً على الأقل.';
         return;
       }
 
@@ -1448,8 +1176,6 @@
           id: 'PRD-' + Date.now().toString().slice(-6),
           name,
           price,
-          unit,
-          expiry,
           colors: [color],
           sizes: sizesObj,
           qty: totalQty
@@ -1461,18 +1187,17 @@
       document.getElementById('p-name').value = '';
       document.getElementById('p-color').value = '';
       document.getElementById('p-price').value = '';
-      document.getElementById('p-expiry').value = '';
       saveState();
       msg.style.color = '#16a34a';
-      msg.textContent = tr('addedOk');
+      msg.textContent = 'تم حفظ المادة بقياسات وكميات المخزن.';
       renderAll();
     }
 
     function renderWarehouse() {
       const s = currentStore();
       const wrap = document.getElementById('warehouse-list');
-      if (!s || !s.products.length) {
-        wrap.innerHTML = `<div class="box-card" style="text-align:center;">${tr('noItems')}</div>`;
+      if (!s.products.length) {
+        wrap.innerHTML = '<div class="box-card" style="text-align:center;">المخزن فارغ حالياً.</div>';
         return;
       }
       const q = (document.getElementById('wh-search').value || '').trim().toLowerCase();
@@ -1494,9 +1219,9 @@
               <div>
                 <div style="font-weight:800; font-size:14px;">${p.name}</div>
                 <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">
-                  ${tr('sizesCountLabel')}<strong>${sizeEntries.length}</strong> •
-                  ${tr('colorsCountLabel')}<strong>${colorList.length}</strong> •
-                  ${tr('totalQtyLabel')}<strong>${p.qty}</strong> ${p.unit || ''}
+                  عدد القياسات: <strong>${sizeEntries.length}</strong> •
+                  عدد الألوان: <strong>${colorList.length}</strong> •
+                  الرصيد الكلي: <strong>${p.qty}</strong>
                 </div>
               </div>
               <strong>${fmtMoney(p.price)}</strong>
@@ -1514,7 +1239,6 @@
 
     function addToCart(pid) {
       const s = currentStore();
-      if (!s) return;
       const prod = s.products.find(p => p.id === pid);
       if (!prod) return;
       const sizeKeys = Object.keys(prod.sizes || {});
@@ -1539,7 +1263,7 @@
 
     function renderCartBadge() {
       const s = currentStore();
-      const count = s ? s.cart.reduce((sum, i) => sum + Number(i.qty || 0), 0) : 0;
+      const count = s.cart.reduce((sum, i) => sum + Number(i.qty || 0), 0);
       document.getElementById('cart-badge').textContent = count;
       const hb = document.getElementById('header-badge');
       hb.style.display = count > 0 ? 'inline-block' : 'none';
@@ -1549,8 +1273,8 @@
     function renderProductsGrid() {
       const s = currentStore();
       const grid = document.getElementById('products-grid');
-      if (!s || !s.products.length) {
-        grid.innerHTML = `<div class="box-card" style="grid-column:1/-1; text-align:center;">${tr('noItems')}</div>`;
+      if (!s.products.length) {
+        grid.innerHTML = '<div class="box-card" style="grid-column:1/-1; text-align:center;">لا توجد مواد للبيع حالياً.</div>';
         return;
       }
       const q = (document.getElementById('pos-search').value || '').trim().toLowerCase();
@@ -1585,9 +1309,8 @@
 
     function renderCart() {
       const s = currentStore();
-      if (!s) return;
       const sel = document.getElementById('cart-customer');
-      sel.innerHTML = `<option value="${tr('cashCustomer')}">${tr('cashCustomer')}</option>` +
+      sel.innerHTML = `<option value="زبون نقدي">زبون نقدي</option>` +
         s.customers.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
       const list = document.getElementById('cart-items-list');
       list.innerHTML = s.cart.map(item => `
@@ -1604,7 +1327,7 @@
 
     function updateCartBalance() {
       const s = currentStore();
-      const total = s ? s.cart.reduce((sum, i) => sum + Number(i.qty || 0) * Number(i.price || 0), 0) : 0;
+      const total = s.cart.reduce((sum, i) => sum + Number(i.qty || 0) * Number(i.price || 0), 0);
       const paidEl = document.getElementById('cart-paid');
       if (document.activeElement !== paidEl && total > 0 && Number(paidEl.value || 0) === 0) {
         paidEl.value = total;
@@ -1616,11 +1339,11 @@
 
     function checkoutInvoice() {
       const s = currentStore();
-      if (!s || !s.cart.length) return;
+      if (!s.cart.length) return;
       const total = s.cart.reduce((sum, i) => sum + i.qty * i.price, 0);
       const paid = Math.max(0, Number(document.getElementById('cart-paid').value || 0));
       const rem = Math.max(0, total - paid);
-      const customerName = document.getElementById('cart-customer').value || tr('cashCustomer');
+      const customerName = document.getElementById('cart-customer').value || 'زبون نقدي';
 
       s.cart.forEach(ci => {
         const prod = s.products.find(p => p.id === ci.id);
@@ -1638,7 +1361,7 @@
       const invId = 'INV-' + Date.now().toString().slice(-6);
       s.invoices.unshift({
         id: invId,
-        date: new Date().toLocaleString(state.lang === 'en' ? 'en-US' : 'ar-IQ'),
+        date: new Date().toLocaleString('ar-IQ'),
         customer: customerName,
         items: s.cart.map(x => ({ ...x })),
         total,
@@ -1656,93 +1379,76 @@
     function runAiInventoryAudit() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
-      if (!s || !s.products.length) {
-        out.textContent = 'المخزن فارغ حالياً ولا توجد مواد مسجلة.';
+      if (!s.products.length) {
+        out.textContent = 'المخزن فارغ حالياً.';
         return;
       }
       let totalPieces = 0;
       let totalValue = 0;
       const lines = s.products.map((p, idx) => {
         const qty = Number(p.qty || 0);
-        const val = qty * Number(p.price || 0);
         totalPieces += qty;
-        totalValue += val;
+        totalValue += qty * Number(p.price || 0);
         const szList = Object.entries(p.sizes || {}).map(([k, v]) => `${k}(${v})`).join(', ') || '-';
         const colList = (p.colors || []).join(', ') || '-';
-        return `${idx + 1}. ${p.name} | الألوان: ${colList} | القياسات: ${szList} | الإجمالي: ${qty}`;
+        return `${idx + 1}. ${p.name} | ألوان: ${colList} | قياسات: ${szList} | الإجمالي: ${qty}`;
       });
       out.textContent =
-        `📦 تقرير جرد المخزن الكامل:\n` +
+        `📦 جرد المخزن كامل:\n` +
         `• عدد المواد: ${s.products.length}\n` +
         `• إجمالي القطع/الأزواج: ${totalPieces}\n` +
-        `• قيمة المخزون الإجمالية: ${fmtMoney(totalValue)}\n\n` +
+        `• القيمة الكلية: ${fmtMoney(totalValue)}\n\n` +
         lines.join('\n');
     }
 
     function runAiDebtsAudit() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
-      if (!s) return;
       const debtors = s.customers.filter(c => Number(c.debt || 0) > 0).sort((a, b) => Number(b.debt || 0) - Number(a.debt || 0));
       const totalDebt = debtors.reduce((sum, c) => sum + Number(c.debt || 0), 0);
       if (!debtors.length) {
         out.textContent = `💳 فحص الديون:\nلا توجد ديون مستحقة حالياً (الإجمالي: ${fmtMoney(0)}).`;
         return;
       }
-      const list = debtors.map((c, idx) => `${idx + 1}. ${c.name} — الدين: ${fmtMoney(c.debt)} ${c.phone ? '(' + c.phone + ')' : ''}`);
+      const list = debtors.map((c, i) => `${i + 1}. ${c.name} — الدين: ${fmtMoney(c.debt)}`);
       out.textContent =
-        `💳 تقرير فحص الديون:\n` +
+        `💳 فحص الديون:\n` +
         `• عدد العملاء المدينين: ${debtors.length}\n` +
-        `• إجمالي الديون المستحقة: ${fmtMoney(totalDebt)}\n\n` +
+        `• إجمالي الديون: ${fmtMoney(totalDebt)}\n\n` +
         list.join('\n');
     }
 
     function runAiLowStockAlerts() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
-      if (!s || !s.products.length) {
-        out.textContent = '⚠️ لا توجد مواد في المخزن لفحص النفاد.';
-        return;
-      }
       const alerts = [];
       s.products.forEach(p => {
-        if (Number(p.qty || 0) <= 3) {
-          alerts.push(`• المادة "${p.name}" رصيدها الكلي منخفض (${p.qty})`);
-        }
+        if (Number(p.qty || 0) <= 3) alerts.push(`• "${p.name}" رصيده الكلي منخفض (${p.qty})`);
         Object.entries(p.sizes || {}).forEach(([sz, qv]) => {
-          if (Number(qv || 0) <= 1) {
-            alerts.push(`• "${p.name}" قياس [${sz}] متبقي منه (${qv})`);
-          }
+          if (Number(qv || 0) <= 1) alerts.push(`• "${p.name}" قياس [${sz}] متبقي (${qv})`);
         });
       });
-      if (!alerts.length) {
-        out.textContent = '⚠️ جميع المواد والقياسات متوفرة بأرصدة مطمئنة حالياً.';
-        return;
-      }
-      out.textContent = `⚠️ تنبيهات المواد والقياسات القريبة من النفاد:\n\n` + alerts.join('\n');
+      out.textContent = alerts.length
+        ? `⚠️ مواد وقياسات قريبة من النفاد:\n\n` + alerts.join('\n')
+        : '⚠️ لا توجد مواد أو قياسات قريبة من النفاد حالياً.';
     }
 
     function runAiAdjustSizeQty() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
       const raw = (document.getElementById('ai-paste-input').value || '').trim();
-      if (!s || !raw) {
+      if (!raw) {
         out.textContent = 'اكتب أمر تعديل القياس، مثلاً: تعديل قياس 42 للحذاء الرياضي إلى 10';
         return;
       }
-
       const sizeMatch = raw.match(/(?:قياس|مقاس|size)\s*[:\-]?\s*([A-Za-z0-9\u0600-\u06FF]+)/i);
       const qtyMatch = raw.match(/(?:إلى|الى|كمية|to|qty)\s*[:\-]?\s*(\d+)/i);
-      const isAddMode = /(?:زيادة|اضافة|إضافة|add)/i.test(raw);
-
       if (!sizeMatch || !qtyMatch) {
-        out.textContent = 'لم أتعرف على القياس أو الكمية. مثال صحيح: تعديل قياس 42 للحذاء الرياضي إلى 10';
+        out.textContent = 'حدد القياس والكمية بوضوح، مثل: تعديل قياس 42 للحذاء الرياضي إلى 10';
         return;
       }
-
       const targetSize = sizeMatch[1].trim();
       const targetQty = Math.max(0, Number(qtyMatch[1]));
-
       const namePart = raw
         .replace(/(?:تعديل|زيادة|اضافة|إضافة|adjust|add)/gi, '')
         .replace(/(?:قياس|مقاس|size)\s*[:\-]?\s*[A-Za-z0-9\u0600-\u06FF]+/gi, '')
@@ -1752,33 +1458,28 @@
 
       const prod = s.products.find(p => !namePart || p.name.toLowerCase().includes(namePart)) || s.products[0];
       if (!prod) {
-        out.textContent = 'لا توجد مادة مطابقة في المخزن لتعديل قياسها.';
+        out.textContent = 'لا توجد مادة في المخزن لتعديل قياسها.';
         return;
       }
-
       if (!prod.sizes) prod.sizes = {};
-      const currentSizeQty = Number(prod.sizes[targetSize] || 0);
-      const nextSizeQty = isAddMode ? currentSizeQty + targetQty : targetQty;
-      prod.sizes[targetSize] = nextSizeQty;
+      prod.sizes[targetSize] = targetQty;
       prod.qty = Object.values(prod.sizes).reduce((sum, v) => sum + Number(v || 0), 0);
-
       saveState();
       renderAll();
-      out.textContent = `✏️ تم تحديث "${prod.name}" قياس [${targetSize}] ليصبح (${nextSizeQty}) — الرصيد الكلي للمادة الآن: ${prod.qty}.`;
+      out.textContent = `✏️ تم تحديث "${prod.name}" قياس [${targetSize}] إلى (${targetQty}) — الرصيد الكلي الآن: ${prod.qty}.`;
     }
 
     function runAiImportInvoice() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
       const raw = (document.getElementById('ai-paste-input').value || '').trim();
-      if (!s || !raw) {
-        out.textContent = 'يرجى لصق نص فاتورة أو قائمة مواد أولاً.';
+      if (!raw) {
+        out.textContent = 'الصق نص الفاتورة أولاً.';
         return;
       }
-
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let addedCount = 0;
-      const summaryLines = [];
+      const summary = [];
 
       lines.forEach(line => {
         const priceMatch = line.match(/(?:سعر|price)\s*[:\-]?\s*(\d+)/i);
@@ -1814,42 +1515,49 @@
           id: 'AI-' + Date.now().toString().slice(-5) + '-' + (++addedCount),
           name: cleanName,
           price,
-          unit: 'قطعة',
           colors: ['افتراضي'],
           sizes: sizesObj,
           qty
         });
 
-        summaryLines.push(`✅ تمت إضافة: ${cleanName} | قياسات: ${parsedSizes.join(', ')} | كمية: ${qty} | سعر: ${fmtMoney(price)}`);
+        summary.push(`✅ تمت إضافة: ${cleanName} | قياسات: ${parsedSizes.join(', ')} | كمية: ${qty} | سعر: ${fmtMoney(price)}`);
       });
 
       saveState();
       renderAll();
-      out.textContent = `⚡ تمت معالجة الفاتورة وإضافة ${addedCount} مادة للمخزن:\n\n` + summaryLines.join('\n');
+      out.textContent = `⚡ تمت إضافة ${addedCount} مادة للمخزن:\n\n` + summary.join('\n');
     }
 
     function addCustomer() {
       const s = currentStore();
       const name = (document.getElementById('c-name').value || '').trim();
-      if (!s || !name) return;
+      const phone = (document.getElementById('c-phone').value || '').trim();
+      const msg = document.getElementById('cust-msg');
+      if (!name) {
+        msg.style.color = '#dc2626';
+        msg.textContent = 'اكتب اسم العميل أولاً.';
+        return;
+      }
       s.customers.push({
         id: 'CST-' + Date.now().toString().slice(-5),
         name,
-        phone: (document.getElementById('c-phone').value || '').trim(),
+        phone,
         debt: 0
       });
       document.getElementById('c-name').value = '';
       document.getElementById('c-phone').value = '';
       saveState();
+      msg.style.color = '#16a34a';
+      msg.textContent = 'تم حفظ العميل.';
       renderAll();
     }
 
     function renderCustomers() {
       const s = currentStore();
       const wrap = document.getElementById('customers-list');
-      if (!s || !s.customers.length) { wrap.innerHTML = ''; return; }
+      if (!s.customers.length) { wrap.innerHTML = ''; return; }
       wrap.innerHTML = s.customers.map(c => `
-        <div class="entity-card">
+        <div class="entity-card" style="cursor:default;">
           <div>
             <strong>${c.name}</strong>
             <div style="font-size:11.5px; color:var(--text-muted);">${c.phone || ''}</div>
@@ -1859,29 +1567,42 @@
       `).join('');
     }
 
-    function renderInvoices() {
+    function renderDebtsSection() {
       const s = currentStore();
-      const listEl = document.getElementById('invoices-list');
-      const prev = document.getElementById('invoice-preview');
-      if (!s || !s.invoices.length) {
-        listEl.innerHTML = '';
-        prev.innerHTML = `<p style="text-align:center; color:var(--text-muted);">${tr('noInvoices')}</p>`;
+      const totalDebt = s.customers.reduce((sum, c) => sum + Number(c.debt || 0), 0);
+      document.getElementById('debts-total-sum').textContent = fmtMoney(totalDebt);
+
+      const wrap = document.getElementById('debts-list');
+      const list = s.customers.filter(c => Number(c.debt || 0) > 0);
+      if (!list.length) {
+        wrap.innerHTML = '<div class="box-card" style="text-align:center;">لا توجد ديون مسجلة حالياً.</div>';
         return;
       }
-      listEl.innerHTML = s.invoices.map(x => `
-        <div class="entity-card" onclick="selectInvoice('${x.id}')">
-          <div><strong>#${x.id}</strong> — ${x.customer}<div style="font-size:11px; color:var(--text-muted);">${x.date}</div></div>
-          <strong>${fmtMoney(x.total)}</strong>
+      wrap.innerHTML = list.map(c => `
+        <div class="entity-card" style="cursor:default;">
+          <div>
+            <strong>${c.name}</strong>
+            <div style="font-size:11.5px; color:var(--text-muted);">${c.phone || ''}</div>
+          </div>
+          <strong>${fmtMoney(c.debt)}</strong>
         </div>
       `).join('');
+    }
 
+    function renderInvoices() {
+      const s = currentStore();
+      const prev = document.getElementById('invoice-preview');
+      if (!s.invoices.length) {
+        prev.innerHTML = '<p style="text-align:center; color:var(--text-muted);">لا توجد فواتير بعد.</p>';
+        return;
+      }
       const inv = s.invoices.find(x => x.id === s.selectedInvoiceId) || s.invoices[0];
       prev.innerHTML = `
         <div style="display:flex; justify-content:space-between; font-weight:800;">
-          <span>${s.name}</span>
           <span>#${inv.id}</span>
+          <span>${inv.date}</span>
         </div>
-        <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">${inv.date} — ${inv.customer}</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">العميل: ${inv.customer}</div>
         <table>
           <thead><tr><th>الصنف</th><th>اللون/القياس</th><th>الكمية</th><th>الإجمالي</th></tr></thead>
           <tbody>
@@ -1892,53 +1613,9 @@
       `;
     }
 
-    function selectInvoice(id) {
-      const s = currentStore();
-      if (!s) return;
-      s.selectedInvoiceId = id;
-      saveState();
-      renderInvoices();
-    }
-
-    function exportBackup() {
-      const s = currentStore();
-      if (!s) return;
-      const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${s.name}-backup.json`;
-      a.click();
-      document.getElementById('bak-msg').textContent = tr('addedOk');
-    }
-
-    function importBackup(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && typeof parsed === 'object') {
-            state.stores[state.user] = { ...currentStore(), ...parsed };
-            saveState();
-            renderAll();
-            document.getElementById('bak-msg').textContent = tr('addedOk');
-          }
-        } catch (e) {}
-      };
-      reader.readAsText(file);
-    }
-
     function renderKpis() {
       const s = currentStore();
-      if (!s) return;
-      const bizMap = {
-        general: tr('bizGeneral'),
-        clothes: tr('bizClothes'),
-        shoes: tr('bizShoes'),
-        food: tr('bizFood')
-      };
-      document.getElementById('active-biz-banner').textContent = `${s.name} • ${tr('bizPrefix')}${bizMap[s.bizType] || tr('bizGeneral')}`;
+      document.getElementById('session-banner').textContent = `الحساب: ${state.sessionUser || '—'}`;
       document.getElementById('kpi-sales').textContent = fmtMoney(s.invoices.reduce((a, b) => a + Number(b.total || 0), 0));
       document.getElementById('kpi-debts').textContent = fmtMoney(s.customers.reduce((a, b) => a + Number(b.debt || 0), 0));
       document.getElementById('kpi-items').textContent = String(s.products.length);
@@ -1946,22 +1623,21 @@
 
     function renderAll() {
       renderKpis();
+      renderCodesTracker();
       renderSizeSelector();
       renderWarehouse();
       renderProductsGrid();
       renderCartBadge();
       renderCart();
       renderCustomers();
+      renderDebtsSection();
       renderInvoices();
     }
 
     loadState();
-    applyLang();
     applyTheme();
-    if (state.user) {
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('app-shell').style.display = 'block';
-      openSection('sec-home');
+    if (state.sessionUser) {
+      showApp();
     }
   </script>
 </body>
