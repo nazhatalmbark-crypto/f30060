@@ -57,10 +57,10 @@
 
     .login-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: var(--bg-card);
       border-radius: 24px;
-      padding: 26px 20px;
+      padding: 24px 20px;
       box-shadow: 0 20px 45px rgba(23, 23, 34, 0.25);
       text-align: center;
     }
@@ -76,9 +76,40 @@
     }
 
     .login-card p {
-      margin: 0 0 18px;
-      font-size: 13px;
+      margin: 0 0 16px;
+      font-size: 12.5px;
       color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-muted);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    body.dark-theme .mode-btn.active {
+      color: #d5d0fa;
     }
 
     .form-group {
@@ -110,7 +141,7 @@
     }
 
     textarea {
-      min-height: 88px;
+      min-height: 86px;
       resize: vertical;
     }
 
@@ -157,10 +188,37 @@
       border: 1px solid var(--border);
     }
 
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
     .btn-full {
       width: 100%;
       padding: 11px;
       font-size: 13.5px;
+    }
+
+    .code-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      border: 1px dashed var(--primary);
+      font-size: 12.5px;
+      text-align: start;
+    }
+
+    .code-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-item:last-child {
+      border-bottom: none;
     }
 
     .app-shell {
@@ -170,7 +228,7 @@
       margin: 0 auto;
       min-height: 100vh;
       background: var(--bg-app);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       box-shadow: 0 0 40px rgba(23, 23, 34, 0.14);
       position: relative;
     }
@@ -221,7 +279,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -229,7 +287,7 @@
     .count-pill {
       background: var(--primary-soft);
       color: var(--primary-dark);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
@@ -278,7 +336,7 @@
     }
 
     .kpi-val {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--primary-dark);
       margin-top: 3px;
@@ -296,14 +354,14 @@
     .hub-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 11px;
     }
 
     .hub-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px 10px;
+      padding: 15px 10px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease;
@@ -315,8 +373,8 @@
     }
 
     .hub-icon {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       margin: 0 auto 8px;
       border-radius: 14px;
       background: var(--primary-soft);
@@ -332,7 +390,7 @@
     }
 
     .hub-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       margin-bottom: 3px;
     }
@@ -457,6 +515,15 @@
       color: #d5d0fa;
     }
 
+    .inv-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 2px;
+      border-top: 1px solid var(--border);
+    }
+
     .summary-line {
       display: flex;
       align-items: center;
@@ -495,6 +562,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      cursor: pointer;
     }
 
     .form-actions-end {
@@ -609,28 +677,60 @@
 </head>
 <body>
 
+  <!-- شاشة تسجيل الدخول + الأدمن + اختيار اللغة -->
   <div id="login-screen" class="login-screen">
     <div class="login-card">
       <h1 data-i18n="appTitle">إدارة المبيعات والمخازن</h1>
       <p data-i18n="appSubtitle">نظام متكامل للملابس، الأحذية، الأكل، والمخازن</p>
-      <div class="form-group">
-        <label for="login-name" data-i18n="loginLabel">اسم المتجر أو المستخدم</label>
-        <input type="text" id="login-name" data-i18n-ph="loginPh" placeholder="مثال: متجر الأحذية الحديثة" autocomplete="off" />
+
+      <div class="mode-switch">
+        <button type="button" id="tab-user-login" class="mode-btn active" onclick="switchAuthMode('user')" data-i18n="userLoginTab">دخول مستخدم / متجر</button>
+        <button type="button" id="tab-admin-login" class="mode-btn" onclick="switchAuthMode('admin')" data-i18n="adminLoginTab">حساب الأدمن (الأكواد)</button>
       </div>
-      <div class="form-group">
-        <label for="login-business-type" data-i18n="bizTypeLabel">نوع النشاط</label>
-        <select id="login-business-type">
-          <option value="general" data-i18n="bizGeneral">متجر عام / متنوع</option>
-          <option value="clothes" data-i18n="bizClothes">محل ملابس</option>
-          <option value="shoes" data-i18n="bizShoes">محل أحذية</option>
-          <option value="food" data-i18n="bizFood">مطعم / أكل / مواد غذائية</option>
-        </select>
+
+      <div id="auth-user-panel">
+        <div class="form-group">
+          <label for="login-name" data-i18n="loginLabel">اسم المستخدم أو المتجر</label>
+          <input type="text" id="login-name" data-i18n-ph="loginPh" placeholder="مثال: متجر الأحذية الحديثة" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="login-code" data-i18n="codeLabel">كود الدخول (اختياري)</label>
+          <input type="text" id="login-code" data-i18n-ph="codePh" placeholder="أدخل الكود المولد من الأدمن إن وجد" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="login-business-type" data-i18n="bizTypeLabel">نوع النشاط</label>
+          <select id="login-business-type">
+            <option value="general" data-i18n="bizGeneral">متجر عام / متنوع</option>
+            <option value="clothes" data-i18n="bizClothes">محل ملابس</option>
+            <option value="shoes" data-i18n="bizShoes">محل أحذية</option>
+            <option value="food" data-i18n="bizFood">مطعم / أكل / مواد غذائية</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="loginUser()" data-i18n="loginBtn">دخول للنظام</button>
       </div>
-      <button type="button" class="btn btn-primary btn-full" onclick="loginUser()" data-i18n="loginBtn">دخول للنظام</button>
-      <button type="button" class="btn btn-muted" style="margin-top:12px;" onclick="toggleLanguage()" id="login-lang-btn">English</button>
+
+      <div id="auth-admin-panel" style="display:none;">
+        <div class="form-group">
+          <label for="admin-pass" data-i18n="adminPassLabel">رمز الأدمن</label>
+          <input type="password" id="admin-pass" placeholder="ADMIN123" />
+        </div>
+        <div class="form-group">
+          <label for="code-for-user" data-i18n="codeForUserLabel">توليد كود لمستخدم أو متجر</label>
+          <input type="text" id="code-for-user" data-i18n-ph="codeForUserPh" placeholder="مثال: فرع البصرة أو أحمد" />
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="generateAccessCode()" data-i18n="btnGenCode">توليد كود جديد</button>
+        <div id="admin-msg" class="status-msg"></div>
+        <div id="generated-codes-list" class="code-box"></div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; justify-content:center; gap:8px;">
+        <button type="button" class="btn btn-muted" onclick="setLanguage('ar')" id="btn-lang-ar">العربية</button>
+        <button type="button" class="btn btn-muted" onclick="setLanguage('en')" id="btn-lang-en">English</button>
+      </div>
     </div>
   </div>
 
+  <!-- واجهة التطبيق الرئيسية -->
   <div id="app-shell" class="app-shell">
     <header class="top-bar no-print">
       <div class="top-bar-side">
@@ -648,6 +748,7 @@
     </header>
 
     <main class="content-area">
+      <!-- الرئيسية -->
       <section id="sec-home" class="view-section active">
         <div class="section-subtitle-pill" id="active-biz-banner">النشاط: متجر عام / متنوع</div>
 
@@ -692,14 +793,15 @@
             <div class="hub-title" data-i18n="hubCustomers">العملاء والديون</div>
             <div class="hub-desc" data-i18n="hubCustomersDesc">إدارة الحسابات والواصل</div>
           </div>
-          <div class="hub-card" onclick="openSection('sec-invoices')">
-            <div class="hub-icon">📄</div>
-            <div class="hub-title" data-i18n="hubInvoices">سجل الفواتير</div>
-            <div class="hub-desc" data-i18n="hubInvoicesDesc">عرض وطباعة الفواتير</div>
+          <div class="hub-card" onclick="openSection('sec-backup')">
+            <div class="hub-icon">💾</div>
+            <div class="hub-title" data-i18n="hubBackup">النسخ الاحتياطي</div>
+            <div class="hub-desc" data-i18n="hubBackupDesc">حفظ واستعادة البيانات</div>
           </div>
         </div>
       </section>
 
+      <!-- إضافة مادة مع قياسات متعددة ولون -->
       <section id="sec-add-product" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="addItemTitle">إضافة مادة مع كل القياسات</h3>
@@ -753,6 +855,7 @@
         </div>
       </section>
 
+      <!-- المخزن -->
       <section id="sec-warehouse" class="view-section">
         <div class="search-row">
           <input type="text" id="wh-search" data-i18n-ph="searchPh" placeholder="ابحث باسم المادة أو اللون أو القياس..." oninput="renderWarehouse()" />
@@ -761,6 +864,7 @@
         <div id="warehouse-list"></div>
       </section>
 
+      <!-- البيع -->
       <section id="sec-sales" class="view-section">
         <div class="search-row">
           <input type="text" id="pos-search" data-i18n-ph="searchPh" placeholder="ابحث بالاسم أو اللون أو القياس..." oninput="renderProductsGrid()" />
@@ -769,13 +873,15 @@
         <div id="products-grid" class="products-grid"></div>
       </section>
 
+      <!-- الفاتورة الحالية -->
       <section id="sec-cart" class="view-section">
         <div class="box-card">
           <div class="form-group">
             <label data-i18n="lblCustomer">العميل</label>
             <select id="cart-customer"></select>
           </div>
-          <div class="summary-line">
+          <div id="cart-items-list"></div>
+          <div class="summary-line" style="margin-top:10px;">
             <span data-i18n="lblTotal">المجموع</span>
             <strong id="cart-total">0</strong>
           </div>
@@ -792,11 +898,12 @@
         </div>
       </section>
 
+      <!-- المساعد الذكي -->
       <section id="sec-ai" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="aiTitle">المساعد الذكي</h3>
           <p style="font-size:12px; color:var(--text-muted); margin-top:0;" data-i18n="aiDesc">
-            اطلب جرد المخزن، افحص الديون أو المواد القريبة من النفاد، عدّل كمية قياس، أو الصق فاتورة لإضافتها.
+            جرد المخزن كامل، فحص الديون، تنبيه النفاد، تعديل كمية قياس، أو لصق فاتورة لإضافتها للمخزن.
           </p>
 
           <div class="form-row-2" style="margin-bottom:8px;">
@@ -822,6 +929,7 @@
         </div>
       </section>
 
+      <!-- العملاء والديون -->
       <section id="sec-customers" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="addCustTitle">إضافة عميل</h3>
@@ -840,12 +948,29 @@
         <div id="customers-list"></div>
       </section>
 
+      <!-- سجل الفواتير -->
       <section id="sec-invoices" class="view-section">
         <div style="display:flex; justify-content:space-between; align-items:center;" class="no-print">
           <h3 style="margin:0;" data-i18n="hubInvoices">سجل الفواتير</h3>
           <button type="button" class="btn btn-primary" onclick="window.print()" data-i18n="btnPrint">طباعة</button>
         </div>
+        <div id="invoices-list" class="no-print" style="margin-top:10px;"></div>
         <div id="invoice-preview" class="invoice-paper"></div>
+      </section>
+
+      <!-- النسخ الاحتياطي -->
+      <section id="sec-backup" class="view-section">
+        <div class="box-card">
+          <h3 style="margin-top:0;" data-i18n="hubBackup">النسخ الاحتياطي</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="exportBackup()" data-i18n="btnExport">تنزيل نسخة (.json)</button>
+            <label class="btn btn-soft" style="margin:0;">
+              <span data-i18n="btnImport">استعادة نسخة</span>
+              <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+            </label>
+          </div>
+          <div id="bak-msg" class="status-msg"></div>
+        </div>
       </section>
     </main>
 
@@ -869,19 +994,29 @@
   </div>
 
   <script>
-    const KEY = 'smart_pos_sizes_ai_v2';
+    const KEY = 'complete_pos_admin_ai_v3';
+    const ADMIN_SECRET = 'ADMIN123';
+
     const TEXT = {
       ar: {
         appTitle: 'إدارة المبيعات والمخازن',
         appSubtitle: 'نظام متكامل للملابس، الأحذية، الأكل، والمخازن',
-        loginLabel: 'اسم المتجر أو المستخدم',
+        userLoginTab: 'دخول مستخدم / متجر',
+        adminLoginTab: 'حساب الأدمن (الأكواد)',
+        loginLabel: 'اسم المستخدم أو المتجر',
         loginPh: 'مثال: متجر الأحذية الحديثة',
+        codeLabel: 'كود الدخول (اختياري)',
+        codePh: 'أدخل الكود المولد من الأدمن إن وجد',
         bizTypeLabel: 'نوع النشاط',
         bizGeneral: 'متجر عام / متنوع',
         bizClothes: 'محل ملابس',
         bizShoes: 'محل أحذية',
         bizFood: 'مطعم / أكل / مواد غذائية',
         loginBtn: 'دخول للنظام',
+        adminPassLabel: 'رمز الأدمن',
+        codeForUserLabel: 'توليد كود لمستخدم أو متجر',
+        codeForUserPh: 'مثال: فرع البصرة أو أحمد',
+        btnGenCode: 'توليد كود جديد',
         kpiSales: 'المبيعات',
         kpiDebts: 'الديون',
         kpiItems: 'المواد',
@@ -895,8 +1030,9 @@
         hubAiDesc: 'جرد، لصق فاتورة، وفحص الديون',
         hubCustomers: 'العملاء والديون',
         hubCustomersDesc: 'إدارة الحسابات والواصل',
+        hubBackup: 'النسخ الاحتياطي',
+        hubBackupDesc: 'حفظ واستعادة البيانات',
         hubInvoices: 'سجل الفواتير',
-        hubInvoicesDesc: 'عرض وطباعة الفواتير',
         addItemTitle: 'إضافة مادة مع كل القياسات',
         lblName: 'الاسم',
         phName: 'مثال: حذاء رياضي أو قميص',
@@ -917,7 +1053,7 @@
         lblRemaining: 'الباقي',
         btnCheckout: 'إتمام الفاتورة والطباعة',
         aiTitle: 'المساعد الذكي',
-        aiDesc: 'اطلب جرد المخزن، افحص الديون أو المواد القريبة من النفاد، عدّل كمية قياس، أو الصق فاتورة لإضافتها.',
+        aiDesc: 'جرد المخزن كامل، فحص الديون، تنبيه النفاد، تعديل كمية قياس، أو لصق فاتورة لإضافتها للمخزن.',
         btnAiInventory: '📦 جرد المخزن كامل',
         btnAiDebts: '💳 فحص الديون',
         btnAiLowStock: '⚠️ تنبيه المواد والقياسات القريبة من النفاد',
@@ -931,6 +1067,8 @@
         lblPhone: 'الهاتف',
         btnAddCust: 'حفظ العميل',
         btnPrint: 'طباعة',
+        btnExport: 'تنزيل نسخة (.json)',
+        btnImport: 'استعادة نسخة',
         navHome: 'الرئيسية',
         navSales: 'البيع',
         navWarehouse: 'المخزن',
@@ -938,25 +1076,33 @@
         navInvoices: 'السجل',
         cashCustomer: 'زبون نقدي',
         bizPrefix: 'النشاط: ',
-        addedOk: 'تم حفظ المادة بقياسات وكميات المخزن.',
+        addedOk: 'تم الحفظ بنجاح.',
         fillErr: 'اكتب اسم المادة، اختر قياساً واحداً على الأقل، وحدد سعراً.',
         noItems: 'لا توجد مواد في المخزن بعد.',
+        noInvoices: 'لا توجد فواتير بعد.',
         sizesCountLabel: 'عدد القياسات: ',
         colorsCountLabel: 'عدد الألوان: ',
-        totalQtyLabel: 'الرصيد الكلي: ',
-        noInvoices: 'لا توجد فواتير بعد.'
+        totalQtyLabel: 'الرصيد الكلي: '
       },
       en: {
         appTitle: 'Sales & Stock System',
         appSubtitle: 'Built for Clothes, Shoes, Food & General Stores',
-        loginLabel: 'Store or User Name',
+        userLoginTab: 'User / Store Login',
+        adminLoginTab: 'Admin (Access Codes)',
+        loginLabel: 'User or Store Name',
         loginPh: 'e.g., Modern Shoes Store',
+        codeLabel: 'Access Code (Optional)',
+        codePh: 'Enter admin-generated code if any',
         bizTypeLabel: 'Business Type',
         bizGeneral: 'General / Mixed Store',
         bizClothes: 'Clothing Store',
         bizShoes: 'Shoe Store',
         bizFood: 'Food / Restaurant / Grocery',
         loginBtn: 'Sign In',
+        adminPassLabel: 'Admin Passcode',
+        codeForUserLabel: 'Generate Code for User or Store',
+        codeForUserPh: 'e.g., Basra Branch or Ahmed',
+        btnGenCode: 'Generate Code',
         kpiSales: 'Sales',
         kpiDebts: 'Debts',
         kpiItems: 'Items',
@@ -970,8 +1116,9 @@
         hubAiDesc: 'Stock audit, paste bill & debts',
         hubCustomers: 'Customers & Debt',
         hubCustomersDesc: 'Balances & payments',
+        hubBackup: 'Backup',
+        hubBackupDesc: 'Save & restore data',
         hubInvoices: 'Invoices Log',
-        hubInvoicesDesc: 'View & print bills',
         addItemTitle: 'Add Item with All Sizes',
         lblName: 'Name',
         phName: 'e.g., Running Shoe or Shirt',
@@ -992,7 +1139,7 @@
         lblRemaining: 'Remaining',
         btnCheckout: 'Complete Invoice & Print',
         aiTitle: 'AI Assistant',
-        aiDesc: 'Run stock audit, check debts or low stock, adjust a specific size quantity, or paste an invoice.',
+        aiDesc: 'Full stock audit, check debts, low stock alerts, adjust size qty, or paste invoice text to add to stock.',
         btnAiInventory: '📦 Full Stock Audit',
         btnAiDebts: '💳 Check Debts',
         btnAiLowStock: '⚠️ Low Stock & Size Alerts',
@@ -1006,6 +1153,8 @@
         lblPhone: 'Phone',
         btnAddCust: 'Save Customer',
         btnPrint: 'Print',
+        btnExport: 'Download (.json)',
+        btnImport: 'Restore Backup',
         navHome: 'Home',
         navSales: 'Sell',
         navWarehouse: 'Stock',
@@ -1013,13 +1162,13 @@
         navInvoices: 'History',
         cashCustomer: 'Cash Customer',
         bizPrefix: 'Business: ',
-        addedOk: 'Item saved with its sizes and stock quantities.',
+        addedOk: 'Saved successfully.',
         fillErr: 'Enter item name, select at least one size, and set price.',
         noItems: 'No items in stock yet.',
+        noInvoices: 'No invoices yet.',
         sizesCountLabel: 'Sizes count: ',
         colorsCountLabel: 'Colors count: ',
-        totalQtyLabel: 'Total stock: ',
-        noInvoices: 'No invoices yet.'
+        totalQtyLabel: 'Total stock: '
       }
     };
 
@@ -1027,6 +1176,7 @@
       user: '',
       lang: 'ar',
       theme: 'light',
+      codes: [],
       stores: {}
     };
 
@@ -1050,6 +1200,7 @@
           state.user = p.user || '';
           state.lang = p.lang === 'en' ? 'en' : 'ar';
           state.theme = p.theme === 'dark' ? 'dark' : 'light';
+          state.codes = Array.isArray(p.codes) ? p.codes : [];
           state.stores = p.stores && typeof p.stores === 'object' ? p.stores : {};
         }
       } catch (e) {}
@@ -1083,8 +1234,11 @@
       document.documentElement.lang = isEn ? 'en' : 'ar';
       document.documentElement.dir = isEn ? 'ltr' : 'rtl';
       document.title = tr('appTitle');
-      document.getElementById('login-lang-btn').textContent = isEn ? 'عربي' : 'English';
       document.getElementById('top-lang-btn').textContent = isEn ? 'عربي' : 'EN';
+      document.getElementById('btn-lang-ar').classList.toggle('btn-primary', !isEn);
+      document.getElementById('btn-lang-ar').classList.toggle('btn-muted', isEn);
+      document.getElementById('btn-lang-en').classList.toggle('btn-primary', isEn);
+      document.getElementById('btn-lang-en').classList.toggle('btn-muted', !isEn);
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = tr(el.getAttribute('data-i18n'));
       });
@@ -1093,11 +1247,15 @@
       });
     }
 
-    function toggleLanguage() {
-      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+    function setLanguage(lang) {
+      state.lang = lang === 'en' ? 'en' : 'ar';
       applyLang();
       saveState();
       if (state.user) renderAll();
+    }
+
+    function toggleLanguage() {
+      setLanguage(state.lang === 'ar' ? 'en' : 'ar');
     }
 
     function applyTheme() {
@@ -1111,9 +1269,61 @@
       saveState();
     }
 
+    function switchAuthMode(mode) {
+      const isAdmin = mode === 'admin';
+      document.getElementById('tab-user-login').classList.toggle('active', !isAdmin);
+      document.getElementById('tab-admin-login').classList.toggle('active', isAdmin);
+      document.getElementById('auth-user-panel').style.display = isAdmin ? 'none' : 'block';
+      document.getElementById('auth-admin-panel').style.display = isAdmin ? 'block' : 'none';
+      if (isAdmin) renderGeneratedCodes();
+    }
+
+    function generateAccessCode() {
+      const pass = (document.getElementById('admin-pass').value || '').trim();
+      const target = (document.getElementById('code-for-user').value || 'مستخدم').trim();
+      const msg = document.getElementById('admin-msg');
+      if (pass !== ADMIN_SECRET) {
+        msg.style.color = '#dc2626';
+        msg.textContent = 'رمز الأدمن غير صحيح (الافتراضي: ADMIN123)';
+        return;
+      }
+      const code = 'POS-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+      state.codes.unshift({ code, target, createdAt: new Date().toLocaleDateString('ar-IQ') });
+      saveState();
+      msg.style.color = '#16a34a';
+      msg.textContent = 'تم توليد الكود بنجاح.';
+      document.getElementById('code-for-user').value = '';
+      renderGeneratedCodes();
+    }
+
+    function renderGeneratedCodes() {
+      const wrap = document.getElementById('generated-codes-list');
+      if (!state.codes.length) {
+        wrap.innerHTML = '<div style="color:var(--text-muted); font-size:11.5px;">لا توجد أكواد مولدة بعد.</div>';
+        return;
+      }
+      wrap.innerHTML = state.codes.slice(0, 8).map(c => `
+        <div class="code-item">
+          <div><strong>${c.code}</strong> <span style="color:var(--text-muted);">(${c.target})</span></div>
+          <button type="button" class="btn btn-soft" style="padding:3px 8px; font-size:11px;" onclick="useGeneratedCode('${c.code}', '${c.target}')">استخدام</button>
+        </div>
+      `).join('');
+    }
+
+    function useGeneratedCode(code, target) {
+      document.getElementById('login-code').value = code;
+      if (target && target !== 'مستخدم' && !document.getElementById('login-name').value.trim()) {
+        document.getElementById('login-name').value = target;
+      }
+      switchAuthMode('user');
+    }
+
     function loginUser() {
       const u = (document.getElementById('login-name').value || '').trim();
-      if (!u) return;
+      if (!u) {
+        alert(state.lang === 'en' ? 'Enter a user or store name.' : 'اكتب اسم المستخدم أو المتجر أولاً.');
+        return;
+      }
       state.user = u;
       const s = currentStore();
       s.bizType = document.getElementById('login-business-type').value || 'general';
@@ -1137,7 +1347,8 @@
       'sec-add-product': 'hubAddItem',
       'sec-ai': 'hubAi',
       'sec-customers': 'hubCustomers',
-      'sec-invoices': 'hubInvoices'
+      'sec-invoices': 'hubInvoices',
+      'sec-backup': 'hubBackup'
     };
 
     function openSection(id) {
@@ -1290,11 +1501,9 @@
               </div>
               <strong>${fmtMoney(p.price)}</strong>
             </div>
-
             <div class="meta-tags" style="margin-top:8px;">
               ${colorList.map(col => `<span class="mini-tag">🎨 ${col}</span>`).join('')}
             </div>
-
             <div class="meta-tags" style="margin-top:6px;">
               ${sizeEntries.map(([sz, qv]) => `<span class="badge-qty">${sz}: ${qv}</span>`).join('')}
             </div>
@@ -1380,6 +1589,16 @@
       const sel = document.getElementById('cart-customer');
       sel.innerHTML = `<option value="${tr('cashCustomer')}">${tr('cashCustomer')}</option>` +
         s.customers.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      const list = document.getElementById('cart-items-list');
+      list.innerHTML = s.cart.map(item => `
+        <div class="inv-item-row">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:11px; color:var(--text-muted);">${[item.color, item.size].filter(Boolean).join(' • ')} (${item.qty})</div>
+          </div>
+          <strong>${fmtMoney(item.qty * item.price)}</strong>
+        </div>
+      `).join('');
       updateCartBalance();
     }
 
@@ -1642,11 +1861,20 @@
 
     function renderInvoices() {
       const s = currentStore();
+      const listEl = document.getElementById('invoices-list');
       const prev = document.getElementById('invoice-preview');
       if (!s || !s.invoices.length) {
+        listEl.innerHTML = '';
         prev.innerHTML = `<p style="text-align:center; color:var(--text-muted);">${tr('noInvoices')}</p>`;
         return;
       }
+      listEl.innerHTML = s.invoices.map(x => `
+        <div class="entity-card" onclick="selectInvoice('${x.id}')">
+          <div><strong>#${x.id}</strong> — ${x.customer}<div style="font-size:11px; color:var(--text-muted);">${x.date}</div></div>
+          <strong>${fmtMoney(x.total)}</strong>
+        </div>
+      `).join('');
+
       const inv = s.invoices.find(x => x.id === s.selectedInvoiceId) || s.invoices[0];
       prev.innerHTML = `
         <div style="display:flex; justify-content:space-between; font-weight:800;">
@@ -1662,6 +1890,43 @@
         </table>
         <div style="margin-top:8px; font-weight:800;">المجموع: ${fmtMoney(inv.total)} | الواصل: ${fmtMoney(inv.paid)} | الباقي: ${fmtMoney(inv.remaining)}</div>
       `;
+    }
+
+    function selectInvoice(id) {
+      const s = currentStore();
+      if (!s) return;
+      s.selectedInvoiceId = id;
+      saveState();
+      renderInvoices();
+    }
+
+    function exportBackup() {
+      const s = currentStore();
+      if (!s) return;
+      const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${s.name}-backup.json`;
+      a.click();
+      document.getElementById('bak-msg').textContent = tr('addedOk');
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed === 'object') {
+            state.stores[state.user] = { ...currentStore(), ...parsed };
+            saveState();
+            renderAll();
+            document.getElementById('bak-msg').textContent = tr('addedOk');
+          }
+        } catch (e) {}
+      };
+      reader.readAsText(file);
     }
 
     function renderKpis() {
