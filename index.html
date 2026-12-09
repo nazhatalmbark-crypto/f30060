@@ -103,7 +103,7 @@
     }
 
     textarea {
-      min-height: 86px;
+      min-height: 70px;
       resize: vertical;
     }
 
@@ -704,13 +704,13 @@
           <div class="hub-card" onclick="openSection('sec-add-product')">
             <div class="hub-icon">➕</div>
             <div class="hub-title" data-i18n="hubAdd">إضافة مادة</div>
-            <div class="hub-desc" data-i18n="hubAddDesc">لون، قياسات متعددة، وكميات</div>
+            <div class="hub-desc" data-i18n="hubAddDesc">لكل المواد: غذائية، ملابس، أحذية</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-ai')">
             <div class="hub-icon">🤖</div>
             <div class="hub-title" data-i18n="hubAi">المساعد الذكي</div>
-            <div class="hub-desc" data-i18n="hubAiDesc">جرد، لصق فاتورة، وفحص الديون</div>
+            <div class="hub-desc" data-i18n="hubAiDesc">إضافة سريعة، جرد، وفحص الديون</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-customers')">
@@ -734,7 +734,7 @@
           <div class="hub-card" onclick="openSection('sec-warehouse')">
             <div class="hub-icon">📦</div>
             <div class="hub-title" data-i18n="hubWh">المخزن</div>
-            <div class="hub-desc" data-i18n="hubWhDesc">القياسات والألوان والرصيد</div>
+            <div class="hub-desc" data-i18n="hubWhDesc">الكميات والأسعار والرصيد</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-invoices')">
@@ -775,14 +775,27 @@
       <section id="sec-add-product" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="hubAdd">إضافة مادة</h3>
+
           <div class="form-group">
             <label for="p-name" data-i18n="lblName">اسم المادة</label>
-            <input type="text" id="p-name" placeholder="مثال: حذاء رياضي أو قميص" />
+            <input type="text" id="p-name" placeholder="مثال: رز، حليب، قميص، حذاء..." />
           </div>
+
           <div class="form-row-2">
             <div class="form-group">
-              <label for="p-color" data-i18n="lblColor">اللون</label>
-              <input type="text" id="p-color" placeholder="مثال: أسود" />
+              <label for="p-qty" data-i18n="lblQty">الكمية</label>
+              <input type="number" id="p-qty" min="1" value="1" placeholder="10" />
+            </div>
+            <div class="form-group">
+              <label for="p-color" data-i18n="lblColor">اللون / النوع (اختياري)</label>
+              <input type="text" id="p-color" placeholder="اختياري" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="p-buy-price" data-i18n="lblBuyPrice">سعر الشراء</label>
+              <input type="number" id="p-buy-price" min="0" placeholder="18000" />
             </div>
             <div class="form-group">
               <label for="p-price" data-i18n="lblPrice">سعر البيع</label>
@@ -791,13 +804,21 @@
           </div>
 
           <div class="form-group">
-            <label data-i18n="lblSelectSizes">اختر كل القياسات الموجودة لهذه المادة</label>
-            <div id="size-selector-chips" class="chips-row"></div>
+            <button type="button" class="btn btn-soft btn-full" onclick="toggleOptionalSizesBox()">
+              ⚙️ قياسات / أحجام إضافية (اختياري للملابس والأحذية)
+            </button>
           </div>
 
-          <div id="selected-sizes-qty-wrap" class="form-group" style="display:none;">
-            <label data-i18n="lblPerSizeQty">كمية كل قياس</label>
-            <div id="size-qty-inputs" class="size-qty-grid"></div>
+          <div id="optional-sizes-panel" style="display:none; margin-bottom:12px;">
+            <div class="form-group">
+              <label data-i18n="lblSelectSizes">اختر قياسات (اختياري)</label>
+              <div id="size-selector-chips" class="chips-row"></div>
+            </div>
+
+            <div id="selected-sizes-qty-wrap" class="form-group" style="display:none;">
+              <label data-i18n="lblPerSizeQty">كمية كل قياس</label>
+              <div id="size-qty-inputs" class="size-qty-grid"></div>
+            </div>
           </div>
 
           <div class="form-actions-end">
@@ -823,19 +844,39 @@
             <button type="button" class="btn btn-soft" onclick="runAiInventoryAudit()">📦 جرد المخزن كامل</button>
             <button type="button" class="btn btn-soft" onclick="runAiDebtsAudit()">💳 فحص الديون</button>
           </div>
-          <div style="margin-bottom:10px;">
-            <button type="button" class="btn btn-muted btn-full" onclick="runAiLowStockAlerts()">⚠️ تنبيه المواد والقياسات القريبة من النفاد</button>
+          <div style="margin-bottom:12px;">
+            <button type="button" class="btn btn-muted btn-full" onclick="runAiLowStockAlerts()">⚠️ تنبيه المواد القريبة من النفاد</button>
           </div>
 
           <div class="form-group">
-            <label for="ai-paste-input">لصق فاتورة لإضافتها للمخزن أو أمر تعديل قياس</label>
-            <textarea id="ai-paste-input" placeholder="مثال لصق فاتورة:&#10;كرسبي&#10;عدد 10&#10;سعر 15000"></textarea>
+            <label for="ai-item-name">اسم المادة</label>
+            <input type="text" id="ai-item-name" placeholder="مثال: سكر، زيت، كرسبي، قميص..." />
+          </div>
+
+          <div class="form-group">
+            <label for="ai-item-qty">الكمية</label>
+            <input type="number" id="ai-item-qty" min="1" placeholder="10" />
           </div>
 
           <div class="form-row-2">
-            <button type="button" class="btn btn-primary" onclick="runAiImportInvoice()">⚡ إضافة الفاتورة للمخزن</button>
-            <button type="button" class="btn btn-soft" onclick="runAiAdjustSizeQty()">✏️ تعديل قياس</button>
+            <div class="form-group">
+              <label for="ai-item-buy-price">سعر الشراء</label>
+              <input type="number" id="ai-item-buy-price" min="0" placeholder="10000" />
+            </div>
+            <div class="form-group">
+              <label for="ai-item-price">سعر البيع</label>
+              <input type="number" id="ai-item-price" min="0" placeholder="15000" />
+            </div>
           </div>
+
+          <button type="button" class="btn btn-primary btn-full" onclick="runAiAddSingleItem()">⚡ إضافة المادة للمخزن</button>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label for="ai-paste-input">أمر تعديل قياس أو كمية (اختياري)</label>
+            <textarea id="ai-paste-input" placeholder="مثال: تعديل قياس 42 للحذاء الرياضي إلى 10"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-soft btn-full" onclick="runAiAdjustSizeQty()">✏️ تعديل قياس</button>
 
           <div id="ai-output" class="ai-output-box">المساعد الذكي جاهز.</div>
         </div>
@@ -944,7 +985,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'yasir_pos_system_v5';
+    const STORAGE_KEY = 'yasir_pos_system_v7';
+    const MAIN_STORE_KEY = 'SHARED_MAIN_STORE';
     const ADMIN_NAMES = ['ياسر', 'yasir', 'admin'];
     const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -960,9 +1002,9 @@
         kpiDebts: 'الديون',
         kpiItems: 'المواد',
         hubAdd: 'إضافة مادة',
-        hubAddDesc: 'لون، قياسات متعددة، وكميات',
+        hubAddDesc: 'لكل المواد: غذائية، ملابس، أحذية',
         hubAi: 'المساعد الذكي',
-        hubAiDesc: 'جرد، لصق فاتورة، وفحص الديون',
+        hubAiDesc: 'إضافة سريعة، جرد، وفحص الديون',
         hubCust: 'إضافة عميل',
         hubCustDesc: 'إضافة زبون وحسابه',
         hubDebts: 'الديون',
@@ -970,15 +1012,17 @@
         hubPos: 'نقطة البيع',
         hubPosDesc: 'بيع واختيار المواد',
         hubWh: 'المخزن',
-        hubWhDesc: 'القياسات والألوان والرصيد',
+        hubWhDesc: 'الكميات والأسعار والرصيد',
         hubInv: 'سجل الفواتير',
         hubInvDesc: 'عرض وطباعة الفواتير',
         hubAdmin: 'لوحة توليد الأكواد',
         hubAdminDesc: 'أكواد شهرية (30 يوم) وتناقصها',
         lblName: 'اسم المادة',
-        lblColor: 'اللون',
+        lblQty: 'الكمية',
+        lblColor: 'اللون / النوع (اختياري)',
+        lblBuyPrice: 'سعر الشراء',
         lblPrice: 'سعر البيع',
-        lblSelectSizes: 'اختر كل القياسات الموجودة لهذه المادة',
+        lblSelectSizes: 'اختر قياسات (اختياري)',
         lblPerSizeQty: 'كمية كل قياس',
         btnSave: 'حفظ المادة',
         navHome: 'الرئيسية',
@@ -995,9 +1039,9 @@
         kpiDebts: 'Debts',
         kpiItems: 'Items',
         hubAdd: 'Add Item',
-        hubAddDesc: 'Color, multi-sizes & stock',
+        hubAddDesc: 'All items: groceries, clothes, shoes',
         hubAi: 'AI Assistant',
-        hubAiDesc: 'Stock audit, paste bill & debts',
+        hubAiDesc: 'Quick add, audit & debts',
         hubCust: 'Add Customer',
         hubCustDesc: 'Customer & balance',
         hubDebts: 'Debts',
@@ -1005,15 +1049,17 @@
         hubPos: 'Point of Sale',
         hubPosDesc: 'Select & sell items',
         hubWh: 'Warehouse',
-        hubWhDesc: 'Sizes, colors & stock',
+        hubWhDesc: 'Quantities, prices & stock',
         hubInv: 'Invoices',
         hubInvDesc: 'View & print invoices',
         hubAdmin: 'Code Generator',
         hubAdminDesc: '30-day paid codes & countdown',
         lblName: 'Item Name',
-        lblColor: 'Color',
+        lblQty: 'Quantity',
+        lblColor: 'Color / Type (Optional)',
+        lblBuyPrice: 'Buy Price',
         lblPrice: 'Selling Price',
-        lblSelectSizes: 'Select all available sizes for this item',
+        lblSelectSizes: 'Select sizes (Optional)',
         lblPerSizeQty: 'Quantity per size',
         btnSave: 'Save Item',
         navHome: 'Home',
@@ -1039,7 +1085,9 @@
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function loadState() {
@@ -1093,9 +1141,11 @@
     }
 
     function currentStore() {
-      const key = state.isAdmin ? 'ADMIN_YASIR' : (state.sessionUser || 'DEFAULT');
-      if (!state.stores[key]) {
-        state.stores[key] = {
+      if (!state.stores[MAIN_STORE_KEY]) {
+        const legacyStore = Object.values(state.stores).find(
+          st => st && ((st.products && st.products.length) || (st.customers && st.customers.length) || (st.invoices && st.invoices.length))
+        );
+        state.stores[MAIN_STORE_KEY] = legacyStore || {
           currency: 'د.ع',
           products: [],
           cart: [],
@@ -1104,7 +1154,7 @@
           selectedInvoiceId: null
         };
       }
-      return state.stores[key];
+      return state.stores[MAIN_STORE_KEY];
     }
 
     function fmtMoney(n) {
@@ -1138,6 +1188,7 @@
       if (ADMIN_NAMES.includes(cleanUser)) {
         state.sessionUser = 'ياسر';
         state.isAdmin = true;
+        currentStore();
         saveState();
         showApp();
         return;
@@ -1152,6 +1203,7 @@
         }
         state.sessionUser = `${username} (${rem} يوم متبقي)`;
         state.isAdmin = false;
+        currentStore();
         saveState();
         showApp();
         return;
@@ -1159,6 +1211,7 @@
 
       state.sessionUser = username;
       state.isAdmin = false;
+      currentStore();
       saveState();
       showApp();
     }
@@ -1171,6 +1224,7 @@
     }
 
     function logoutUser() {
+      saveState();
       state.sessionUser = '';
       state.isAdmin = false;
       saveState();
@@ -1250,6 +1304,11 @@
       }).join('');
     }
 
+    function toggleOptionalSizesBox() {
+      const panel = document.getElementById('optional-sizes-panel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+
     function renderSizeSelector() {
       const chipsWrap = document.getElementById('size-selector-chips');
       const qtyWrap = document.getElementById('selected-sizes-qty-wrap');
@@ -1297,28 +1356,41 @@
     function saveProductWithSizes() {
       const s = currentStore();
       const name = (document.getElementById('p-name').value || '').trim();
-      const color = (document.getElementById('p-color').value || 'افتراضي').trim() || 'افتراضي';
+      const qtyInput = Math.max(1, Number(document.getElementById('p-qty').value || 1));
+      const color = (document.getElementById('p-color').value || '').trim();
+      const buyPrice = Math.max(0, Number(document.getElementById('p-buy-price').value || 0));
       const price = Number(document.getElementById('p-price').value || 0);
       const msg = document.getElementById('p-msg');
 
-      if (!name || price <= 0 || !selectedSizesDraft.length) {
+      if (!name || price <= 0) {
         msg.style.color = '#dc2626';
-        msg.textContent = 'اكتب اسم المادة، حدد سعراً، واختر قياساً واحداً على الأقل.';
+        msg.textContent = 'اكتب اسم المادة وحدد سعر البيع.';
         return;
       }
 
       const sizesObj = {};
       let totalQty = 0;
-      selectedSizesDraft.forEach(sz => {
-        const q = Math.max(0, Number(sizeQtyMapDraft[sz] !== undefined ? sizeQtyMapDraft[sz] : 2));
-        sizesObj[sz] = q;
-        totalQty += q;
-      });
+
+      if (selectedSizesDraft.length) {
+        selectedSizesDraft.forEach(sz => {
+          const q = Math.max(0, Number(sizeQtyMapDraft[sz] !== undefined ? sizeQtyMapDraft[sz] : 2));
+          sizesObj[sz] = q;
+          totalQty += q;
+        });
+      } else {
+        sizesObj['عام'] = qtyInput;
+        totalQty = qtyInput;
+      }
 
       const existing = s.products.find(p => p.name.toLowerCase() === name.toLowerCase());
       if (existing) {
         existing.price = price;
-        if (!existing.colors.includes(color)) existing.colors.push(color);
+        if (buyPrice > 0) existing.buyPrice = buyPrice;
+        if (color && !(existing.colors || []).includes(color)) {
+          existing.colors = existing.colors || [];
+          existing.colors.push(color);
+        }
+        existing.sizes = existing.sizes || {};
         Object.keys(sizesObj).forEach(sz => {
           existing.sizes[sz] = Number(existing.sizes[sz] || 0) + sizesObj[sz];
         });
@@ -1327,8 +1399,9 @@
         s.products.push({
           id: 'PRD-' + Date.now().toString().slice(-6),
           name,
+          buyPrice,
           price,
-          colors: [color],
+          colors: color ? [color] : [],
           sizes: sizesObj,
           qty: totalQty
         });
@@ -1337,11 +1410,13 @@
       selectedSizesDraft = [];
       sizeQtyMapDraft = {};
       document.getElementById('p-name').value = '';
+      document.getElementById('p-qty').value = '1';
       document.getElementById('p-color').value = '';
+      document.getElementById('p-buy-price').value = '';
       document.getElementById('p-price').value = '';
       saveState();
       msg.style.color = '#16a34a';
-      msg.textContent = 'تم حفظ المادة بقياسات وكميات المخزن.';
+      msg.textContent = 'تم حفظ المادة في المخزن.';
       renderAll();
     }
 
@@ -1363,24 +1438,24 @@
       });
 
       wrap.innerHTML = filtered.map(p => {
-        const sizeEntries = Object.entries(p.sizes || {});
-        const colorList = p.colors && p.colors.length ? p.colors : ['افتراضي'];
+        const sizeEntries = Object.entries(p.sizes || {}).filter(([k, v]) => k !== 'عام' || Object.keys(p.sizes || {}).length === 1);
+        const colorList = p.colors || [];
         return `
           <div class="box-card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
                 <div style="font-weight:800; font-size:14px;">${p.name}</div>
                 <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">
-                  عدد القياسات: <strong>${sizeEntries.length}</strong> •
-                  عدد الألوان: <strong>${colorList.length}</strong> •
-                  الرصيد الكلي: <strong>${p.qty}</strong>
+                  شراء: <strong>${fmtMoney(p.buyPrice || 0)}</strong> •
+                  الرصيد: <strong>${p.qty}</strong>
                 </div>
               </div>
-              <strong>${fmtMoney(p.price)}</strong>
+              <div style="text-align:end;">
+                <div style="font-size:10.5px; color:var(--text-muted);">سعر البيع</div>
+                <strong>${fmtMoney(p.price)}</strong>
+              </div>
             </div>
-            <div class="meta-tags" style="margin-top:8px;">
-              ${colorList.map(col => `<span class="mini-tag">🎨 ${col}</span>`).join('')}
-            </div>
+            ${colorList.length ? `<div class="meta-tags" style="margin-top:8px;">${colorList.map(col => `<span class="mini-tag">${col}</span>`).join('')}</div>` : ''}
             <div class="meta-tags" style="margin-top:6px;">
               ${sizeEntries.map(([sz, qv]) => `<span class="badge-qty">${sz}: ${qv}</span>`).join('')}
             </div>
@@ -1438,16 +1513,16 @@
       );
 
       grid.innerHTML = list.map(p => {
-        const sCount = Object.keys(p.sizes || {}).length;
+        const extraSizes = Object.keys(p.sizes || {}).filter(k => k !== 'عام');
         const cCount = (p.colors || []).length;
         return `
           <div class="prod-card" onclick="addToCart('${p.id}')" style="cursor:pointer;">
             <div>
-              <div class="prod-thumb">👟</div>
+              <div class="prod-thumb">📦</div>
               <div style="font-weight:800; font-size:13px; margin-top:6px;">${p.name}</div>
               <div class="meta-tags">
-                <span class="mini-tag">${sCount} قياس</span>
-                <span class="mini-tag">${cCount} لون</span>
+                ${extraSizes.length ? `<span class="mini-tag">${extraSizes.length} قياس</span>` : ''}
+                ${cCount ? `<span class="mini-tag">${cCount} لون</span>` : ''}
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1525,7 +1600,7 @@
         <div class="inv-item-row">
           <div>
             <strong>${item.name}</strong>
-            <div style="font-size:11px; color:var(--text-muted);">${[item.color, item.size].filter(Boolean).join(' • ')} (${item.qty})</div>
+            <div style="font-size:11px; color:var(--text-muted);">${[item.color, item.size && item.size !== 'عام' ? item.size : ''].filter(Boolean).join(' • ')} (${item.qty})</div>
           </div>
           <strong>${fmtMoney(item.qty * item.price)}</strong>
         </div>
@@ -1595,6 +1670,57 @@
       window.print();
     }
 
+    function runAiAddSingleItem() {
+      const s = currentStore();
+      const out = document.getElementById('ai-output');
+      const nameEl = document.getElementById('ai-item-name');
+      const qtyEl = document.getElementById('ai-item-qty');
+      const buyPriceEl = document.getElementById('ai-item-buy-price');
+      const priceEl = document.getElementById('ai-item-price');
+
+      const name = (nameEl.value || '').trim();
+      const qty = Math.max(0, Number(qtyEl.value || 0));
+      const buyPrice = Math.max(0, Number(buyPriceEl.value || 0));
+      const price = Math.max(0, Number(priceEl.value || 0));
+
+      if (!name || qty <= 0 || price <= 0) {
+        out.textContent = 'يرجى إدخال اسم المادة، الكمية، وسعر البيع بشكل صحيح.';
+        return;
+      }
+
+      const existing = s.products.find(p => p.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.price = price;
+        if (buyPrice > 0) existing.buyPrice = buyPrice;
+        existing.sizes['عام'] = Number(existing.sizes['عام'] || 0) + qty;
+        existing.qty = Object.values(existing.sizes).reduce((a, b) => a + Number(b || 0), 0);
+      } else {
+        s.products.push({
+          id: 'AI-' + Date.now().toString().slice(-6),
+          name,
+          buyPrice,
+          price,
+          colors: [],
+          sizes: { 'عام': qty },
+          qty
+        });
+      }
+
+      nameEl.value = '';
+      qtyEl.value = '';
+      buyPriceEl.value = '';
+      priceEl.value = '';
+
+      saveState();
+      renderAll();
+      out.textContent =
+        `✅ تمت إضافة المادة للمخزن:\n` +
+        `• المادة: ${name}\n` +
+        `• الكمية: ${qty}\n` +
+        `• سعر الشراء: ${fmtMoney(buyPrice)}\n` +
+        `• سعر البيع: ${fmtMoney(price)}`;
+    }
+
     function runAiInventoryAudit() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
@@ -1603,20 +1729,23 @@
         return;
       }
       let totalPieces = 0;
-      let totalValue = 0;
+      let totalSellValue = 0;
+      let totalBuyValue = 0;
       const lines = s.products.map((p, idx) => {
         const qty = Number(p.qty || 0);
+        const buyP = Number(p.buyPrice || 0);
+        const sellP = Number(p.price || 0);
         totalPieces += qty;
-        totalValue += qty * Number(p.price || 0);
-        const szList = Object.entries(p.sizes || {}).map(([k, v]) => `${k}(${v})`).join(', ') || '-';
-        const colList = (p.colors || []).join(', ') || '-';
-        return `${idx + 1}. ${p.name} | ألوان: ${colList} | قياسات: ${szList} | الإجمالي: ${qty}`;
+        totalBuyValue += qty * buyP;
+        totalSellValue += qty * sellP;
+        return `${idx + 1}. ${p.name} | كمية: ${qty} | شراء: ${fmtMoney(buyP)} | بيع: ${fmtMoney(sellP)}`;
       });
       out.textContent =
         `📦 جرد المخزن كامل:\n` +
         `• عدد المواد: ${s.products.length}\n` +
-        `• إجمالي القطع/الأزواج: ${totalPieces}\n` +
-        `• القيمة الكلية: ${fmtMoney(totalValue)}\n\n` +
+        `• إجمالي الكمية: ${totalPieces}\n` +
+        `• إجمالي قيمة الشراء: ${fmtMoney(totalBuyValue)}\n` +
+        `• إجمالي قيمة البيع: ${fmtMoney(totalSellValue)}\n\n` +
         lines.join('\n');
     }
 
@@ -1642,31 +1771,28 @@
       const out = document.getElementById('ai-output');
       const alerts = [];
       s.products.forEach(p => {
-        if (Number(p.qty || 0) <= 3) alerts.push(`• "${p.name}" رصيده الكلي منخفض (${p.qty})`);
-        Object.entries(p.sizes || {}).forEach(([sz, qv]) => {
-          if (Number(qv || 0) <= 1) alerts.push(`• "${p.name}" قياس [${sz}] متبقي (${qv})`);
-        });
+        if (Number(p.qty || 0) <= 3) alerts.push(`• "${p.name}" رصيده منخفض (${p.qty})`);
       });
       out.textContent = alerts.length
-        ? `⚠️ مواد وقياسات قريبة من النفاد:\n\n` + alerts.join('\n')
-        : '⚠️ لا توجد مواد أو قياسات قريبة من النفاد حالياً.';
+        ? `⚠️ مواد قريبة من النفاد:\n\n` + alerts.join('\n')
+        : '⚠️ لا توجد مواد قريبة من النفاد حالياً.';
     }
 
     function runAiAdjustSizeQty() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
-      const raw = (document.getElementById('ai-paste-input').value || '').trim();
+      const inputEl = document.getElementById('ai-paste-input');
+      const raw = (inputEl.value || '').trim();
       if (!raw) {
-        out.textContent = 'اكتب أمر تعديل القياس، مثلاً: تعديل قياس 42 للحذاء الرياضي إلى 10';
+        out.textContent = 'اكتب أمر التعديل، مثلاً: تعديل قياس 42 للحذاء الرياضي إلى 10';
         return;
       }
       const sizeMatch = raw.match(/(?:قياس|مقاس|size)\s*[:\-]?\s*([A-Za-z0-9\u0600-\u06FF]+)/i);
       const qtyMatch = raw.match(/(?:إلى|الى|كمية|عدد|to|qty)\s*[:\-]?\s*(\d+)/i);
-      if (!sizeMatch || !qtyMatch) {
-        out.textContent = 'حدد القياس والكمية بوضوح، مثل: تعديل قياس 42 للحذاء الرياضي إلى 10';
+      if (!qtyMatch) {
+        out.textContent = 'حدد الكمية بوضوح، مثل: تعديل سكر إلى 20';
         return;
       }
-      const targetSize = sizeMatch[1].trim();
       const targetQty = Math.max(0, Number(qtyMatch[1]));
       const namePart = raw
         .replace(/(?:تعديل|زيادة|اضافة|إضافة|adjust|add)/gi, '')
@@ -1677,91 +1803,22 @@
 
       const prod = s.products.find(p => !namePart || p.name.toLowerCase().includes(namePart)) || s.products[0];
       if (!prod) {
-        out.textContent = 'لا توجد مادة في المخزن لتعديل قياسها.';
+        out.textContent = 'لا توجد مادة في المخزن لتعديلها.';
         return;
       }
       if (!prod.sizes) prod.sizes = {};
-      prod.sizes[targetSize] = targetQty;
-      prod.qty = Object.values(prod.sizes).reduce((sum, v) => sum + Number(v || 0), 0);
-      saveState();
-      renderAll();
-      out.textContent = `✏️ تم تحديث "${prod.name}" قياس [${targetSize}] إلى (${targetQty}) — الرصيد الكلي الآن: ${prod.qty}.`;
-    }
-
-    function runAiImportInvoice() {
-      const s = currentStore();
-      const out = document.getElementById('ai-output');
-      const inputEl = document.getElementById('ai-paste-input');
-      const raw = (inputEl.value || '').trim();
-      if (!raw) {
-        out.textContent = 'الصق نص الفاتورة أولاً.';
-        return;
+      if (sizeMatch && sizeMatch[1]) {
+        const targetSize = sizeMatch[1].trim();
+        prod.sizes[targetSize] = targetQty;
+        prod.qty = Object.values(prod.sizes).reduce((sum, v) => sum + Number(v || 0), 0);
+      } else {
+        prod.sizes['عام'] = targetQty;
+        prod.qty = Object.values(prod.sizes).reduce((sum, v) => sum + Number(v || 0), 0);
       }
-
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const groupedBlocks = [];
-      let currentBlock = null;
-
-      lines.forEach(line => {
-        const isOnlyQtyOrPrice = /^(?:عدد|العدد|كمية|الكمية|qty|count|سعر|السعر|price|مقاس|قياس|size)\s*[:\-]?\s*[A-Za-z0-9\u0600-\u06FF,\s]+$/i.test(line);
-        if (isOnlyQtyOrPrice && currentBlock) {
-          currentBlock.push(line);
-        } else {
-          currentBlock = [line];
-          groupedBlocks.push(currentBlock);
-        }
-      });
-
-      let addedCount = 0;
-      const summary = [];
-
-      groupedBlocks.forEach(block => {
-        const combined = block.join(' ');
-        const priceMatch = combined.match(/(?:سعر|السعر|price)\s*[:\-]?\s*(\d+)/i);
-        const qtyMatch = combined.match(/(?:عدد|العدد|كمية|الكمية|qty|count)\s*[:\-]?\s*(\d+)/i);
-        const sizeMatch = combined.match(/(?:مقاس|قياس|size)\s*[:\-]?\s*([A-Za-z0-9\u0600-\u06FF,\s]+)/i);
-
-        const price = priceMatch ? Number(priceMatch[1]) : 10000;
-        const qty = qtyMatch ? Math.max(1, Number(qtyMatch[1])) : 1;
-
-        let parsedSizes = [];
-        if (sizeMatch && sizeMatch[1]) {
-          parsedSizes = sizeMatch[1]
-            .replace(/(?:عدد|العدد|كمية|الكمية|qty|count|سعر|السعر|price).*/i, '')
-            .split(/[,،]+/)
-            .map(x => x.trim())
-            .filter(Boolean);
-        }
-        if (!parsedSizes.length) parsedSizes = ['عام'];
-
-        const cleanName = combined
-          .replace(/(?:مقاس|قياس|size)\s*[:\-]?\s*[A-Za-z0-9\u0600-\u06FF,\s]+/i, '')
-          .replace(/(?:عدد|العدد|كمية|الكمية|qty|count)\s*[:\-]?\s*\d+/i, '')
-          .replace(/(?:سعر|السعر|price)\s*[:\-]?\s*\d+/i, '')
-          .trim() || 'مادة مستوردة';
-
-        const perSize = Math.max(1, Math.floor(qty / parsedSizes.length));
-        const sizesObj = {};
-        parsedSizes.forEach((sz, i) => {
-          sizesObj[sz] = i === parsedSizes.length - 1 ? Math.max(1, qty - perSize * (parsedSizes.length - 1)) : perSize;
-        });
-
-        s.products.push({
-          id: 'AI-' + Date.now().toString().slice(-5) + '-' + (++addedCount),
-          name: cleanName,
-          price,
-          colors: ['افتراضي'],
-          sizes: sizesObj,
-          qty
-        });
-
-        summary.push(`✅ تمت إضافة: ${cleanName} | قياسات: ${parsedSizes.join(', ')} | كمية: ${qty} | سعر: ${fmtMoney(price)}`);
-      });
-
       inputEl.value = '';
       saveState();
       renderAll();
-      out.textContent = `⚡ تمت إضافة ${addedCount} مادة للمخزن:\n\n` + summary.join('\n');
+      out.textContent = `✏️ تم تحديث "${prod.name}" — الرصيد الكلي الآن: ${prod.qty}.`;
     }
 
     function addCustomer() {
@@ -1845,9 +1902,9 @@
           العميل: ${inv.customer}${inv.customerPhone ? ' • ' + inv.customerPhone : ''}
         </div>
         <table>
-          <thead><tr><th>الصنف</th><th>اللون/القياس</th><th>الكمية</th><th>الإجمالي</th></tr></thead>
+          <thead><tr><th>الصنف</th><th>التفاصيل</th><th>الكمية</th><th>الإجمالي</th></tr></thead>
           <tbody>
-            ${inv.items.map(it => `<tr><td>${it.name}</td><td>${[it.color, it.size].filter(Boolean).join(' / ') || '-'}</td><td>${it.qty}</td><td>${fmtMoney(it.qty * it.price)}</td></tr>`).join('')}
+            ${inv.items.map(it => `<tr><td>${it.name}</td><td>${[it.color, it.size && it.size !== 'عام' ? it.size : ''].filter(Boolean).join(' / ') || '-'}</td><td>${it.qty}</td><td>${fmtMoney(it.qty * it.price)}</td></tr>`).join('')}
           </tbody>
         </table>
         <div style="margin-top:8px; font-weight:800;">المجموع: ${fmtMoney(inv.total)} | الواصل: ${fmtMoney(inv.paid)} | الباقي: ${fmtMoney(inv.remaining)}</div>
