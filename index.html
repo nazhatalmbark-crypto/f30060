@@ -56,10 +56,10 @@
 
     .login-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: var(--bg-card);
       border-radius: 24px;
-      padding: 28px 22px;
+      padding: 26px 22px;
       box-shadow: 0 20px 45px rgba(23, 23, 34, 0.25);
       text-align: center;
     }
@@ -612,7 +612,6 @@
 </head>
 <body>
 
-  <!-- واجهة تسجيل الدخول: اسم المستخدم + باسوورد + لغة -->
   <div id="login-screen" class="login-screen">
     <div class="login-card">
       <h1 data-i18n="loginTitle">تسجيل الدخول</h1>
@@ -633,7 +632,6 @@
     </div>
   </div>
 
-  <!-- داخل التطبيق -->
   <div id="app-shell" class="app-shell">
     <header class="top-bar no-print">
       <div class="top-bar-side">
@@ -650,7 +648,6 @@
     </header>
 
     <main class="content-area">
-      <!-- الرئيسية: جميع الخانات كدامك -->
       <section id="sec-home" class="view-section active">
         <div class="section-subtitle-pill" id="session-banner">الحساب: —</div>
 
@@ -720,7 +717,6 @@
         </div>
       </section>
 
-      <!-- لوحة توليد الأكواد داخل حساب الأدمن (ياسر) -->
       <section id="sec-admin-codes" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;">لوحة توليد الأكواد (نسخ مدفوعة — 30 يوم)</h3>
@@ -742,7 +738,6 @@
         </div>
       </section>
 
-      <!-- إضافة مادة مع اللون وجميع القياسات والكميات -->
       <section id="sec-add-product" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="hubAdd">إضافة مادة</h3>
@@ -779,7 +774,6 @@
         </div>
       </section>
 
-      <!-- المخزن -->
       <section id="sec-warehouse" class="view-section">
         <div class="search-row">
           <input type="text" id="wh-search" placeholder="ابحث باسم المادة أو اللون أو القياس..." oninput="renderWarehouse()" />
@@ -788,7 +782,6 @@
         <div id="warehouse-list"></div>
       </section>
 
-      <!-- المساعد الذكي -->
       <section id="sec-ai" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="hubAi">المساعد الذكي</h3>
@@ -814,7 +807,6 @@
         </div>
       </section>
 
-      <!-- إضافة عميل -->
       <section id="sec-customers" class="view-section">
         <div class="box-card">
           <h3 style="margin-top:0;" data-i18n="hubCust">إضافة عميل</h3>
@@ -832,7 +824,6 @@
         <div id="customers-list"></div>
       </section>
 
-      <!-- الديون -->
       <section id="sec-debts" class="view-section">
         <div class="box-card">
           <div class="summary-line">
@@ -843,7 +834,6 @@
         <div id="debts-list"></div>
       </section>
 
-      <!-- نقطة البيع -->
       <section id="sec-sales" class="view-section">
         <div class="search-row">
           <input type="text" id="pos-search" placeholder="ابحث بالاسم أو اللون أو القياس..." oninput="renderProductsGrid()" />
@@ -852,7 +842,6 @@
         <div id="products-grid" class="products-grid"></div>
       </section>
 
-      <!-- الفاتورة الحالية -->
       <section id="sec-cart" class="view-section">
         <div class="box-card">
           <div class="form-group">
@@ -876,7 +865,6 @@
         </div>
       </section>
 
-      <!-- سجل الفواتير -->
       <section id="sec-invoices" class="view-section">
         <div style="display:flex; justify-content:space-between; align-items:center;" class="no-print">
           <h3 style="margin:0;" data-i18n="hubInv">سجل الفواتير</h3>
@@ -906,7 +894,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'yasir_pos_system_v2';
+    const STORAGE_KEY = 'yasir_pos_system_v3';
     const ADMIN_NAMES = ['ياسر', 'yasir', 'admin'];
     const DAY_MS = 24 * 60 * 60 * 1000;
 
