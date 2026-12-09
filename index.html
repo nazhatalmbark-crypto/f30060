@@ -343,6 +343,40 @@
       margin-bottom: 12px;
     }
 
+    .customer-info-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .pay-mode-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-mode-btn {
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pay-mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     .chips-row {
       display: flex;
       flex-wrap: wrap;
@@ -795,7 +829,7 @@
 
           <div class="form-group">
             <label for="ai-paste-input">لصق فاتورة لإضافتها للمخزن أو أمر تعديل قياس</label>
-            <textarea id="ai-paste-input" placeholder="مثال لصق فاتورة:&#10;حذاء رياضي أسود مقاس 41, 42, 43 كمية 6 سعر 25000&#10;&#10;أو تعديل قياس:&#10;تعديل قياس 42 للحذاء الرياضي إلى 10"></textarea>
+            <textarea id="ai-paste-input" placeholder="مثال لصق فاتورة:&#10;كرسبي&#10;عدد 10&#10;سعر 15000"></textarea>
           </div>
 
           <div class="form-row-2">
@@ -817,6 +851,10 @@
           <div class="form-group">
             <label for="c-phone">رقم الهاتف</label>
             <input type="text" id="c-phone" placeholder="0770..." />
+          </div>
+          <div class="form-group">
+            <label for="c-note">ملاحظات / عنوان العميل</label>
+            <input type="text" id="c-note" placeholder="مثال: البصرة - العشار" />
           </div>
           <button type="button" class="btn btn-primary btn-full" onclick="addCustomer()">حفظ العميل</button>
           <div id="cust-msg" class="status-msg"></div>
@@ -845,10 +883,22 @@
       <section id="sec-cart" class="view-section">
         <div class="box-card">
           <div class="form-group">
-            <label for="cart-customer">العميل</label>
-            <select id="cart-customer"></select>
+            <label for="cart-customer">اختر العميل</label>
+            <select id="cart-customer" onchange="onCustomerSelectChange()"></select>
           </div>
+
+          <div id="cart-customer-details" class="customer-info-box"></div>
+
+          <div class="form-group">
+            <label>نوع البيع</label>
+            <div class="pay-mode-group">
+              <button type="button" id="btn-pay-cash" class="pay-mode-btn active" onclick="setPaymentMode('cash')">زبون نقدي</button>
+              <button type="button" id="btn-pay-credit" class="pay-mode-btn" onclick="setPaymentMode('credit')">آجل</button>
+            </div>
+          </div>
+
           <div id="cart-items-list"></div>
+
           <div class="summary-line" style="margin-top:10px;">
             <span>المجموع</span>
             <strong id="cart-total">0</strong>
@@ -894,7 +944,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'yasir_pos_system_v3';
+    const STORAGE_KEY = 'yasir_pos_system_v5';
     const ADMIN_NAMES = ['ياسر', 'yasir', 'admin'];
     const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -982,6 +1032,7 @@
 
     let selectedSizesDraft = [];
     let sizeQtyMapDraft = {};
+    let paymentMode = 'cash';
 
     function tr(k) {
       return (TEXT[state.lang] && TEXT[state.lang][k]) || TEXT.ar[k] || k;
@@ -1408,11 +1459,67 @@
       }).join('');
     }
 
+    function setPaymentMode(mode) {
+      paymentMode = mode === 'credit' ? 'credit' : 'cash';
+      document.getElementById('btn-pay-cash').classList.toggle('active', paymentMode === 'cash');
+      document.getElementById('btn-pay-credit').classList.toggle('active', paymentMode === 'credit');
+      const total = currentStore().cart.reduce((sum, i) => sum + Number(i.qty || 0) * Number(i.price || 0), 0);
+      const paidEl = document.getElementById('cart-paid');
+      if (paymentMode === 'cash') {
+        paidEl.value = total;
+      } else {
+        paidEl.value = 0;
+      }
+      updateCartBalance();
+    }
+
+    function renderSelectedCustomerInfo() {
+      const s = currentStore();
+      const sel = document.getElementById('cart-customer');
+      const infoBox = document.getElementById('cart-customer-details');
+      const selectedId = sel.value;
+
+      if (!selectedId || selectedId === '__CASH_WALKIN__') {
+        infoBox.innerHTML = '<div><strong>النوع:</strong> زبون نقدي (بدون عميل مسجل)</div>';
+        return;
+      }
+
+      const cust = s.customers.find(c => c.id === selectedId);
+      if (!cust) {
+        infoBox.innerHTML = '';
+        return;
+      }
+
+      infoBox.innerHTML = `
+        <div><strong>الاسم:</strong> ${cust.name}</div>
+        <div><strong>الهاتف:</strong> ${cust.phone || 'غير مسجل'}</div>
+        ${cust.note ? `<div><strong>العنوان / ملاحظة:</strong> ${cust.note}</div>` : ''}
+        <div><strong>الدين السابق:</strong> ${fmtMoney(cust.debt || 0)}</div>
+      `;
+    }
+
+    function onCustomerSelectChange() {
+      const val = document.getElementById('cart-customer').value;
+      if (val === '__CASH_WALKIN__') {
+        setPaymentMode('cash');
+      }
+      renderSelectedCustomerInfo();
+    }
+
     function renderCart() {
       const s = currentStore();
       const sel = document.getElementById('cart-customer');
-      sel.innerHTML = `<option value="زبون نقدي">زبون نقدي</option>` +
-        s.customers.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      const prevVal = sel.value;
+
+      sel.innerHTML = `<option value="__CASH_WALKIN__">زبون نقدي</option>` +
+        s.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+      if (prevVal && (prevVal === '__CASH_WALKIN__' || s.customers.some(c => c.id === prevVal))) {
+        sel.value = prevVal;
+      }
+
+      renderSelectedCustomerInfo();
+
       const list = document.getElementById('cart-items-list');
       list.innerHTML = s.cart.map(item => `
         <div class="inv-item-row">
@@ -1430,7 +1537,7 @@
       const s = currentStore();
       const total = s.cart.reduce((sum, i) => sum + Number(i.qty || 0) * Number(i.price || 0), 0);
       const paidEl = document.getElementById('cart-paid');
-      if (document.activeElement !== paidEl && total > 0 && Number(paidEl.value || 0) === 0) {
+      if (document.activeElement !== paidEl && total > 0 && Number(paidEl.value || 0) === 0 && paymentMode === 'cash') {
         paidEl.value = total;
       }
       const paid = Math.max(0, Number(paidEl.value || 0));
@@ -1444,7 +1551,12 @@
       const total = s.cart.reduce((sum, i) => sum + i.qty * i.price, 0);
       const paid = Math.max(0, Number(document.getElementById('cart-paid').value || 0));
       const rem = Math.max(0, total - paid);
-      const customerName = document.getElementById('cart-customer').value || 'زبون نقدي';
+
+      const selId = document.getElementById('cart-customer').value;
+      const cust = s.customers.find(c => c.id === selId);
+      const customerLabel = cust
+        ? `${cust.name} (${paymentMode === 'credit' ? 'آجل' : 'زبون نقدي'})`
+        : (paymentMode === 'credit' ? 'زبون آجل' : 'زبون نقدي');
 
       s.cart.forEach(ci => {
         const prod = s.products.find(p => p.id === ci.id);
@@ -1456,14 +1568,17 @@
         }
       });
 
-      const cust = s.customers.find(c => c.name === customerName);
-      if (cust && rem > 0) cust.debt = Number(cust.debt || 0) + rem;
+      if (cust && rem > 0) {
+        cust.debt = Number(cust.debt || 0) + rem;
+      }
 
       const invId = 'INV-' + Date.now().toString().slice(-6);
       s.invoices.unshift({
         id: invId,
         date: new Date().toLocaleString('ar-IQ'),
-        customer: customerName,
+        customer: customerLabel,
+        customerPhone: cust ? cust.phone : '',
+        paymentMode,
         items: s.cart.map(x => ({ ...x })),
         total,
         paid,
@@ -1471,6 +1586,9 @@
       });
       s.selectedInvoiceId = invId;
       s.cart = [];
+      paymentMode = 'cash';
+      document.getElementById('btn-pay-cash').classList.add('active');
+      document.getElementById('btn-pay-credit').classList.remove('active');
       document.getElementById('cart-paid').value = '0';
       saveState();
       renderAll();
@@ -1543,7 +1661,7 @@
         return;
       }
       const sizeMatch = raw.match(/(?:قياس|مقاس|size)\s*[:\-]?\s*([A-Za-z0-9\u0600-\u06FF]+)/i);
-      const qtyMatch = raw.match(/(?:إلى|الى|كمية|to|qty)\s*[:\-]?\s*(\d+)/i);
+      const qtyMatch = raw.match(/(?:إلى|الى|كمية|عدد|to|qty)\s*[:\-]?\s*(\d+)/i);
       if (!sizeMatch || !qtyMatch) {
         out.textContent = 'حدد القياس والكمية بوضوح، مثل: تعديل قياس 42 للحذاء الرياضي إلى 10';
         return;
@@ -1553,7 +1671,7 @@
       const namePart = raw
         .replace(/(?:تعديل|زيادة|اضافة|إضافة|adjust|add)/gi, '')
         .replace(/(?:قياس|مقاس|size)\s*[:\-]?\s*[A-Za-z0-9\u0600-\u06FF]+/gi, '')
-        .replace(/(?:لـ|ل|إلى|الى|كمية|to|qty)\s*[:\-]?\s*\d+/gi, '')
+        .replace(/(?:لـ|ل|إلى|الى|كمية|عدد|to|qty)\s*[:\-]?\s*\d+/gi, '')
         .trim()
         .toLowerCase();
 
@@ -1573,19 +1691,35 @@
     function runAiImportInvoice() {
       const s = currentStore();
       const out = document.getElementById('ai-output');
-      const raw = (document.getElementById('ai-paste-input').value || '').trim();
+      const inputEl = document.getElementById('ai-paste-input');
+      const raw = (inputEl.value || '').trim();
       if (!raw) {
         out.textContent = 'الصق نص الفاتورة أولاً.';
         return;
       }
+
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const groupedBlocks = [];
+      let currentBlock = null;
+
+      lines.forEach(line => {
+        const isOnlyQtyOrPrice = /^(?:عدد|العدد|كمية|الكمية|qty|count|سعر|السعر|price|مقاس|قياس|size)\s*[:\-]?\s*[A-Za-z0-9\u0600-\u06FF,\s]+$/i.test(line);
+        if (isOnlyQtyOrPrice && currentBlock) {
+          currentBlock.push(line);
+        } else {
+          currentBlock = [line];
+          groupedBlocks.push(currentBlock);
+        }
+      });
+
       let addedCount = 0;
       const summary = [];
 
-      lines.forEach(line => {
-        const priceMatch = line.match(/(?:سعر|price)\s*[:\-]?\s*(\d+)/i);
-        const qtyMatch = line.match(/(?:كمية|الكمية|qty|count)\s*[:\-]?\s*(\d+)/i);
-        const sizeMatch = line.match(/(?:مقاس|قياس|size)\s*[:\-]?\s*([A-Za-z0-9\u0600-\u06FF,\s]+)/i);
+      groupedBlocks.forEach(block => {
+        const combined = block.join(' ');
+        const priceMatch = combined.match(/(?:سعر|السعر|price)\s*[:\-]?\s*(\d+)/i);
+        const qtyMatch = combined.match(/(?:عدد|العدد|كمية|الكمية|qty|count)\s*[:\-]?\s*(\d+)/i);
+        const sizeMatch = combined.match(/(?:مقاس|قياس|size)\s*[:\-]?\s*([A-Za-z0-9\u0600-\u06FF,\s]+)/i);
 
         const price = priceMatch ? Number(priceMatch[1]) : 10000;
         const qty = qtyMatch ? Math.max(1, Number(qtyMatch[1])) : 1;
@@ -1593,17 +1727,17 @@
         let parsedSizes = [];
         if (sizeMatch && sizeMatch[1]) {
           parsedSizes = sizeMatch[1]
-            .replace(/(?:كمية|الكمية|qty|سعر|price).*/i, '')
+            .replace(/(?:عدد|العدد|كمية|الكمية|qty|count|سعر|السعر|price).*/i, '')
             .split(/[,،]+/)
             .map(x => x.trim())
             .filter(Boolean);
         }
         if (!parsedSizes.length) parsedSizes = ['عام'];
 
-        const cleanName = line
+        const cleanName = combined
           .replace(/(?:مقاس|قياس|size)\s*[:\-]?\s*[A-Za-z0-9\u0600-\u06FF,\s]+/i, '')
-          .replace(/(?:كمية|الكمية|qty|count)\s*[:\-]?\s*\d+/i, '')
-          .replace(/(?:سعر|price)\s*[:\-]?\s*\d+/i, '')
+          .replace(/(?:عدد|العدد|كمية|الكمية|qty|count)\s*[:\-]?\s*\d+/i, '')
+          .replace(/(?:سعر|السعر|price)\s*[:\-]?\s*\d+/i, '')
           .trim() || 'مادة مستوردة';
 
         const perSize = Math.max(1, Math.floor(qty / parsedSizes.length));
@@ -1624,6 +1758,7 @@
         summary.push(`✅ تمت إضافة: ${cleanName} | قياسات: ${parsedSizes.join(', ')} | كمية: ${qty} | سعر: ${fmtMoney(price)}`);
       });
 
+      inputEl.value = '';
       saveState();
       renderAll();
       out.textContent = `⚡ تمت إضافة ${addedCount} مادة للمخزن:\n\n` + summary.join('\n');
@@ -1633,6 +1768,7 @@
       const s = currentStore();
       const name = (document.getElementById('c-name').value || '').trim();
       const phone = (document.getElementById('c-phone').value || '').trim();
+      const note = (document.getElementById('c-note').value || '').trim();
       const msg = document.getElementById('cust-msg');
       if (!name) {
         msg.style.color = '#dc2626';
@@ -1643,10 +1779,12 @@
         id: 'CST-' + Date.now().toString().slice(-5),
         name,
         phone,
+        note,
         debt: 0
       });
       document.getElementById('c-name').value = '';
       document.getElementById('c-phone').value = '';
+      document.getElementById('c-note').value = '';
       saveState();
       msg.style.color = '#16a34a';
       msg.textContent = 'تم حفظ العميل.';
@@ -1661,7 +1799,7 @@
         <div class="entity-card" style="cursor:default;">
           <div>
             <strong>${c.name}</strong>
-            <div style="font-size:11.5px; color:var(--text-muted);">${c.phone || ''}</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">${c.phone || ''}${c.note ? ' • ' + c.note : ''}</div>
           </div>
           <span class="badge-qty">${fmtMoney(c.debt || 0)}</span>
         </div>
@@ -1703,7 +1841,9 @@
           <span>#${inv.id}</span>
           <span>${inv.date}</span>
         </div>
-        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">العميل: ${inv.customer}</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+          العميل: ${inv.customer}${inv.customerPhone ? ' • ' + inv.customerPhone : ''}
+        </div>
         <table>
           <thead><tr><th>الصنف</th><th>اللون/القياس</th><th>الكمية</th><th>الإجمالي</th></tr></thead>
           <tbody>
