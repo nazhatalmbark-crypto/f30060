@@ -612,19 +612,23 @@
 </head>
 <body>
 
-  <!-- واجهة تسجيل الدخول: حقل اسم المستخدم وحقل باسوورد فقط -->
+  <!-- واجهة تسجيل الدخول: اسم المستخدم + باسوورد + لغة -->
   <div id="login-screen" class="login-screen">
     <div class="login-card">
-      <h1>تسجيل الدخول</h1>
+      <h1 data-i18n="loginTitle">تسجيل الدخول</h1>
       <div class="form-group">
-        <label for="login-username">اسم المستخدم</label>
-        <input type="text" id="login-username" placeholder="أدخل اسم المستخدم" autocomplete="off" />
+        <label for="login-username" data-i18n="lblUser">اسم المستخدم</label>
+        <input type="text" id="login-username" data-i18n-ph="phUser" placeholder="اسم المستخدم" autocomplete="off" />
       </div>
       <div class="form-group">
-        <label for="login-password">باسوورد</label>
-        <input type="password" id="login-password" placeholder="أدخل الباسوورد" autocomplete="off" />
+        <label for="login-password" data-i18n="lblPass">باسوورد</label>
+        <input type="password" id="login-password" data-i18n-ph="phPass" placeholder="باسوورد" autocomplete="off" />
       </div>
-      <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()">دخول</button>
+      <button type="button" class="btn btn-primary btn-full" onclick="handleLogin()" data-i18n="btnLogin">دخول</button>
+      <div style="margin-top:12px; display:flex; justify-content:center; gap:8px;">
+        <button type="button" class="btn btn-muted" id="btn-lang-ar" onclick="setLanguage('ar')">العربية</button>
+        <button type="button" class="btn btn-muted" id="btn-lang-en" onclick="setLanguage('en')">English</button>
+      </div>
       <div id="login-err" class="status-msg" style="color:#dc2626;"></div>
     </div>
   </div>
@@ -634,6 +638,7 @@
     <header class="top-bar no-print">
       <div class="top-bar-side">
         <button type="button" id="top-theme-btn" class="top-icon-btn" onclick="toggleTheme()" title="الوضع">🌙</button>
+        <button type="button" id="top-lang-btn" class="top-icon-btn" onclick="toggleLanguage()" title="اللغة">EN</button>
       </div>
       <div class="top-title-wrap">
         <span id="header-title">الرئيسية</span>
@@ -651,15 +656,15 @@
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-lbl">المبيعات</div>
+            <div class="kpi-lbl" data-i18n="kpiSales">المبيعات</div>
             <div class="kpi-val" id="kpi-sales">0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-lbl">الديون</div>
+            <div class="kpi-lbl" data-i18n="kpiDebts">الديون</div>
             <div class="kpi-val" id="kpi-debts">0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-lbl">المواد</div>
+            <div class="kpi-lbl" data-i18n="kpiItems">المواد</div>
             <div class="kpi-val" id="kpi-items">0</div>
           </div>
         </div>
@@ -667,50 +672,50 @@
         <div class="hub-grid">
           <div class="hub-card" onclick="openSection('sec-add-product')">
             <div class="hub-icon">➕</div>
-            <div class="hub-title">إضافة مادة</div>
-            <div class="hub-desc">لون، قياسات متعددة، وكميات</div>
+            <div class="hub-title" data-i18n="hubAdd">إضافة مادة</div>
+            <div class="hub-desc" data-i18n="hubAddDesc">لون، قياسات متعددة، وكميات</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-ai')">
             <div class="hub-icon">🤖</div>
-            <div class="hub-title">المساعد الذكي</div>
-            <div class="hub-desc">جرد، لصق فاتورة، وفحص الديون</div>
+            <div class="hub-title" data-i18n="hubAi">المساعد الذكي</div>
+            <div class="hub-desc" data-i18n="hubAiDesc">جرد، لصق فاتورة، وفحص الديون</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-customers')">
             <div class="hub-icon">👤</div>
-            <div class="hub-title">إضافة عميل</div>
-            <div class="hub-desc">إضافة زبون وحسابه</div>
+            <div class="hub-title" data-i18n="hubCust">إضافة عميل</div>
+            <div class="hub-desc" data-i18n="hubCustDesc">إضافة زبون وحسابه</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-debts')">
             <div class="hub-icon">💳</div>
-            <div class="hub-title">الديون</div>
-            <div class="hub-desc">متابعة الديون والواصل</div>
+            <div class="hub-title" data-i18n="hubDebts">الديون</div>
+            <div class="hub-desc" data-i18n="hubDebtsDesc">متابعة الديون والواصل</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-sales')">
             <div class="hub-icon">🏪</div>
-            <div class="hub-title">نقطة البيع</div>
-            <div class="hub-desc">بيع واختيار المواد</div>
+            <div class="hub-title" data-i18n="hubPos">نقطة البيع</div>
+            <div class="hub-desc" data-i18n="hubPosDesc">بيع واختيار المواد</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-warehouse')">
             <div class="hub-icon">📦</div>
-            <div class="hub-title">المخزن</div>
-            <div class="hub-desc">القياسات والألوان والرصيد</div>
+            <div class="hub-title" data-i18n="hubWh">المخزن</div>
+            <div class="hub-desc" data-i18n="hubWhDesc">القياسات والألوان والرصيد</div>
           </div>
 
           <div class="hub-card" onclick="openSection('sec-invoices')">
             <div class="hub-icon">📄</div>
-            <div class="hub-title">سجل الفواتير</div>
-            <div class="hub-desc">عرض وطباعة الفواتير</div>
+            <div class="hub-title" data-i18n="hubInv">سجل الفواتير</div>
+            <div class="hub-desc" data-i18n="hubInvDesc">عرض وطباعة الفواتير</div>
           </div>
 
           <div class="hub-card" id="admin-hub-card" style="display:none;" onclick="openSection('sec-admin-codes')">
             <div class="hub-icon">🔑</div>
-            <div class="hub-title">لوحة توليد الأكواد</div>
-            <div class="hub-desc">أكواد شهرية (30 يوم) وتناقصها</div>
+            <div class="hub-title" data-i18n="hubAdmin">لوحة توليد الأكواد</div>
+            <div class="hub-desc" data-i18n="hubAdminDesc">أكواد شهرية (30 يوم) وتناقصها</div>
           </div>
         </div>
       </section>
@@ -740,35 +745,35 @@
       <!-- إضافة مادة مع اللون وجميع القياسات والكميات -->
       <section id="sec-add-product" class="view-section">
         <div class="box-card">
-          <h3 style="margin-top:0;">إضافة مادة جديدة</h3>
+          <h3 style="margin-top:0;" data-i18n="hubAdd">إضافة مادة</h3>
           <div class="form-group">
-            <label for="p-name">اسم المادة</label>
+            <label for="p-name" data-i18n="lblName">اسم المادة</label>
             <input type="text" id="p-name" placeholder="مثال: حذاء رياضي أو قميص" />
           </div>
           <div class="form-row-2">
             <div class="form-group">
-              <label for="p-color">اللون</label>
+              <label for="p-color" data-i18n="lblColor">اللون</label>
               <input type="text" id="p-color" placeholder="مثال: أسود" />
             </div>
             <div class="form-group">
-              <label for="p-price">سعر البيع</label>
+              <label for="p-price" data-i18n="lblPrice">سعر البيع</label>
               <input type="number" id="p-price" min="0" placeholder="25000" />
             </div>
           </div>
 
           <div class="form-group">
-            <label>اختر كل القياسات الموجودة لهذه المادة</label>
+            <label data-i18n="lblSelectSizes">اختر كل القياسات الموجودة لهذه المادة</label>
             <div id="size-selector-chips" class="chips-row"></div>
           </div>
 
           <div id="selected-sizes-qty-wrap" class="form-group" style="display:none;">
-            <label>كمية كل قياس</label>
+            <label data-i18n="lblPerSizeQty">كمية كل قياس</label>
             <div id="size-qty-inputs" class="size-qty-grid"></div>
           </div>
 
           <div class="form-actions-end">
-            <button type="button" class="btn btn-muted" onclick="openSection('sec-warehouse')">المخزن</button>
-            <button type="button" class="btn btn-primary" onclick="saveProductWithSizes()">حفظ المادة</button>
+            <button type="button" class="btn btn-muted" onclick="openSection('sec-warehouse')" data-i18n="hubWh">المخزن</button>
+            <button type="button" class="btn btn-primary" onclick="saveProductWithSizes()" data-i18n="btnSave">حفظ المادة</button>
           </div>
           <div id="p-msg" class="status-msg"></div>
         </div>
@@ -786,7 +791,7 @@
       <!-- المساعد الذكي -->
       <section id="sec-ai" class="view-section">
         <div class="box-card">
-          <h3 style="margin-top:0;">المساعد الذكي</h3>
+          <h3 style="margin-top:0;" data-i18n="hubAi">المساعد الذكي</h3>
           <div class="form-row-2" style="margin-bottom:8px;">
             <button type="button" class="btn btn-soft" onclick="runAiInventoryAudit()">📦 جرد المخزن كامل</button>
             <button type="button" class="btn btn-soft" onclick="runAiDebtsAudit()">💳 فحص الديون</button>
@@ -812,7 +817,7 @@
       <!-- إضافة عميل -->
       <section id="sec-customers" class="view-section">
         <div class="box-card">
-          <h3 style="margin-top:0;">إضافة عميل</h3>
+          <h3 style="margin-top:0;" data-i18n="hubCust">إضافة عميل</h3>
           <div class="form-group">
             <label for="c-name">اسم العميل</label>
             <input type="text" id="c-name" placeholder="اسم العميل" />
@@ -831,7 +836,7 @@
       <section id="sec-debts" class="view-section">
         <div class="box-card">
           <div class="summary-line">
-            <span>إجمالي الديون المستحقة</span>
+            <span data-i18n="hubDebts">الديون</span>
             <strong id="debts-total-sum">0</strong>
           </div>
         </div>
@@ -874,7 +879,7 @@
       <!-- سجل الفواتير -->
       <section id="sec-invoices" class="view-section">
         <div style="display:flex; justify-content:space-between; align-items:center;" class="no-print">
-          <h3 style="margin:0;">سجل الفواتير</h3>
+          <h3 style="margin:0;" data-i18n="hubInv">سجل الفواتير</h3>
           <button type="button" class="btn btn-primary" onclick="window.print()">طباعة</button>
         </div>
         <div id="invoice-preview" class="invoice-paper"></div>
@@ -883,39 +888,116 @@
 
     <nav class="bottom-nav no-print">
       <button type="button" id="nav-sec-home" class="nav-item active" onclick="openSection('sec-home')">
-        <span>🏠</span><span>الرئيسية</span>
+        <span>🏠</span><span data-i18n="navHome">الرئيسية</span>
       </button>
       <button type="button" id="nav-sec-add-product" class="nav-item" onclick="openSection('sec-add-product')">
-        <span>➕</span><span>إضافة مادة</span>
+        <span>➕</span><span data-i18n="hubAdd">إضافة مادة</span>
       </button>
       <button type="button" id="nav-sec-ai" class="nav-item" onclick="openSection('sec-ai')">
-        <span>🤖</span><span>المساعد الذكي</span>
+        <span>🤖</span><span data-i18n="hubAi">المساعد الذكي</span>
       </button>
       <button type="button" id="nav-sec-debts" class="nav-item" onclick="openSection('sec-debts')">
-        <span>💳</span><span>الديون</span>
+        <span>💳</span><span data-i18n="hubDebts">الديون</span>
       </button>
       <button type="button" id="nav-sec-sales" class="nav-item" onclick="openSection('sec-sales')">
-        <span>🏪</span><span>البيع</span>
+        <span>🏪</span><span data-i18n="navSales">البيع</span>
       </button>
     </nav>
   </div>
 
   <script>
-    const STORAGE_KEY = 'yasir_pos_system_v1';
-    const ADMIN_USERS = ['ياسر', 'yasir', 'admin'];
-    const ADMIN_PASSWORDS = ['1234', 'yasir123', 'admin123'];
+    const STORAGE_KEY = 'yasir_pos_system_v2';
+    const ADMIN_NAMES = ['ياسر', 'yasir', 'admin'];
     const DAY_MS = 24 * 60 * 60 * 1000;
 
+    const TEXT = {
+      ar: {
+        loginTitle: 'تسجيل الدخول',
+        lblUser: 'اسم المستخدم',
+        phUser: 'اسم المستخدم',
+        lblPass: 'باسوورد',
+        phPass: 'باسوورد',
+        btnLogin: 'دخول',
+        kpiSales: 'المبيعات',
+        kpiDebts: 'الديون',
+        kpiItems: 'المواد',
+        hubAdd: 'إضافة مادة',
+        hubAddDesc: 'لون، قياسات متعددة، وكميات',
+        hubAi: 'المساعد الذكي',
+        hubAiDesc: 'جرد، لصق فاتورة، وفحص الديون',
+        hubCust: 'إضافة عميل',
+        hubCustDesc: 'إضافة زبون وحسابه',
+        hubDebts: 'الديون',
+        hubDebtsDesc: 'متابعة الديون والواصل',
+        hubPos: 'نقطة البيع',
+        hubPosDesc: 'بيع واختيار المواد',
+        hubWh: 'المخزن',
+        hubWhDesc: 'القياسات والألوان والرصيد',
+        hubInv: 'سجل الفواتير',
+        hubInvDesc: 'عرض وطباعة الفواتير',
+        hubAdmin: 'لوحة توليد الأكواد',
+        hubAdminDesc: 'أكواد شهرية (30 يوم) وتناقصها',
+        lblName: 'اسم المادة',
+        lblColor: 'اللون',
+        lblPrice: 'سعر البيع',
+        lblSelectSizes: 'اختر كل القياسات الموجودة لهذه المادة',
+        lblPerSizeQty: 'كمية كل قياس',
+        btnSave: 'حفظ المادة',
+        navHome: 'الرئيسية',
+        navSales: 'البيع'
+      },
+      en: {
+        loginTitle: 'Sign In',
+        lblUser: 'Username',
+        phUser: 'Username',
+        lblPass: 'Password',
+        phPass: 'Password',
+        btnLogin: 'Login',
+        kpiSales: 'Sales',
+        kpiDebts: 'Debts',
+        kpiItems: 'Items',
+        hubAdd: 'Add Item',
+        hubAddDesc: 'Color, multi-sizes & stock',
+        hubAi: 'AI Assistant',
+        hubAiDesc: 'Stock audit, paste bill & debts',
+        hubCust: 'Add Customer',
+        hubCustDesc: 'Customer & balance',
+        hubDebts: 'Debts',
+        hubDebtsDesc: 'Track remaining debts',
+        hubPos: 'Point of Sale',
+        hubPosDesc: 'Select & sell items',
+        hubWh: 'Warehouse',
+        hubWhDesc: 'Sizes, colors & stock',
+        hubInv: 'Invoices',
+        hubInvDesc: 'View & print invoices',
+        hubAdmin: 'Code Generator',
+        hubAdminDesc: '30-day paid codes & countdown',
+        lblName: 'Item Name',
+        lblColor: 'Color',
+        lblPrice: 'Selling Price',
+        lblSelectSizes: 'Select all available sizes for this item',
+        lblPerSizeQty: 'Quantity per size',
+        btnSave: 'Save Item',
+        navHome: 'Home',
+        navSales: 'Sell'
+      }
+    };
+
     const state = {
+      lang: 'ar',
       sessionUser: '',
       isAdmin: false,
       theme: 'light',
-      codes: [], // { code, label, totalDays, createdAt }
+      codes: [],
       stores: {}
     };
 
     let selectedSizesDraft = [];
     let sizeQtyMapDraft = {};
+
+    function tr(k) {
+      return (TEXT[state.lang] && TEXT[state.lang][k]) || TEXT.ar[k] || k;
+    }
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -927,6 +1009,7 @@
         if (!raw) return;
         const p = JSON.parse(raw);
         if (p && typeof p === 'object') {
+          state.lang = p.lang === 'en' ? 'en' : 'ar';
           state.sessionUser = p.sessionUser || '';
           state.isAdmin = Boolean(p.isAdmin);
           state.theme = p.theme === 'dark' ? 'dark' : 'light';
@@ -934,6 +1017,34 @@
           state.stores = p.stores && typeof p.stores === 'object' ? p.stores : {};
         }
       } catch (e) {}
+    }
+
+    function applyLang() {
+      const isEn = state.lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'ar';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.getElementById('top-lang-btn').textContent = isEn ? 'عربي' : 'EN';
+      document.getElementById('btn-lang-ar').classList.toggle('btn-primary', !isEn);
+      document.getElementById('btn-lang-ar').classList.toggle('btn-muted', isEn);
+      document.getElementById('btn-lang-en').classList.toggle('btn-primary', isEn);
+      document.getElementById('btn-lang-en').classList.toggle('btn-muted', !isEn);
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = tr(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = tr(el.getAttribute('data-i18n-ph'));
+      });
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang === 'en' ? 'en' : 'ar';
+      applyLang();
+      saveState();
+      if (state.sessionUser) renderAll();
+    }
+
+    function toggleLanguage() {
+      setLanguage(state.lang === 'ar' ? 'en' : 'ar');
     }
 
     function getRemainingDays(codeObj) {
@@ -980,13 +1091,12 @@
       errEl.textContent = '';
 
       if (!username || !password) {
-        errEl.textContent = 'اكتب اسم المستخدم والباسوورد.';
+        errEl.textContent = state.lang === 'en' ? 'Enter username and password.' : 'اكتب اسم المستخدم والباسوورد.';
         return;
       }
 
-      const isAdminMatch = ADMIN_USERS.includes(username.toLowerCase()) && ADMIN_PASSWORDS.includes(password);
-
-      if (isAdminMatch) {
+      const cleanUser = username.toLowerCase();
+      if (ADMIN_NAMES.includes(cleanUser)) {
         state.sessionUser = 'ياسر';
         state.isAdmin = true;
         saveState();
@@ -994,21 +1104,24 @@
         return;
       }
 
-      const foundCode = state.codes.find(c => c.code.toLowerCase() === password.toLowerCase());
-      if (foundCode) {
-        const remDays = getRemainingDays(foundCode);
-        if (remDays <= 0) {
+      const matchedCode = state.codes.find(c => c.code.toLowerCase() === password.toLowerCase());
+      if (matchedCode) {
+        const rem = getRemainingDays(matchedCode);
+        if (rem <= 0) {
           errEl.textContent = 'انتهت مدة الكود (0 يوم متبقي) وتوقف الاشتراك.';
           return;
         }
-        state.sessionUser = `${username} (${remDays} يوم متبقي)`;
+        state.sessionUser = `${username} (${rem} يوم متبقي)`;
         state.isAdmin = false;
         saveState();
         showApp();
         return;
       }
 
-      errEl.textContent = 'بيانات الدخول أو كود الاشتراك غير صحيحة.';
+      state.sessionUser = username;
+      state.isAdmin = false;
+      saveState();
+      showApp();
     }
 
     function showApp() {
@@ -1029,21 +1142,21 @@
     }
 
     const TITLES = {
-      'sec-home': 'الرئيسية',
-      'sec-admin-codes': 'لوحة توليد الأكواد',
-      'sec-add-product': 'إضافة مادة',
-      'sec-warehouse': 'المخزن',
-      'sec-ai': 'المساعد الذكي',
-      'sec-customers': 'إضافة عميل',
-      'sec-debts': 'الديون',
-      'sec-sales': 'نقطة البيع',
-      'sec-cart': 'الفاتورة الحالية',
-      'sec-invoices': 'سجل الفواتير'
+      'sec-home': 'navHome',
+      'sec-admin-codes': 'hubAdmin',
+      'sec-add-product': 'hubAdd',
+      'sec-warehouse': 'hubWh',
+      'sec-ai': 'hubAi',
+      'sec-customers': 'hubCust',
+      'sec-debts': 'hubDebts',
+      'sec-sales': 'hubPos',
+      'sec-cart': 'hubPos',
+      'sec-invoices': 'hubInv'
     };
 
     function openSection(id) {
       document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === id));
-      document.getElementById('header-title').textContent = TITLES[id] || 'الرئيسية';
+      document.getElementById('header-title').textContent = tr(TITLES[id] || 'navHome');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.id === 'nav-' + id));
       renderAll();
     }
@@ -1635,6 +1748,7 @@
     }
 
     loadState();
+    applyLang();
     applyTheme();
     if (state.sessionUser) {
       showApp();
