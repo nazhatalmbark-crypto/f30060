@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مجهول بوس - إدارة المبيعات والمخازن وذمم العملاء</title>
+  <title>مجهول بوس - Majhool POS</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -46,15 +46,15 @@
     .auth-card {
       background: var(--card);
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       border-radius: 20px;
-      padding: 30px 24px;
+      padding: 28px 22px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
 
     .auth-logo {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       background: var(--primary-light);
       color: var(--primary);
       border-radius: 18px;
@@ -62,13 +62,13 @@
       align-items: center;
       justify-content: center;
       font-size: 30px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       font-weight: 800;
     }
 
     .auth-title {
       text-align: center;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 4px;
@@ -78,7 +78,30 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
     }
 
     .auth-tabs {
@@ -86,7 +109,7 @@
       background: #f1f5f9;
       border-radius: 12px;
       padding: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .auth-tab {
@@ -94,7 +117,7 @@
       text-align: center;
       padding: 9px 6px;
       border-radius: 9px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       border: none;
@@ -116,8 +139,16 @@
       display: block;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       color: var(--text);
+    }
+
+    .field-sub-lang {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
     }
 
     .form-control {
@@ -209,7 +240,7 @@
     /* ================= واجهة التطبيق ================= */
     #app-screen {
       display: none;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     .topbar {
@@ -226,7 +257,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       flex-wrap: wrap;
       gap: 8px;
@@ -256,7 +287,7 @@
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .trend-down {
@@ -268,7 +299,7 @@
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .trend-flat {
@@ -280,13 +311,14 @@
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
       gap: 7px;
+      flex-wrap: wrap;
     }
 
     .icon-pill {
@@ -313,7 +345,7 @@
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -384,7 +416,7 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -461,6 +493,10 @@
       padding: 9px 8px;
       border-bottom: 1px solid var(--border);
       text-align: right;
+    }
+
+    html[dir="ltr"] th, html[dir="ltr"] td {
+      text-align: left;
     }
 
     th {
@@ -576,6 +612,11 @@
       margin-bottom: 10px;
     }
 
+    html[dir="ltr"] .guide-item {
+      border-right: none;
+      border-left: 4px solid var(--primary);
+    }
+
     .guide-item h4 {
       color: var(--primary-dark);
       font-size: 14px;
@@ -590,6 +631,7 @@
 
     .guide-item ul {
       padding-right: 18px;
+      padding-left: 18px;
     }
 
     .bottom-nav {
@@ -671,53 +713,64 @@
 </head>
 <body>
 
-  <!-- ==================== 1. واجهة تسجيل الدخول الكاملة ==================== -->
+  <!-- ==================== 1. واجهة تسجيل الدخول ==================== -->
   <div id="auth-screen">
     <div class="auth-card">
       <div class="auth-logo">🏪</div>
-      <h1 class="auth-title">مجهول بوس</h1>
-      <p class="auth-subtitle">نظام إدارة المبيعات والمخازن وذمم العملاء</p>
+      <h1 class="auth-title" data-i18n="appTitle">مجهول بوس</h1>
+      <p class="auth-subtitle" data-i18n="appSubtitle">نظام إدارة المبيعات والمخازن وذمم العملاء</p>
+
+      <div class="lang-bar">
+        <button type="button" class="lang-btn active" id="lang-btn-ar" onclick="setLanguage('ar')">العربية</button>
+        <button type="button" class="lang-btn" id="lang-btn-en" onclick="setLanguage('en')">English</button>
+      </div>
 
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
-        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">إنشاء حساب محل</button>
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')" data-i18n="loginTab">تسجيل الدخول</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')" data-i18n="registerTab">إنشاء حساب محل</button>
       </div>
 
       <div id="auth-error" class="alert-error"></div>
 
       <form id="login-form" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label>اسم المستخدم</label>
+          <label data-i18n="usernameLbl">اسم المستخدم</label>
           <input type="text" id="login-username" class="form-control" placeholder="اسم المستخدم" required />
+          <span class="field-sub-lang">Username (Admin: ياسر)</span>
         </div>
         <div class="form-group">
-          <label>كلمة المرور</label>
+          <label data-i18n="passwordLbl">كلمة المرور</label>
           <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+          <span class="field-sub-lang">Password</span>
         </div>
-        <button type="submit" class="btn btn-primary">دخول إلى النظام</button>
+        <button type="submit" class="btn btn-primary" data-i18n="loginBtn">دخول إلى النظام</button>
       </form>
 
       <form id="register-form" style="display: none;" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label>اسم المحل أو الصيدلية أو المخزن</label>
+          <label data-i18n="storeNameLbl">اسم المحل أو المخزن</label>
           <input type="text" id="reg-store" class="form-control" placeholder="مثال: مخزن البركة" required />
+          <span class="field-sub-lang">Store / Warehouse Name</span>
         </div>
         <div class="form-group">
-          <label>اسم المستخدم</label>
+          <label data-i18n="usernameLbl">اسم المستخدم</label>
           <input type="text" id="reg-username" class="form-control" placeholder="اسم المستخدم" required />
+          <span class="field-sub-lang">Username</span>
         </div>
         <div class="form-group">
-          <label>كلمة المرور</label>
+          <label data-i18n="passwordLbl">كلمة المرور</label>
           <input type="password" id="reg-password" class="form-control" placeholder="اختر كلمة مرور" required />
+          <span class="field-sub-lang">Password</span>
         </div>
         <div class="form-group">
-          <label>العملة المعتمدة</label>
+          <label data-i18n="currencyLbl">العملة المعتمدة</label>
           <select id="reg-currency" class="form-control">
             <option value="د.ع">دينار عراقي (د.ع)</option>
             <option value="$">دولار أمريكي ($)</option>
           </select>
+          <span class="field-sub-lang">Currency (IQD / USD)</span>
         </div>
-        <button type="submit" class="btn btn-primary">حفظ الحساب والدخول</button>
+        <button type="submit" class="btn btn-primary" data-i18n="registerBtn">حفظ الحساب والدخول</button>
       </form>
     </div>
   </div>
@@ -732,43 +785,50 @@
           <span id="header-license-badge" class="badge-pill badge-trial">نسخة غير مفعّلة</span>
         </div>
         <div class="topbar-actions">
+          <button class="icon-pill" id="top-lang-btn" onclick="toggleLanguage()">🌐 EN / عربي</button>
           <button class="icon-pill" onclick="switchSection('cart')">
-            🛒 السلة <span id="top-cart-count" class="cart-count">0</span>
+            🛒 <span data-i18n="cartNav">السلة</span> <span id="top-cart-count" class="cart-count">0</span>
           </button>
           <button class="icon-pill" onclick="logout()">
-            🚪 خروج
+            🚪 <span data-i18n="logoutBtn">خروج</span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="container">
-      <!-- قسم 1: شاشة البيع مع حاسبة نسبة الصعود والنزول الفورية -->
+      <!-- قسم 1: شاشة البيع ونسبة الصعود والنزول -->
       <section id="sec-sales" class="section-page active">
         <div class="card">
           <div class="card-title">
-            <span>🛍️ شاشة البيع ومراقبة نسبة السعر</span>
-            <button class="btn btn-outline btn-sm" onclick="switchSection('add-item')">+ إضافة مادة</button>
+            <span data-i18n="salesTitle">🛍️ شاشة البيع ومؤشر الربح / الخسارة</span>
+            <button class="btn btn-outline btn-sm" onclick="switchSection('add-item')" data-i18n="addItemQuick">+ إضافة مادة</button>
           </div>
 
           <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
             <div style="font-size:13px; font-weight:800; color:var(--primary-dark); margin-bottom:8px;">
-              📈 اختبار/تعديل سعر البيع وحساب نسبة الصعود أو النزول بالسهم:
+              📈 مؤشر السعر: السهم الأخضر = ربحان | السهم الأحمر = خسران
+              <span class="field-sub-lang">Green Arrow = Profit | Red Arrow = Loss</span>
             </div>
             <div class="grid-2">
               <div class="form-group" style="margin-bottom:0;">
-                <label>السعر الأساسي / السابق</label>
+                <label data-i18n="basePriceLbl">سعر الكلفة / السابق</label>
                 <input type="number" id="calc-base-price" class="form-control" value="1000" min="0" step="any" oninput="updateLivePriceTrend()" />
+                <span class="field-sub-lang">Cost / Previous Price</span>
               </div>
               <div class="form-group" style="margin-bottom:0;">
-                <label>السعر الحالي / الجديد</label>
+                <label data-i18n="currentPriceLbl">سعر البيع الحالي</label>
                 <input type="number" id="calc-current-price" class="form-control" value="1200" min="0" step="any" oninput="updateLivePriceTrend()" />
+                <span class="field-sub-lang">Current / Selling Price</span>
               </div>
             </div>
             <div id="live-price-trend-box" style="margin-top:10px; font-size:13px; font-weight:800;"></div>
           </div>
 
-          <input type="text" id="sales-search" class="form-control" placeholder="ابحث باسم المادة..." oninput="renderSalesProducts()" />
+          <div class="form-group">
+            <input type="text" id="sales-search" class="form-control" placeholder="ابحث باسم المادة..." oninput="renderSalesProducts()" />
+            <span class="field-sub-lang">Search item by name</span>
+          </div>
           <div id="sales-products-grid" class="products-grid"></div>
         </div>
       </section>
@@ -777,39 +837,43 @@
       <section id="sec-cart" class="section-page">
         <div class="card">
           <div class="card-title">
-            <span>🧾 السلة وإصدار الفاتورة</span>
-            <button class="btn btn-danger btn-sm" onclick="clearCart()">تفريغ السلة</button>
+            <span data-i18n="cartTitle">🧾 السلة وإصدار الفاتورة</span>
+            <button class="btn btn-danger btn-sm" onclick="clearCart()" data-i18n="clearCartBtn">تفريغ السلة</button>
           </div>
           <div id="cart-items-container"></div>
           <div style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px;">
             <div class="grid-2">
               <div class="form-group">
-                <label>اختر المحل / العميل</label>
+                <label data-i18n="selectShopLbl">اختر المحل / العميل</label>
                 <select id="checkout-shop-select" class="form-control">
                   <option value="">-- عميل نقدي مباشر --</option>
                 </select>
+                <span class="field-sub-lang">Select Shop / Customer</span>
               </div>
               <div class="form-group">
-                <label>نوع الدفع</label>
+                <label data-i18n="paymentTypeLbl">نوع الدفع</label>
                 <select id="checkout-payment-type" class="form-control">
                   <option value="cash">نقدي (واصل بالكامل)</option>
                   <option value="debt">آجل / دين (يُسجل في ذمم العملاء)</option>
                 </select>
+                <span class="field-sub-lang">Payment Type (Cash / Credit Debt)</span>
               </div>
               <div class="form-group">
-                <label>خصم إضافي (مبلغ)</label>
+                <label data-i18n="discountLbl">خصم إضافي (مبلغ)</label>
                 <input type="number" id="checkout-discount" class="form-control" value="0" min="0" oninput="renderCart()" />
+                <span class="field-sub-lang">Additional Discount</span>
               </div>
               <div class="form-group">
-                <label>ملاحظات الفاتورة (اختياري)</label>
+                <label data-i18n="noteLbl">ملاحظات الفاتورة</label>
                 <input type="text" id="checkout-note" class="form-control" placeholder="ملاحظة..." />
+                <span class="field-sub-lang">Invoice Note</span>
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0; font-size: 17px; font-weight: 800;">
-              <span>المجموع النهائي:</span>
+              <span data-i18n="finalTotalLbl">المجموع النهائي:</span>
               <span id="cart-final-total" style="color: var(--primary);">0 د.ع</span>
             </div>
-            <button class="btn btn-primary" onclick="completeSale()">✅ إتمام البيع وإصدار فاتورة PDF</button>
+            <button class="btn btn-primary" onclick="completeSale()" data-i18n="completeSaleBtn">✅ إتمام البيع وإصدار فاتورة PDF</button>
           </div>
         </div>
       </section>
@@ -817,76 +881,85 @@
       <!-- قسم 3: إضافة مادة جديدة وتعديل/زيادة مادة موجودة مسبقاً -->
       <section id="sec-add-item" class="section-page">
         <div class="card">
-          <div class="card-title"><span>➕ إضافة مادة جديدة إلى المخزن</span></div>
+          <div class="card-title"><span data-i18n="addNewItemTitle">➕ إضافة مادة جديدة إلى المخزن</span></div>
           <form onsubmit="addNewProduct(event)">
             <div class="grid-2">
               <div class="form-group">
-                <label>اسم المادة</label>
+                <label data-i18n="itemNameLbl">اسم المادة</label>
                 <input type="text" id="new-prod-name" class="form-control" placeholder="اسم المادة" required />
+                <span class="field-sub-lang">Item Name</span>
               </div>
               <div class="form-group">
-                <label>الكمية المتوفرة</label>
+                <label data-i18n="itemQtyLbl">الكمية المتوفرة</label>
                 <input type="number" id="new-prod-qty" class="form-control" min="0" step="any" required />
+                <span class="field-sub-lang">Available Quantity</span>
               </div>
               <div class="form-group">
-                <label>سعر الشراء (الكلفة)</label>
+                <label data-i18n="itemCostLbl">سعر الشراء (الكلفة)</label>
                 <input type="number" id="new-prod-cost" class="form-control" min="0" step="any" oninput="previewNewItemTrend()" required />
+                <span class="field-sub-lang">Purchase Cost Price</span>
               </div>
               <div class="form-group">
-                <label>سعر البيع</label>
+                <label data-i18n="itemSalePriceLbl">سعر البيع</label>
                 <input type="number" id="new-prod-price" class="form-control" min="0" step="any" oninput="previewNewItemTrend()" required />
+                <span class="field-sub-lang">Selling Price</span>
               </div>
             </div>
             <div id="new-item-trend-preview" style="margin-bottom:10px; font-size:13px; font-weight:700;"></div>
-            <button type="submit" class="btn btn-primary">💾 حفظ المادة الجديدة</button>
+            <button type="submit" class="btn btn-primary" data-i18n="saveNewItemBtn">💾 حفظ المادة الجديدة</button>
           </form>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>🔄 اختيار مادة مضافة من قبل لتعديل الكمية والأسعار</span></div>
+          <div class="card-title"><span data-i18n="editExistingItemTitle">🔄 اختيار مادة مضافة من قبل لتعديل الكمية والأسعار</span></div>
           <form onsubmit="updateExistingProduct(event)">
             <div class="form-group">
-              <label>اختر المادة المضافة من قبل</label>
+              <label data-i18n="selectExistingItemLbl">اختر المادة المضافة من قبل</label>
               <select id="edit-prod-select" class="form-control" onchange="loadSelectedProductToEdit()" required>
                 <option value="">-- اختر مادة --</option>
               </select>
+              <span class="field-sub-lang">Choose Previously Added Item</span>
             </div>
             <div class="grid-2">
               <div class="form-group">
-                <label>إضافة كمية فوق الكمية الحالية</label>
+                <label data-i18n="addQtyLbl">إضافة كمية فوق الكمية الحالية</label>
                 <input type="number" id="edit-prod-add-qty" class="form-control" value="0" min="0" step="any" />
+                <span class="field-sub-lang">Add Quantity to Current Stock</span>
               </div>
               <div class="form-group">
-                <label>الكمية الإجمالية الجديدة</label>
+                <label data-i18n="totalQtyLbl">الكمية الإجمالية الجديدة</label>
                 <input type="number" id="edit-prod-total-qty" class="form-control" min="0" step="any" required />
+                <span class="field-sub-lang">New Total Quantity</span>
               </div>
               <div class="form-group">
-                <label>سعر الشراء (الكلفة)</label>
+                <label data-i18n="itemCostLbl">سعر الشراء (الكلفة)</label>
                 <input type="number" id="edit-prod-cost" class="form-control" min="0" step="any" oninput="previewEditItemTrend()" required />
+                <span class="field-sub-lang">Purchase Cost Price</span>
               </div>
               <div class="form-group">
-                <label>سعر البيع الجديد</label>
+                <label data-i18n="newSalePriceLbl">سعر البيع الجديد</label>
                 <input type="number" id="edit-prod-price" class="form-control" min="0" step="any" oninput="previewEditItemTrend()" required />
+                <span class="field-sub-lang">New Selling Price</span>
               </div>
             </div>
             <div id="edit-item-trend-preview" style="margin-bottom:10px; font-size:13px; font-weight:700;"></div>
-            <button type="submit" class="btn btn-primary">✅ تحديث المادة والأسعار</button>
+            <button type="submit" class="btn btn-primary" data-i18n="updateItemBtn">✅ تحديث المادة والأسعار</button>
           </form>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>📋 جدول المواد الحالية</span></div>
+          <div class="card-title"><span data-i18n="inventoryTableTitle">📋 جدول المواد الحالية</span></div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>المادة</th>
-                  <th>الكلفة</th>
-                  <th>سعر البيع</th>
-                  <th>نسبة التغير</th>
-                  <th>المتوفر</th>
-                  <th>تعديل سريع</th>
-                  <th>حذف</th>
+                  <th>المادة / Item</th>
+                  <th>الكلفة / Cost</th>
+                  <th>البيع / Price</th>
+                  <th>ربح أو خسارة / Status</th>
+                  <th>المتوفر / Qty</th>
+                  <th>تعديل / Edit</th>
+                  <th>حذف / Delete</th>
                 </tr>
               </thead>
               <tbody id="inventory-table-body"></tbody>
@@ -898,42 +971,46 @@
       <!-- قسم 4: إضافة عميل (قاعدة بيانات المحلات) -->
       <section id="sec-add-client" class="section-page">
         <div class="card">
-          <div class="card-title"><span>🏬 إضافة عميل (قاعدة بيانات المحلات)</span></div>
+          <div class="card-title"><span data-i18n="addClientTitle">🏬 إضافة عميل (قاعدة بيانات المحلات)</span></div>
           <form onsubmit="addShop(event)">
             <div class="grid-2">
               <div class="form-group">
                 <label>1. اسم المحل</label>
                 <input type="text" id="shop-name" class="form-control" placeholder="أدخل اسم المحل" required />
+                <span class="field-sub-lang">1. Shop Name</span>
               </div>
               <div class="form-group">
                 <label>2. العنوان</label>
                 <input type="text" id="shop-address" class="form-control" placeholder="المنطقة / الشارع" required />
+                <span class="field-sub-lang">2. Address</span>
               </div>
               <div class="form-group">
                 <label>3. رقم الهاتف</label>
                 <input type="tel" id="shop-phone" class="form-control" placeholder="07XXXXXXXXX" required />
+                <span class="field-sub-lang">3. Phone Number</span>
               </div>
               <div class="form-group">
                 <label>4. أقرب مكان للمحل</label>
                 <input type="text" id="shop-landmark" class="form-control" placeholder="قرب جامع / مدرسة / تقاطع..." required />
+                <span class="field-sub-lang">4. Nearest Landmark</span>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">➕ حفظ المحل في قاعدة البيانات</button>
+            <button type="submit" class="btn btn-primary" data-i18n="saveShopBtn">➕ حفظ المحل في قاعدة البيانات</button>
           </form>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>🏪 قاعدة بيانات المحلات المسجلة</span></div>
+          <div class="card-title"><span data-i18n="clientsDbTitle">🏪 قاعدة بيانات المحلات المسجلة</span></div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>اسم المحل</th>
-                  <th>العنوان</th>
-                  <th>رقم الهاتف</th>
-                  <th>أقرب مكان</th>
-                  <th>الذمة</th>
-                  <th>حذف</th>
+                  <th>اسم المحل / Shop</th>
+                  <th>العنوان / Address</th>
+                  <th>الهاتف / Phone</th>
+                  <th>أقرب مكان / Landmark</th>
+                  <th>الذمة / Debt</th>
+                  <th>حذف / Delete</th>
                 </tr>
               </thead>
               <tbody id="clients-list-tbody"></tbody>
@@ -946,32 +1023,32 @@
       <section id="sec-debts" class="section-page">
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-label">إجمالي ذمم العملاء (الديون)</div>
+            <div class="stat-label">إجمالي ذمم العملاء<br><small>Total Debts</small></div>
             <div id="stat-total-debts" class="stat-val" style="color: var(--danger);">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">عدد المحلات المدينة</div>
+            <div class="stat-label">عدد المحلات المدينة<br><small>Debtor Shops</small></div>
             <div id="stat-debtor-shops-count" class="stat-val">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">إجمالي المبالغ المسددة</div>
+            <div class="stat-label">إجمالي المبالغ المسددة<br><small>Total Paid</small></div>
             <div id="stat-total-paid" class="stat-val">0</div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-title">
-            <span>📒 ذمم العملاء (ابحث عن المحل واضغط عليه للسداد)</span>
-            <input type="text" id="shops-search" class="form-control" style="max-width: 230px; padding: 6px 10px; font-size: 12px;" placeholder="ابحث عن المحل..." oninput="renderShopsAndDebts()" />
+            <span data-i18n="debtsTitle">📒 ذمم العملاء (ابحث عن المحل واضغط عليه للسداد)</span>
+            <input type="text" id="shops-search" class="form-control" style="max-width: 240px; padding: 6px 10px; font-size: 12px;" placeholder="ابحث عن المحل / Search shop..." oninput="renderShopsAndDebts()" />
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>اسم المحل</th>
-                  <th>الهاتف والعنوان</th>
-                  <th>الذمة المتبقية</th>
-                  <th>سداد</th>
+                  <th>اسم المحل / Shop</th>
+                  <th>الهاتف والعنوان / Info</th>
+                  <th>الذمة المتبقية / Debt</th>
+                  <th>سداد / Pay</th>
                 </tr>
               </thead>
               <tbody id="shops-debts-tbody"></tbody>
@@ -980,7 +1057,10 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>🧾 سجل وصولات السداد الصادرة</span></div>
+          <div class="card-title">
+            <span data-i18n="receiptsTitle">🧾 قاعدة بيانات الوصولات المحفوظة</span>
+            <input type="text" id="receipts-search" class="form-control" style="max-width: 230px; padding: 6px 10px; font-size: 12px;" placeholder="بحث برقم الوصل أو المحل..." oninput="renderShopsAndDebts()" />
+          </div>
           <div id="payment-receipts-list"></div>
         </div>
       </section>
@@ -989,26 +1069,26 @@
       <section id="sec-reports" class="section-page">
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-label">مبيعات اليوم</div>
+            <div class="stat-label">مبيعات اليوم<br><small>Today Sales</small></div>
             <div id="stat-today-sales" class="stat-val">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">عدد فواتير اليوم</div>
+            <div class="stat-label">فواتير اليوم<br><small>Today Invoices</small></div>
             <div id="stat-today-count" class="stat-val">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">إجمالي المبيعات الكلي</div>
+            <div class="stat-label">إجمالي المبيعات<br><small>Total Sales</small></div>
             <div id="stat-total-sales" class="stat-val">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">صافي الأرباح</div>
+            <div class="stat-label">صافي الأرباح<br><small>Net Profit</small></div>
             <div id="stat-total-profit" class="stat-val">0</div>
           </div>
         </div>
 
         <div class="card" style="border: 1.5px solid var(--primary);">
           <div class="card-title">
-            <span>📅 فواتير اليوم (<span id="today-date-label"></span>)</span>
+            <span>📅 فواتير اليوم / Today Invoices (<span id="today-date-label"></span>)</span>
             <span id="today-summary-badge" class="badge-pill badge-pro">0 فاتورة</span>
           </div>
           <div id="today-invoices-list"></div>
@@ -1016,21 +1096,22 @@
 
         <div class="card">
           <div class="card-title">
-            <span>📑 سجل الفواتير الكلي</span>
-            <button class="btn btn-outline btn-sm" onclick="exportBackup()">💾 نسخة احتياطية</button>
+            <span data-i18n="allInvoicesTitle">📑 قاعدة بيانات الفواتير والوصولات الكلية</span>
+            <button class="btn btn-outline btn-sm" onclick="exportBackup()">💾 Backup / نسخة احتياطية</button>
           </div>
           <div id="invoices-list"></div>
         </div>
       </section>
 
-      <!-- قسم 7: إنشاء كود نسخة (للأدمن فقط) -->
+      <!-- قسم 7: إنشاء كود نسخة (للأدمن ياسر فقط) -->
       <section id="sec-admin-codes" class="section-page">
         <div class="card">
-          <div class="card-title"><span>🛡️ إنشاء كود نسخة (اشتراك شهر - 30 يوم)</span></div>
+          <div class="card-title"><span>🛡️ إنشاء كود نسخة (اشتراك شهر - 30 يوم) / Generate 30-Day Code</span></div>
           <form onsubmit="generateActivationCode(event)">
             <div class="form-group">
               <label>اسم الزبون أو المحل</label>
               <input type="text" id="gen-client-name" class="form-control" placeholder="اكتب اسم الزبون" required />
+              <span class="field-sub-lang">Client / Shop Name</span>
             </div>
             <button type="submit" class="btn btn-primary">⚡ إنشاء كود نسخة (30 يوم)</button>
           </form>
@@ -1040,21 +1121,21 @@
               <div style="font-size: 11px; color: var(--muted); font-weight: 700;">كود الاشتراك الشهري (30 يوم):</div>
               <div id="generated-code-value" class="code-text"></div>
             </div>
-            <button class="btn btn-accent btn-sm" onclick="copyGeneratedCode()">📋 نسخ الكود</button>
+            <button class="btn btn-accent btn-sm" onclick="copyGeneratedCode()">📋 نسخ / Copy</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>📜 سجل الأكواد الصادرة</span></div>
+          <div class="card-title"><span>📜 سجل الأكواد الصادرة / Issued Codes</span></div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>الكود</th>
-                  <th>الزبون</th>
-                  <th>المدة</th>
-                  <th>الحالة</th>
-                  <th>حذف</th>
+                  <th>الكود / Code</th>
+                  <th>الزبون / Client</th>
+                  <th>المدة / Duration</th>
+                  <th>الحالة / Status</th>
+                  <th>حذف / Delete</th>
                 </tr>
               </thead>
               <tbody id="admin-codes-tbody"></tbody>
@@ -1066,35 +1147,36 @@
       <!-- قسم 8: تفعيل النسخة والعداد التنازلي 30 يوم -->
       <section id="sec-activation" class="section-page">
         <div id="countdown-wrapper" class="countdown-card" style="display: none;">
-          <div style="font-size: 15px; font-weight: 800;">⏳ الوقت المتبقي من اشتراكك الشهري (30 يوم)</div>
+          <div style="font-size: 15px; font-weight: 800;">⏳ الوقت المتبقي من اشتراكك الشهري (30 يوم) / 30-Day Subscription Countdown</div>
           <div style="font-size: 12px; color: #d1fae5; margin-top: 3px;" id="countdown-plan-info"></div>
           <div class="countdown-grid">
             <div class="cd-unit">
               <span class="cd-num" id="cd-days">30</span>
-              <span class="cd-lbl">يوم</span>
+              <span class="cd-lbl">يوم / Days</span>
             </div>
             <div class="cd-unit">
               <span class="cd-num" id="cd-hours">00</span>
-              <span class="cd-lbl">ساعة</span>
+              <span class="cd-lbl">ساعة / Hours</span>
             </div>
             <div class="cd-unit">
               <span class="cd-num" id="cd-mins">00</span>
-              <span class="cd-lbl">دقيقة</span>
+              <span class="cd-lbl">دقيقة / Mins</span>
             </div>
             <div class="cd-unit">
               <span class="cd-num" id="cd-secs">00</span>
-              <span class="cd-lbl">ثانية</span>
+              <span class="cd-lbl">ثانية / Secs</span>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>🔑 تفعيل النسخة المدفوعة</span></div>
+          <div class="card-title"><span>🔑 تفعيل النسخة المدفوعة / Activate Paid License</span></div>
           <p id="license-status-text" style="font-size: 13px; margin-bottom: 12px; font-weight: 700;"></p>
           <form onsubmit="applyLicenseCodeInsideApp(event)">
             <div class="form-group">
               <label>أدخل كود التفعيل الشهري</label>
               <input type="text" id="app-license-input" class="form-control" placeholder="MJH-XXXX-XXXX" required />
+              <span class="field-sub-lang">Enter 30-Day Activation Code</span>
             </div>
             <button type="submit" class="btn btn-primary">تفعيل النسخة وبدء عداد الـ 30 يوم</button>
           </form>
@@ -1105,29 +1187,20 @@
       <!-- قسم 9: دليل المستخدم -->
       <section id="sec-guide" class="section-page">
         <div class="card">
-          <div class="card-title"><span>📘 دليل المستخدم الشامل لنظام مجهول بوس</span></div>
+          <div class="card-title"><span>📘 دليل المستخدم / User Guide</span></div>
 
           <div class="guide-item">
-            <h4>1. تبويب «إضافة عميل» و«ذمم العملاء»</h4>
+            <h4>1. مؤشر السهم الأخضر والأحمر / Green vs Red Arrow</h4>
             <ul>
-              <li>أضف بيانات المحل من تبويب <strong>«إضافة عميل»</strong>: الاسم، العنوان، الهاتف، وأقرب مكان.</li>
-              <li>عند البيع الآجل من السلة، ينزل الدين في ذمة المحل، وفي تبويب <strong>«ذمم العملاء»</strong> ابحث عن المحل واضغط عليه أو اضغط <strong>«سداد»</strong> ليُنقص المبلغ من حسابه ويصدر وصل سداد.</li>
+              <li><strong>السهم الأخضر (▲ ربحان):</strong> يعني ربحان على المنتج (البيع أعلى من الكلفة أو السعر أفضل).</li>
+              <li><strong>السهم الأحمر (▼ خسران):</strong> يعني خسران على المنتج (البيع أقل من الكلفة أو بخسارة).</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>2. تبويب «إضافة مادة» ونسبة تغير السعر</h4>
+            <h4>2. قاعدة بيانات الوصولات والفواتير والذمم</h4>
             <ul>
-              <li>أضف مادة جديدة أو اختر مادة مضافة مسبقاً لزيادة كميتها وتعديل سعر الشراء والبيع.</li>
-              <li>يحسب النظام تلقائياً نسبة الصعود أو النزول مع سهم (▲ صعود / ▼ نزول) مثل 20% أو 10%.</li>
-            </ul>
-          </div>
-
-          <div class="guide-item">
-            <h4>3. فواتير اليوم وطباعة PDF / بلوتوث</h4>
-            <ul>
-              <li>يعرض تبويب <strong>«فواتير اليوم»</strong> كل الفواتير المقطوعة خلال اليوم الحالي.</li>
-              <li>اضغط <strong>«PDF / بلوتوث»</strong> على أي فاتورة أو وصل سداد لحفظه كملف PDF أو طباعته عبر طابعة بلوتوث / حرارية.</li>
+              <li>كل وصل سداد أو فاتورة يتم حفظه تلقائياً في قاعدة البيانات مع إمكانية البحث والطباعة PDF / بلوتوث وحفظ نسخة احتياطية.</li>
             </ul>
           </div>
         </div>
@@ -1138,7 +1211,7 @@
     <div id="pay-modal" class="modal-backdrop">
       <div class="modal-card">
         <div class="card-title">
-          <span>💵 سداد ذمة محل</span>
+          <span>💵 سداد ذمة محل / Pay Shop Debt</span>
           <button class="btn btn-sm" onclick="closePayModal()">✕</button>
         </div>
         <form onsubmit="submitDebtPayment(event)">
@@ -1147,10 +1220,12 @@
           <div class="form-group">
             <label>المبلغ المسدد</label>
             <input type="number" id="pay-amount" class="form-control" min="1" step="any" required />
+            <span class="field-sub-lang">Paid Amount</span>
           </div>
           <div class="form-group">
-            <label>ملاحظة الوصل (اختياري)</label>
+            <label>ملاحظة الوصل</label>
             <input type="text" id="pay-note" class="form-control" placeholder="تسديد دفعة..." />
+            <span class="field-sub-lang">Receipt Note</span>
           </div>
           <button type="submit" class="btn btn-primary">✅ تأكيد السداد وإصدار الوصل</button>
         </form>
@@ -1167,7 +1242,7 @@
         <div id="receipt-content" class="receipt-paper"></div>
         <div class="grid-2 no-print">
           <button class="btn btn-primary" onclick="window.print()">🖨️ حفظ PDF / طباعة بلوتوث</button>
-          <button class="btn btn-outline" onclick="closeReceiptModal()">إغلاق</button>
+          <button class="btn btn-outline" onclick="closeReceiptModal()">إغلاق / Close</button>
         </div>
       </div>
     </div>
@@ -1176,48 +1251,48 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" id="nav-sales" onclick="switchSection('sales')">
         <span class="nav-icon">🏪</span>
-        <span>المبيعات</span>
+        <span data-i18n="salesNav">المبيعات</span>
       </button>
       <button class="nav-btn" id="nav-cart" onclick="switchSection('cart')">
         <span class="nav-icon">🛒</span>
-        <span>السلة</span>
+        <span data-i18n="cartNav">السلة</span>
       </button>
       <button class="nav-btn" id="nav-add-item" onclick="switchSection('add-item')">
         <span class="nav-icon">📦</span>
-        <span>إضافة مادة</span>
+        <span data-i18n="addItemNav">إضافة مادة</span>
       </button>
       <button class="nav-btn" id="nav-add-client" onclick="switchSection('add-client')">
         <span class="nav-icon">🏬</span>
-        <span>إضافة عميل</span>
+        <span data-i18n="addClientNav">إضافة عميل</span>
       </button>
       <button class="nav-btn" id="nav-debts" onclick="switchSection('debts')">
         <span class="nav-icon">📒</span>
-        <span>ذمم العملاء</span>
+        <span data-i18n="debtsNav">ذمم العملاء</span>
       </button>
       <button class="nav-btn" id="nav-reports" onclick="switchSection('reports')">
         <span class="nav-icon">📊</span>
-        <span>فواتير اليوم</span>
+        <span data-i18n="reportsNav">فواتير اليوم</span>
       </button>
       <button class="nav-btn" id="nav-admin-codes" style="display:none;" onclick="switchSection('admin-codes')">
         <span class="nav-icon">🛡️</span>
-        <span>إنشاء كود نسخة</span>
+        <span data-i18n="adminCodeNav">إنشاء كود نسخة</span>
       </button>
       <button class="nav-btn" id="nav-activation" onclick="switchSection('activation')">
         <span class="nav-icon">🔑</span>
-        <span>تفعيل النسخة</span>
+        <span data-i18n="activationNav">تفعيل النسخة</span>
       </button>
       <button class="nav-btn" id="nav-guide" onclick="switchSection('guide')">
         <span class="nav-icon">📘</span>
-        <span>الدليل</span>
+        <span data-i18n="guideNav">الدليل</span>
       </button>
     </nav>
   </div>
 
   <script>
     const ADMIN_CREDENTIALS = {
-      username: 'admin',
+      username: 'ياسر',
       password: 'admin123',
-      store: 'مجهول بوس - الإدارة',
+      store: 'مجهول بوس - ياسر (الإدارة)',
       currency: 'د.ع',
       role: 'admin'
     };
@@ -1225,28 +1300,163 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v6',
-      SESSION: 'majhool_pos_session_v6',
-      PRODUCTS: 'majhool_pos_products_v6',
-      CART: 'majhool_pos_cart_v6',
-      INVOICES: 'majhool_pos_invoices_v6',
-      SHOPS: 'majhool_pos_shops_v6',
-      RECEIPTS: 'majhool_pos_receipts_v6',
-      CODES: 'majhool_pos_codes_v6',
-      LICENSE: 'majhool_pos_license_v6'
+      USER: 'majhool_pos_user_v8',
+      SESSION: 'majhool_pos_session_v8',
+      PRODUCTS: 'majhool_pos_products_v8',
+      CART: 'majhool_pos_cart_v8',
+      INVOICES: 'majhool_pos_invoices_v8',
+      SHOPS: 'majhool_pos_shops_v8',
+      RECEIPTS_DB: 'majhool_pos_receipts_db_v8',
+      CODES: 'majhool_pos_codes_v8',
+      LICENSE: 'majhool_pos_license_v8',
+      LANG: 'majhool_pos_lang_v8'
     };
 
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
 
+    const I18N = {
+      ar: {
+        appTitle: 'مجهول بوس',
+        appSubtitle: 'نظام إدارة المبيعات والمخازن وذمم العملاء',
+        loginTab: 'تسجيل الدخول',
+        registerTab: 'إنشاء حساب محل',
+        usernameLbl: 'اسم المستخدم',
+        passwordLbl: 'كلمة المرور',
+        loginBtn: 'دخول إلى النظام',
+        storeNameLbl: 'اسم المحل أو المخزن',
+        currencyLbl: 'العملة المعتمدة',
+        registerBtn: 'حفظ الحساب والدخول',
+        logoutBtn: 'خروج',
+        salesNav: 'المبيعات',
+        cartNav: 'السلة',
+        addItemNav: 'إضافة مادة',
+        addClientNav: 'إضافة عميل',
+        debtsNav: 'ذمم العملاء',
+        reportsNav: 'فواتير اليوم',
+        adminCodeNav: 'إنشاء كود نسخة',
+        activationNav: 'تفعيل النسخة',
+        guideNav: 'الدليل',
+        salesTitle: '🛍️ شاشة البيع ومؤشر الربح / الخسارة',
+        addItemQuick: '+ إضافة مادة',
+        basePriceLbl: 'سعر الكلفة / السابق',
+        currentPriceLbl: 'سعر البيع الحالي',
+        cartTitle: '🧾 السلة وإصدار الفاتورة',
+        clearCartBtn: 'تفريغ السلة',
+        selectShopLbl: 'اختر المحل / العميل',
+        paymentTypeLbl: 'نوع الدفع',
+        discountLbl: 'خصم إضافي (مبلغ)',
+        noteLbl: 'ملاحظات الفاتورة',
+        finalTotalLbl: 'المجموع النهائي:',
+        completeSaleBtn: '✅ إتمام البيع وإصدار فاتورة PDF',
+        addNewItemTitle: '➕ إضافة مادة جديدة إلى المخزن',
+        itemNameLbl: 'اسم المادة',
+        itemQtyLbl: 'الكمية المتوفرة',
+        itemCostLbl: 'سعر الشراء (الكلفة)',
+        itemSalePriceLbl: 'سعر البيع',
+        saveNewItemBtn: '💾 حفظ المادة الجديدة',
+        editExistingItemTitle: '🔄 اختيار مادة مضافة من قبل لتعديل الكمية والأسعار',
+        selectExistingItemLbl: 'اختر المادة المضافة من قبل',
+        addQtyLbl: 'إضافة كمية فوق الكمية الحالية',
+        totalQtyLbl: 'الكمية الإجمالية الجديدة',
+        newSalePriceLbl: 'سعر البيع الجديد',
+        updateItemBtn: '✅ تحديث المادة والأسعار',
+        inventoryTableTitle: '📋 جدول المواد الحالية',
+        addClientTitle: '🏬 إضافة عميل (قاعدة بيانات المحلات)',
+        saveShopBtn: '➕ حفظ المحل في قاعدة البيانات',
+        clientsDbTitle: '🏪 قاعدة بيانات المحلات المسجلة',
+        debtsTitle: '📒 ذمم العملاء (ابحث عن المحل واضغط عليه للسداد)',
+        receiptsTitle: '🧾 قاعدة بيانات الوصولات المحفوظة',
+        allInvoicesTitle: '📑 قاعدة بيانات الفواتير والوصولات الكلية'
+      },
+      en: {
+        appTitle: 'Majhool POS',
+        appSubtitle: 'Sales, Inventory & Client Debts Management',
+        loginTab: 'Login',
+        registerTab: 'Create Store Account',
+        usernameLbl: 'Username',
+        passwordLbl: 'Password',
+        loginBtn: 'Sign In',
+        storeNameLbl: 'Store / Warehouse Name',
+        currencyLbl: 'Currency',
+        registerBtn: 'Save Account & Enter',
+        logoutBtn: 'Logout',
+        salesNav: 'Sales',
+        cartNav: 'Cart',
+        addItemNav: 'Add Item',
+        addClientNav: 'Add Client',
+        debtsNav: 'Debts',
+        reportsNav: 'Today Bills',
+        adminCodeNav: 'Create Code',
+        activationNav: 'Activation',
+        guideNav: 'Guide',
+        salesTitle: '🛍️ Sales Screen & Profit / Loss Arrow',
+        addItemQuick: '+ Add Item',
+        basePriceLbl: 'Cost / Previous Price',
+        currentPriceLbl: 'Current Selling Price',
+        cartTitle: '🧾 Cart & Invoice Checkout',
+        clearCartBtn: 'Clear Cart',
+        selectShopLbl: 'Select Shop / Customer',
+        paymentTypeLbl: 'Payment Type',
+        discountLbl: 'Extra Discount',
+        noteLbl: 'Invoice Note',
+        finalTotalLbl: 'Final Total:',
+        completeSaleBtn: '✅ Complete Sale & PDF Invoice',
+        addNewItemTitle: '➕ Add New Inventory Item',
+        itemNameLbl: 'Item Name',
+        itemQtyLbl: 'Available Quantity',
+        itemCostLbl: 'Purchase Cost',
+        itemSalePriceLbl: 'Selling Price',
+        saveNewItemBtn: '💾 Save New Item',
+        editExistingItemTitle: '🔄 Select Existing Item to Update Stock & Price',
+        selectExistingItemLbl: 'Select Previously Added Item',
+        addQtyLbl: 'Add Quantity to Stock',
+        totalQtyLbl: 'New Total Quantity',
+        newSalePriceLbl: 'New Selling Price',
+        updateItemBtn: '✅ Update Item & Prices',
+        inventoryTableTitle: '📋 Current Inventory Table',
+        addClientTitle: '🏬 Add Client (Shops Database)',
+        saveShopBtn: '➕ Save Shop to Database',
+        clientsDbTitle: '🏪 Registered Shops Database',
+        debtsTitle: '📒 Client Debts (Search & Tap Shop to Pay)',
+        receiptsTitle: '🧾 Saved Receipts Database',
+        allInvoicesTitle: '📑 Full Invoices & Receipts Database'
+      }
+    };
+
+    let currentLang = localStorage.getItem(KEYS.LANG) || 'ar';
     let currentUser = null;
     let products = JSON.parse(localStorage.getItem(KEYS.PRODUCTS)) || [];
     let cart = JSON.parse(localStorage.getItem(KEYS.CART)) || [];
     let invoices = JSON.parse(localStorage.getItem(KEYS.INVOICES)) || [];
     let shops = JSON.parse(localStorage.getItem(KEYS.SHOPS)) || [];
-    let paymentReceipts = JSON.parse(localStorage.getItem(KEYS.RECEIPTS)) || [];
+    let paymentReceipts = JSON.parse(localStorage.getItem(KEYS.RECEIPTS_DB)) || [];
     let activationCodes = JSON.parse(localStorage.getItem(KEYS.CODES)) || [];
     let activeLicense = JSON.parse(localStorage.getItem(KEYS.LICENSE)) || null;
     let countdownTimer = null;
+
+    function saveReceiptsDb() {
+      localStorage.setItem(KEYS.RECEIPTS_DB, JSON.stringify(paymentReceipts));
+    }
+
+    function setLanguage(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'ar';
+      localStorage.setItem(KEYS.LANG, currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+
+      document.getElementById('lang-btn-ar')?.classList.toggle('active', currentLang === 'ar');
+      document.getElementById('lang-btn-en')?.classList.toggle('active', currentLang === 'en');
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    }
 
     function getTodayISO() {
       const d = new Date();
@@ -1257,13 +1467,13 @@
       const base = Number(basePrice) || 0;
       const curr = Number(currentPrice) || 0;
       if (base <= 0 || curr === base) {
-        return '<span class="trend-flat">― 0%</span>';
+        return '<span class="trend-flat">― تعادل (0%) / Break-even</span>';
       }
       const diffPct = Math.round(((curr - base) / base) * 100);
       if (diffPct > 0) {
-        return `<span class="trend-up">▲ صاعد +${diffPct}%</span>`;
+        return `<span class="trend-down">▲ أخضر — ربحان (+${diffPct}%) | Profit</span>`;
       }
-      return `<span class="trend-down">▼ نازل ${diffPct}%</span>`;
+      return `<span class="trend-up">▼ أحمر — خسران (${diffPct}%) | Loss</span>`;
     }
 
     function updateLivePriceTrend() {
@@ -1271,10 +1481,11 @@
       const curr = parseFloat(document.getElementById('calc-current-price')?.value) || 0;
       const box = document.getElementById('live-price-trend-box');
       if (!box) return;
-      box.innerHTML = `حالة السعر: ${calcTrendBadge(base, curr)}`;
+      box.innerHTML = `النتيجة: ${calcTrendBadge(base, curr)}`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
       updateLivePriceTrend();
       const savedSession = JSON.parse(sessionStorage.getItem(KEYS.SESSION));
       const savedUser = JSON.parse(localStorage.getItem(KEYS.USER));
@@ -1338,7 +1549,7 @@
         currentUser = { ...savedUser, role: 'user' };
         openApp();
       } else {
-        showAuthError('اسم المستخدم أو كلمة المرور غير صحيحة.');
+        showAuthError('اسم المستخدم أو كلمة المرور غير صحيحة / Invalid credentials.');
       }
     }
 
@@ -1362,6 +1573,7 @@
       document.getElementById('nav-admin-codes').style.display = isAdmin ? 'flex' : 'none';
       document.getElementById('nav-activation').style.display = isAdmin ? 'none' : 'flex';
 
+      setLanguage(currentLang);
       startLicenseCountdown();
       refreshAll();
     }
@@ -1386,8 +1598,8 @@
       const cost = parseFloat(document.getElementById('new-prod-cost').value) || 0;
       const price = parseFloat(document.getElementById('new-prod-price').value) || 0;
       const el = document.getElementById('new-item-trend-preview');
-      if (!cost || !price) { el.innerHTML = ''; return; }
-      el.innerHTML = `نسبة السعر مقارنة بالكلفة: ${calcTrendBadge(cost, price)}`;
+      if (!cost && !price) { el.innerHTML = ''; return; }
+      el.innerHTML = `مؤشر الربح/الخسارة: ${calcTrendBadge(cost, price)}`;
     }
 
     function addNewProduct(e) {
@@ -1403,7 +1615,7 @@
         unit: 'قطعة',
         cost,
         price,
-        basePrice: price,
+        basePrice: cost,
         qty
       });
 
@@ -1411,15 +1623,15 @@
       e.target.reset();
       document.getElementById('new-item-trend-preview').innerHTML = '';
       refreshAll();
-      alert('تمت إضافة المادة بنجاح.');
+      alert('تمت إضافة المادة بنجاح / Item added successfully.');
     }
 
     function populateEditProductSelect(selectedId = null) {
       const sel = document.getElementById('edit-prod-select');
       if (!sel) return;
       const prev = selectedId || sel.value;
-      sel.innerHTML = '<option value="">-- اختر مادة مضافة من قبل --</option>' +
-        products.map(p => `<option value="${p.id}">${p.name} (متوفر: ${p.qty} | السعر: ${formatMoney(p.price)})</option>`).join('');
+      sel.innerHTML = '<option value="">-- اختر مادة مضافة من قبل / Select Item --</option>' +
+        products.map(p => `<option value="${p.id}">${p.name} (${p.qty} | ${formatMoney(p.price)})</option>`).join('');
       if (prev && products.some(p => String(p.id) === String(prev))) {
         sel.value = prev;
       }
@@ -1453,13 +1665,11 @@
     });
 
     function previewEditItemTrend() {
-      const id = Number(document.getElementById('edit-prod-select').value);
-      const prod = products.find(p => p.id === id);
+      const cost = parseFloat(document.getElementById('edit-prod-cost').value) || 0;
       const newPrice = parseFloat(document.getElementById('edit-prod-price').value) || 0;
       const el = document.getElementById('edit-item-trend-preview');
-      if (!prod) { el.innerHTML = ''; return; }
-      const refPrice = prod.basePrice || prod.price;
-      el.innerHTML = `مقارنة بالسعر السابق (${formatMoney(refPrice)}): ${calcTrendBadge(refPrice, newPrice)}`;
+      if (!cost && !newPrice) { el.innerHTML = ''; return; }
+      el.innerHTML = `مؤشر الربح/الخسارة مقارنة بالكلفة (${formatMoney(cost)}): ${calcTrendBadge(cost, newPrice)}`;
     }
 
     function updateExistingProduct(e) {
@@ -1472,18 +1682,18 @@
       const newCost = parseFloat(document.getElementById('edit-prod-cost').value) || 0;
       const newPrice = parseFloat(document.getElementById('edit-prod-price').value) || 0;
 
-      if (!prod.basePrice) prod.basePrice = prod.price;
       prod.qty = totalQty;
       prod.cost = newCost;
       prod.price = newPrice;
+      prod.basePrice = newCost;
 
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
       refreshAll();
-      alert('تم تحديث بيانات المادة والسعر بنجاح.');
+      alert('تم تحديث بيانات المادة والسعر بنجاح / Item updated.');
     }
 
     function deleteProduct(id) {
-      if (!confirm('هل تريد حذف هذه المادة؟')) return;
+      if (!confirm('هل تريد حذف هذه المادة؟ / Delete item?')) return;
       products = products.filter(p => p.id !== id);
       cart = cart.filter(c => c.id !== id);
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
@@ -1495,23 +1705,20 @@
       populateEditProductSelect();
       const tbody = document.getElementById('inventory-table-body');
       if (products.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">لا توجد مواد مضافة بعد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">لا توجد مواد مضافة بعد / No items yet.</td></tr>';
         return;
       }
-      tbody.innerHTML = products.map(p => {
-        const ref = p.basePrice || p.cost;
-        return `
-          <tr>
-            <td><strong>${p.name}</strong></td>
-            <td>${formatMoney(p.cost)}</td>
-            <td>${formatMoney(p.price)}</td>
-            <td>${calcTrendBadge(ref, p.price)}</td>
-            <td>${p.qty}</td>
-            <td><button class="btn btn-outline btn-sm" onclick="selectProductForQuickEdit(${p.id})">تعديل</button></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button></td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${formatMoney(p.cost)}</td>
+          <td>${formatMoney(p.price)}</td>
+          <td>${calcTrendBadge(p.cost, p.price)}</td>
+          <td>${p.qty}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="selectProductForQuickEdit(${p.id})">تعديل</button></td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button></td>
+        </tr>
+      `).join('');
     }
 
     // ==================== شاشة البيع ====================
@@ -1523,22 +1730,21 @@
       if (products.length === 0) {
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-            <h3>لا توجد مواد مضافة بعد</h3>
-            <p>المخزن نظيف وخالٍ من المواد التجريبية. اضغط على «+ إضافة مادة» للبدء.</p>
+            <h3>لا توجد مواد مضافة بعد / No Items Added</h3>
+            <p>اضغط على «+ إضافة مادة» لإضافة موادك / Click "+ Add Item" to start.</p>
           </div>
         `;
         return;
       }
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;"><p>لا توجد نتائج مطابقة للبحث.</p></div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;"><p>لا توجد نتائج مطابقة / No matching items.</p></div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(p => {
         const inCart = cart.find(c => c.id === p.id);
         const countLabel = inCart ? ` (${inCart.qty})` : '';
-        const ref = p.basePrice || p.cost;
         return `
           <div class="product-item">
             <div>
@@ -1546,21 +1752,21 @@
               <div class="product-name">${p.name}</div>
               <div class="product-meta">
                 <span class="price-tag">${formatMoney(p.price)}</span>
-                ${calcTrendBadge(ref, p.price)}
+                ${calcTrendBadge(p.cost, p.price)}
               </div>
               <div class="product-meta">
-                <span class="stock-tag">متاح: ${p.qty}</span>
+                <span class="stock-tag">متاح / Stock: ${p.qty}</span>
               </div>
             </div>
             <button class="btn btn-primary btn-sm" ${p.qty <= 0 ? 'disabled style="opacity:0.5"' : ''} onclick="addToCart(${p.id})">
-              ${p.qty <= 0 ? 'نفدت الكمية' : 'إضافة للسلة' + countLabel}
+              ${p.qty <= 0 ? 'نفدت الكمية / Out of Stock' : 'إضافة للسلة / Add' + countLabel}
             </button>
           </div>
         `;
       }).join('');
     }
 
-    // ==================== إضافة عميل وذمم العملاء والسداد ====================
+    // ==================== إضافة عميل وذمم العملاء وقاعدة بيانات الوصولات ====================
     function addShop(e) {
       e.preventDefault();
       const name = document.getElementById('shop-name').value.trim();
@@ -1581,7 +1787,7 @@
       localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
       e.target.reset();
       refreshAll();
-      alert('تم حفظ المحل في قاعدة البيانات.');
+      alert('تم حفظ المحل في قاعدة البيانات / Shop saved.');
     }
 
     function deleteShop(id) {
@@ -1624,6 +1830,7 @@
       shop.debt = remainingDebt;
 
       const receipt = {
+        id: 'REC-' + Date.now(),
         type: 'payment',
         receiptNo: 'REC-' + String(paymentReceipts.length + 1).padStart(4, '0'),
         date: new Date().toLocaleString('ar-IQ'),
@@ -1640,11 +1847,18 @@
 
       paymentReceipts.unshift(receipt);
       localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
-      localStorage.setItem(KEYS.RECEIPTS, JSON.stringify(paymentReceipts));
+      saveReceiptsDb();
 
       closePayModal();
       refreshAll();
       showPaymentReceiptModal(receipt);
+    }
+
+    function deleteReceiptById(id) {
+      if (!confirm('حذف هذا الوصل من قاعدة البيانات؟')) return;
+      paymentReceipts = paymentReceipts.filter(r => r.id !== id);
+      saveReceiptsDb();
+      refreshAll();
     }
 
     function showPaymentReceiptModal(receipt) {
@@ -1652,24 +1866,24 @@
       document.getElementById('receipt-content').innerHTML = `
         <div style="text-align:center; margin-bottom:10px;">
           <strong style="font-size:16px; color:var(--primary-dark);">${storeTitle}</strong>
-          <div style="font-size:12px; color:var(--muted);">وصل سداد ذمة (PDF / بلوتوث)</div>
+          <div style="font-size:12px; color:var(--muted);">وصل سداد ذمة / Payment Receipt (PDF / Bluetooth)</div>
         </div>
-        <div class="receipt-row"><span>رقم الوصل:</span><strong>${receipt.receiptNo}</strong></div>
-        <div class="receipt-row"><span>التاريخ والوقت:</span><span>${receipt.date}</span></div>
-        <div class="receipt-row"><span>اسم المحل:</span><strong>${receipt.shopName}</strong></div>
-        <div class="receipt-row"><span>رقم الهاتف:</span><span>${receipt.shopPhone}</span></div>
-        <div class="receipt-row"><span>العنوان / أقرب مكان:</span><span>${receipt.shopAddress} - ${receipt.shopLandmark}</span></div>
-        <div class="receipt-row"><span>الذمة السابقة:</span><span>${formatMoney(receipt.prevDebt)}</span></div>
-        <div class="receipt-row" style="color:var(--primary); font-weight:800;"><span>المبلغ المسدد:</span><span>${formatMoney(receipt.paidAmount)}</span></div>
-        <div class="receipt-row" style="color:var(--danger); font-weight:800;"><span>الذمة المتبقية:</span><span>${formatMoney(receipt.remainingDebt)}</span></div>
-        <div class="receipt-row"><span>ملاحظة:</span><span>${receipt.note}</span></div>
+        <div class="receipt-row"><span>رقم الوصل / Receipt No:</span><strong>${receipt.receiptNo}</strong></div>
+        <div class="receipt-row"><span>التاريخ / Date:</span><span>${receipt.date}</span></div>
+        <div class="receipt-row"><span>اسم المحل / Shop:</span><strong>${receipt.shopName}</strong></div>
+        <div class="receipt-row"><span>الهاتف / Phone:</span><span>${receipt.shopPhone}</span></div>
+        <div class="receipt-row"><span>العنوان / Landmark:</span><span>${receipt.shopAddress} - ${receipt.shopLandmark}</span></div>
+        <div class="receipt-row"><span>الذمة السابقة / Prev Debt:</span><span>${formatMoney(receipt.prevDebt)}</span></div>
+        <div class="receipt-row" style="color:var(--primary); font-weight:800;"><span>المسدد / Paid:</span><span>${formatMoney(receipt.paidAmount)}</span></div>
+        <div class="receipt-row" style="color:var(--danger); font-weight:800;"><span>المتبقي / Remaining:</span><span>${formatMoney(receipt.remainingDebt)}</span></div>
+        <div class="receipt-row"><span>ملاحظة / Note:</span><span>${receipt.note}</span></div>
       `;
       document.getElementById('receipt-print-modal').style.display = 'flex';
     }
 
     function showInvoicePdfModal(inv) {
       const storeTitle = (currentUser && currentUser.store) ? currentUser.store : 'مجهول بوس';
-      const payLabel = inv.paymentType === 'debt' ? 'آجل (ذمة)' : 'نقدي';
+      const payLabel = inv.paymentType === 'debt' ? 'آجل / Credit' : 'نقدي / Cash';
       const rowsHtml = inv.items.map(i => `
         <div class="receipt-row">
           <span>${i.name} (${i.qty} × ${formatMoney(i.price)})</span>
@@ -1680,21 +1894,21 @@
       document.getElementById('receipt-content').innerHTML = `
         <div style="text-align:center; margin-bottom:10px;">
           <strong style="font-size:16px; color:var(--primary-dark);">${storeTitle}</strong>
-          <div style="font-size:12px; color:var(--muted);">فاتورة مبيعات (PDF / طابعة بلوتوث)</div>
+          <div style="font-size:12px; color:var(--muted);">فاتورة مبيعات / Sales Invoice (PDF / Bluetooth)</div>
         </div>
-        <div class="receipt-row"><span>رقم الفاتورة:</span><strong>${inv.id}</strong></div>
-        <div class="receipt-row"><span>التاريخ:</span><span>${inv.date}</span></div>
-        <div class="receipt-row"><span>العميل / المحل:</span><strong>${inv.customer}</strong></div>
-        <div class="receipt-row"><span>نوع الدفع:</span><span>${payLabel}</span></div>
+        <div class="receipt-row"><span>رقم الفاتورة / Invoice:</span><strong>${inv.id}</strong></div>
+        <div class="receipt-row"><span>التاريخ / Date:</span><span>${inv.date}</span></div>
+        <div class="receipt-row"><span>العميل / Customer:</span><strong>${inv.customer}</strong></div>
+        <div class="receipt-row"><span>الدفع / Payment:</span><span>${payLabel}</span></div>
         <div style="margin:8px 0; border-top:1px dashed #94a3b8; border-bottom:1px dashed #94a3b8; padding:6px 0;">
           ${rowsHtml}
         </div>
-        ${inv.discount > 0 ? `<div class="receipt-row"><span>الخصم:</span><span>${formatMoney(inv.discount)}</span></div>` : ''}
+        ${inv.discount > 0 ? `<div class="receipt-row"><span>الخصم / Discount:</span><span>${formatMoney(inv.discount)}</span></div>` : ''}
         <div class="receipt-row" style="font-size:14px; font-weight:800; color:var(--primary-dark);">
-          <span>الإجمالي النهائي:</span>
+          <span>الإجمالي / Total:</span>
           <span>${formatMoney(inv.total)}</span>
         </div>
-        ${inv.note ? `<div class="receipt-row"><span>ملاحظة:</span><span>${inv.note}</span></div>` : ''}
+        ${inv.note ? `<div class="receipt-row"><span>ملاحظة / Note:</span><span>${inv.note}</span></div>` : ''}
       `;
       document.getElementById('receipt-print-modal').style.display = 'flex';
     }
@@ -1707,7 +1921,7 @@
       const shopSelect = document.getElementById('checkout-shop-select');
       if (shopSelect) {
         const currentVal = shopSelect.value;
-        shopSelect.innerHTML = '<option value="">-- عميل نقدي مباشر --</option>' +
+        shopSelect.innerHTML = '<option value="">-- عميل نقدي مباشر / Cash Customer --</option>' +
           shops.map(s => `<option value="${s.id}">${s.name} (${s.phone})</option>`).join('');
         shopSelect.value = currentVal;
       }
@@ -1715,7 +1929,7 @@
       const clientsTbody = document.getElementById('clients-list-tbody');
       if (clientsTbody) {
         if (shops.length === 0) {
-          clientsTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">لا توجد محلات مسجلة بعد.</td></tr>';
+          clientsTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">لا توجد محلات مسجلة بعد / No shops yet.</td></tr>';
         } else {
           clientsTbody.innerHTML = shops.map(s => `
             <tr>
@@ -1745,31 +1959,42 @@
 
       const tbody = document.getElementById('shops-debts-tbody');
       if (filteredDebtors.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b; padding:18px;">لا توجد ذمم أو ديون مستحقة حالياً.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b; padding:18px;">لا توجد ذمم أو ديون مستحقة حالياً / No pending debts.</td></tr>';
       } else {
         tbody.innerHTML = filteredDebtors.map(s => `
           <tr class="shop-debt-row" onclick="openPayModal(${s.id})">
             <td><strong>${s.name}</strong></td>
-            <td>${s.phone}<br><small style="color:var(--muted);">${s.address} - قرب ${s.landmark}</small></td>
+            <td>${s.phone}<br><small style="color:var(--muted);">${s.address} - ${s.landmark}</small></td>
             <td><strong style="color:var(--danger);">${formatMoney(s.debt)}</strong></td>
             <td onclick="event.stopPropagation();">
-              <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openPayModal(${s.id})">💵 سداد</button>
+              <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openPayModal(${s.id})">💵 سداد / Pay</button>
             </td>
           </tr>
         `).join('');
       }
 
+      const rq = (document.getElementById('receipts-search')?.value || '').toLowerCase();
+      const filteredReceipts = paymentReceipts
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) =>
+          (r.receiptNo || '').toLowerCase().includes(rq) ||
+          (r.shopName || '').toLowerCase().includes(rq)
+        );
+
       const recList = document.getElementById('payment-receipts-list');
-      if (paymentReceipts.length === 0) {
-        recList.innerHTML = '<div class="empty-state"><p>لم يتم إصدار أي وصل سداد بعد.</p></div>';
+      if (filteredReceipts.length === 0) {
+        recList.innerHTML = '<div class="empty-state"><p>لا توجد وصولات محفوظة مطابقة / No saved receipts.</p></div>';
       } else {
-        recList.innerHTML = paymentReceipts.map((r, idx) => `
+        recList.innerHTML = filteredReceipts.map(({ r, idx }) => `
           <div style="border:1px solid var(--border); border-radius:12px; padding:11px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
               <strong>${r.receiptNo} - ${r.shopName}</strong>
               <div style="font-size:12px; color:var(--muted);">${r.date} | المسدد: <strong style="color:var(--primary);">${formatMoney(r.paidAmount)}</strong> | المتبقي: ${formatMoney(r.remainingDebt)}</div>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="showPaymentReceiptModal(paymentReceipts[${idx}])">🖨️ PDF / طباعة</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="showPaymentReceiptModal(paymentReceipts[${idx}])">🖨️ PDF / بلوتوث</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteReceiptById('${r.id}')">حذف</button>
+            </div>
           </div>
         `).join('');
       }
@@ -1825,7 +2050,7 @@
       document.getElementById('top-cart-count').textContent = totalBadge;
 
       if (cart.length === 0) {
-        container.innerHTML = '<div class="empty-state"><p>السلة فارغة حالياً.</p></div>';
+        container.innerHTML = '<div class="empty-state"><p>السلة فارغة حالياً / Cart is empty.</p></div>';
         document.getElementById('cart-final-total').textContent = formatMoney(0);
         return;
       }
@@ -1883,7 +2108,7 @@
       const finalTotal = Math.max(0, subtotal - discount);
       const profit = finalTotal - totalCost;
 
-      let customerName = 'عميل نقدي';
+      let customerName = 'عميل نقدي / Cash';
       if (shopIdVal) {
         const shop = shops.find(s => s.id === Number(shopIdVal));
         if (shop) {
@@ -1924,8 +2149,8 @@
     // ==================== فواتير اليوم والتقارير ====================
     function renderInvoiceCard(inv, idxInAll) {
       const typeBadge = inv.paymentType === 'debt'
-        ? '<span class="badge-pill badge-debt">آجل / دين</span>'
-        : '<span class="badge-pill badge-cash">نقدي</span>';
+        ? '<span class="badge-pill badge-debt">آجل / Credit</span>'
+        : '<span class="badge-pill badge-cash">نقدي / Cash</span>';
       return `
         <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; background:#fff;">
           <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px; flex-wrap:wrap; gap:6px;">
@@ -1965,14 +2190,14 @@
 
       const todayListEl = document.getElementById('today-invoices-list');
       if (todayEntries.length === 0) {
-        todayListEl.innerHTML = '<div class="empty-state" style="padding:20px;"><p>لا توجد فواتير مقطوعة اليوم بعد.</p></div>';
+        todayListEl.innerHTML = '<div class="empty-state" style="padding:20px;"><p>لا توجد فواتير مقطوعة اليوم بعد / No invoices today.</p></div>';
       } else {
         todayListEl.innerHTML = todayEntries.map(e => renderInvoiceCard(e.inv, e.idx)).join('');
       }
 
       const list = document.getElementById('invoices-list');
       if (invoices.length === 0) {
-        list.innerHTML = '<div class="empty-state"><p>لا توجد فواتير صادرة بعد.</p></div>';
+        list.innerHTML = '<div class="empty-state"><p>لا توجد فواتير صادرة بعد / No invoices yet.</p></div>';
       } else {
         list.innerHTML = invoices.map((inv, idx) => renderInvoiceCard(inv, idx)).join('');
       }
@@ -2067,7 +2292,7 @@
 
       if (isAdmin) {
         badge.className = 'badge-pill badge-admin';
-        badge.textContent = 'حساب الأدمن';
+        badge.textContent = 'الأدمن: ياسر';
         if (cdWrapper) cdWrapper.style.display = 'none';
         return;
       }
@@ -2081,7 +2306,7 @@
           const secs = Math.floor((remaining / 1000) % 60);
 
           badge.className = 'badge-pill badge-pro';
-          badge.textContent = `مفعّلة (${days} يوم متبقي)`;
+          badge.textContent = `مفعّلة (${days}d)`;
 
           if (cdWrapper) {
             cdWrapper.style.display = 'block';
@@ -2115,15 +2340,15 @@
       const tbody = document.getElementById('admin-codes-tbody');
       if (!tbody) return;
       if (activationCodes.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:16px;">لم يتم إنشاء أي كود بعد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:16px;">لم يتم إنشاء أي كود بعد / No codes generated yet.</td></tr>';
         return;
       }
       tbody.innerHTML = activationCodes.map(item => `
         <tr>
           <td><strong style="font-family:monospace;">${item.code}</strong></td>
           <td>${item.clientName}</td>
-          <td>30 يوم (شهر)</td>
-          <td>${item.used ? '<span style="color:#166534; font-weight:800;">مُستخدم ✓</span>' : '<span style="color:#b45309; font-weight:700;">جاهز للتفعيل</span>'}</td>
+          <td>30 يوم / 30 Days</td>
+          <td>${item.used ? '<span style="color:#166534; font-weight:800;">مُستخدم ✓</span>' : '<span style="color:#b45309; font-weight:700;">جاهز / Ready</span>'}</td>
           <td><button class="btn btn-danger btn-sm" onclick="deleteGeneratedCode('${item.code}')">حذف</button></td>
         </tr>
       `).join('');
