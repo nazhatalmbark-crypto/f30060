@@ -45,23 +45,23 @@
     .auth-card {
       background: var(--card);
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       border-radius: 20px;
-      padding: 32px 26px;
+      padding: 30px 24px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
 
     .auth-logo {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       background: var(--primary-light);
       color: var(--primary);
       border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      margin: 0 auto 14px;
+      font-size: 30px;
+      margin: 0 auto 12px;
       font-weight: 800;
     }
 
@@ -77,7 +77,7 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .auth-tabs {
@@ -85,15 +85,15 @@
       background: #f1f5f9;
       border-radius: 12px;
       padding: 4px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .auth-tab {
       flex: 1;
       text-align: center;
-      padding: 9px;
+      padding: 9px 6px;
       border-radius: 9px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       border: none;
@@ -109,20 +109,20 @@
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
       display: block;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
     .form-control {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-size: 14px;
@@ -140,8 +140,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
+      gap: 6px;
+      padding: 10px 16px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
@@ -160,6 +160,11 @@
       background: var(--primary-dark);
     }
 
+    .btn-accent {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--primary);
@@ -172,7 +177,7 @@
     }
 
     .btn-sm {
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 12px;
       border-radius: 8px;
     }
@@ -190,6 +195,18 @@
       font-weight: 600;
     }
 
+    .alert-success {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+      font-weight: 700;
+    }
+
     /* ================= واجهة التطبيق الرئيسية ================= */
     #app-screen {
       display: none;
@@ -199,7 +216,7 @@
     .topbar {
       background: var(--primary);
       color: #fff;
-      padding: 14px 18px;
+      padding: 13px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -210,49 +227,66 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .store-badge {
-      background: rgba(255,255,255,0.15);
-      padding: 5px 12px;
+    .badge-pill {
+      padding: 4px 10px;
       border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .badge-pro {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-trial {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-admin {
+      background: #e0e7ff;
+      color: #1e40af;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .icon-pill {
       background: rgba(255,255,255,0.16);
       color: #fff;
       border: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 20px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .cart-count {
       background: var(--accent);
       color: #000;
       border-radius: 50%;
-      padding: 1px 7px;
-      font-size: 12px;
+      padding: 1px 6px;
+      font-size: 11px;
       font-weight: 800;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -282,9 +316,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* شبكة المنتجات */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -305,7 +340,7 @@
     .product-icon {
       background: var(--primary-light);
       color: var(--primary);
-      height: 56px;
+      height: 54px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -337,24 +372,17 @@
     .stock-tag {
       background: var(--primary-light);
       color: var(--primary-dark);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 8px;
       font-weight: 700;
     }
 
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 34px 18px;
       color: var(--muted);
     }
 
-    .empty-state h3 {
-      color: var(--text);
-      margin-bottom: 6px;
-      font-size: 16px;
-    }
-
-    /* الجداول */
     .table-wrap {
       overflow-x: auto;
     }
@@ -366,7 +394,7 @@
     }
 
     th, td {
-      padding: 10px 8px;
+      padding: 9px 8px;
       border-bottom: 1px solid var(--border);
       text-align: right;
     }
@@ -377,7 +405,6 @@
       color: var(--primary-dark);
     }
 
-    /* الإحصائيات */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -406,7 +433,26 @@
       margin-top: 4px;
     }
 
-    /* دليل المستخدم */
+    .code-box {
+      background: #f1f5f9;
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .code-text {
+      font-family: monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+    }
+
     .guide-item {
       border-right: 4px solid var(--primary);
       background: #f8fafc;
@@ -432,7 +478,6 @@
       margin-top: 6px;
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -442,7 +487,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
+      padding: 7px 4px;
       z-index: 60;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
@@ -453,12 +498,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 6px;
       border-radius: 10px;
     }
 
@@ -468,7 +513,7 @@
     }
 
     .nav-icon {
-      font-size: 18px;
+      font-size: 17px;
     }
 
     .grid-2 {
@@ -491,11 +536,12 @@
     <div class="auth-card">
       <div class="auth-logo">🏪</div>
       <h1 class="auth-title">Prosto POS</h1>
-      <p class="auth-subtitle">نظام إدارة المبيعات والمخازن والفواتير - بيئة نظيفة وآمنة</p>
+      <p class="auth-subtitle">نظام إدارة المبيعات والمخازن والفواتير</p>
 
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
         <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">إنشاء حساب محل</button>
+        <button class="auth-tab" id="tab-activate" onclick="switchAuthTab('activate')">تفعيل كود</button>
       </div>
 
       <div id="auth-error" class="alert-error"></div>
@@ -504,7 +550,7 @@
       <form id="login-form" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label>اسم المستخدم</label>
-          <input type="text" id="login-username" class="form-control" placeholder="أدخل اسم المستخدم" required />
+          <input type="text" id="login-username" class="form-control" placeholder="اسم المستخدم أو admin" required />
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
@@ -525,7 +571,7 @@
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
-          <input type="password" id="reg-password" class="form-control" placeholder="اختر كلمة مرور قوية" required />
+          <input type="password" id="reg-password" class="form-control" placeholder="اختر كلمة مرور" required />
         </div>
         <div class="form-group">
           <label>العملة المعتمدة</label>
@@ -536,6 +582,16 @@
         </div>
         <button type="submit" class="btn btn-primary">حفظ الحساب والدخول</button>
       </form>
+
+      <!-- نموذج تفعيل كود النسخة المدفوعة -->
+      <form id="activate-form" style="display: none;" onsubmit="handleActivateFromAuth(event)">
+        <div class="form-group">
+          <label>أدخل كود التفعيل الصادر من الأدمن</label>
+          <input type="text" id="auth-license-code" class="form-control" placeholder="مثال: PRO-XXXX-XXXX" required />
+        </div>
+        <button type="submit" class="btn btn-primary">🔑 تفعيل النسخة المدفوعة</button>
+        <div id="auth-activate-msg" class="alert-success"></div>
+      </form>
     </div>
   </div>
 
@@ -545,13 +601,14 @@
       <div class="topbar-row">
         <div>
           <strong id="header-store-name" style="font-size: 16px;">إدارة المبيعات</strong>
-          <span id="header-currency" class="store-badge">د.ع</span>
+          <span id="header-currency" class="badge-pill" style="background: rgba(255,255,255,0.2); color:#fff;">د.ع</span>
+          <span id="header-license-badge" class="badge-pill badge-trial">نسخة غير مفعّلة</span>
         </div>
         <div class="topbar-actions">
           <button class="icon-pill" onclick="switchSection('cart')">
             🛒 السلة <span id="top-cart-count" class="cart-count">0</span>
           </button>
-          <button class="icon-pill" onclick="logout()" title="تسجيل الخروج">
+          <button class="icon-pill" onclick="logout()">
             🚪 خروج
           </button>
         </div>
@@ -566,12 +623,12 @@
             <span>🛍️ شاشة البيع السريع</span>
             <button class="btn btn-outline btn-sm" onclick="switchSection('inventory')">+ إضافة مادة جديدة</button>
           </div>
-          <input type="text" id="sales-search" class="form-control" placeholder="ابحث باسم المادة أو الباركود..." oninput="renderSalesProducts()" />
+          <input type="text" id="sales-search" class="form-control" placeholder="ابحث باسم المادة..." oninput="renderSalesProducts()" />
           <div id="sales-products-grid" class="products-grid"></div>
         </div>
       </section>
 
-      <!-- قسم 2: السلة وإصدار الوصل -->
+      <!-- قسم 2: السلة وإصدار الفاتورة -->
       <section id="sec-cart" class="section-page">
         <div class="card">
           <div class="card-title">
@@ -679,67 +736,122 @@
         </div>
       </section>
 
-      <!-- قسم 5: دليل المستخدم الشامل -->
+      <!-- قسم 5: تبويب تفعيل النسخة المدفوعة (يظهر للأدمن لتوليد الأكواد وللمستخدم لتفعيل الكود) -->
+      <section id="sec-activation" class="section-page">
+        <!-- صندوق توليد الأكواد للأدمن -->
+        <div id="admin-code-generator-card" class="card" style="display: none;">
+          <div class="card-title"><span>🛡️ لوحة الأدمن: توليد كود تفعيل النسخة المدفوعة</span></div>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+            أدخل اسم المحل أو الزبون لتوليد كود تفعيل خاص به وتسليمه إياه لتفعيل النسخة المدفوعة.
+          </p>
+          <form onsubmit="generateActivationCode(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>اسم الزبون أو المحل</label>
+                <input type="text" id="gen-client-name" class="form-control" placeholder="مثال: صيدلية الشفاء" required />
+              </div>
+              <div class="form-group">
+                <label>مدة أو نوع التفعيل</label>
+                <select id="gen-plan-type" class="form-control">
+                  <option value="مدفوع - دائم (PRO)">نسخة مدفوعة دائمة (PRO)</option>
+                  <option value="مدفوع - سنوي">اشتراك سنوي</option>
+                  <option value="مدفوع - شهري">اشتراك شهري</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">⚡ توليد كود تفعيل جديد</button>
+          </form>
+
+          <div id="generated-code-box" class="code-box" style="display: none;">
+            <div>
+              <div style="font-size: 11px; color: var(--muted); font-weight: 700;">الكود الجاهز للإرسال للزبون:</div>
+              <div id="generated-code-value" class="code-text"></div>
+            </div>
+            <button class="btn btn-accent btn-sm" onclick="copyGeneratedCode()">📋 نسخ الكود</button>
+          </div>
+        </div>
+
+        <!-- جدول الأكواد المولّدة للأدمن -->
+        <div id="admin-codes-list-card" class="card" style="display: none;">
+          <div class="card-title"><span>📜 سجل أكواد التفعيل الصادرة</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكود</th>
+                  <th>الزبون / المحل</th>
+                  <th>الباقة</th>
+                  <th>الحالة</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="admin-codes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- صندوق إدخال كود التفعيل للنسخة المدفوعة -->
+        <div class="card">
+          <div class="card-title"><span>🔑 تفعيل النسخة المدفوعة بكود</span></div>
+          <p id="license-status-text" style="font-size: 13px; margin-bottom: 12px; font-weight: 700;"></p>
+          <form onsubmit="applyLicenseCodeInsideApp(event)">
+            <div class="form-group">
+              <label>كود التفعيل</label>
+              <input type="text" id="app-license-input" class="form-control" placeholder="أدخل الكود هنا مثل PRO-XXXX-XXXX" required />
+            </div>
+            <button type="submit" class="btn btn-primary">تفعيل الآن</button>
+          </form>
+          <div id="app-activate-msg" class="alert-success"></div>
+        </div>
+      </section>
+
+      <!-- قسم 6: دليل المستخدم الشامل -->
       <section id="sec-guide" class="section-page">
         <div class="card">
           <div class="card-title"><span>📘 دليل المستخدم الشامل لنظام Prosto POS</span></div>
           <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-            يشرح هذا الدليل جميع أقسام ومميزات النظام بالتفصيل لضمان إدارة احترافية وسريعة لمحلك أو صيدليتك أو مخزنك.
+            شرح تفصيلي لجميع مميزات النظام وطريقة تشغيله وإدارة الحسابات والأكواد.
           </p>
 
           <div class="guide-item">
-            <h4>1. نظام الحسابات وتسجيل الدخول الآمن</h4>
-            <p>يبدأ التطبيق دائماً بشاشة تسجيل الدخول لحماية بيانات عملك من العبث:</p>
+            <h4>1. حساب الأدمن وتوليد أكواد التفعيل</h4>
+            <p>يمكن لصاحب النظام الدخول بحساب الأدمن لتوليد أكواد تفعيل للعملاء:</p>
             <ul>
-              <li><strong>إنشاء حساب محل:</strong> عند الاستخدام لأول مرة، اختر تبويب «إنشاء حساب محل» وأدخل اسم المشروع، اسم المستخدم، كلمة المرور، والعملة (دينار عراقي أو دولار).</li>
-              <li><strong>تسجيل الدخول والخروج:</strong> بعد الحفظ، يمكنك الدخول باسم المستخدم وكلمة المرور، كما يمكنك قفل الشاشة في أي وقت عبر زر <strong>«خروج»</strong> في أعلى الشاشة.</li>
+              <li>سجل الدخول باسم <strong>admin</strong> وكلمة المرور <strong>admin123</strong>.</li>
+              <li>افتح تبويب <strong>«تفعيل النسخة»</strong>، اكتب اسم الزبون أو المحل، واضغط <strong>«توليد كود تفعيل جديد»</strong>.</li>
+              <li>انسخ الكود الناتج وأرسله للزبون؛ وعندما يدخله في خانة التفعيل تتحول نسخته إلى <strong>نسخة مفعّلة ✓</strong>.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>2. إدارة المخازن وإضافة المواد</h4>
-            <p>من تبويب <strong>«المخازن»</strong> في الأسفل يمكنك بناء قاعدة بيانات موادك الفعلية:</p>
+            <h4>2. إنشاء حساب محل وتسجيل الدخول</h4>
             <ul>
-              <li>أدخل اسم المادة، وحدة القياس (علبة، كيس، قطعة، كغم)، سعر الشراء (الكلفة)، سعر البيع، والكمية المتوفرة.</li>
-              <li>يحسب النظام تلقائياً هامش الربح لكل مادة، ويخصم الكمية المباعة من المخزن فور إتمام أي فاتورة.</li>
-              <li>يمكنك حذف أي مادة أو تعديل رصيدها مباشرة من جدول جرد المواد.</li>
+              <li>من شاشة البداية، اختر <strong>«إنشاء حساب محل»</strong> لإدخال اسم المحل، اسم المستخدم، كلمة المرور، والعملة.</li>
+              <li>استخدم <strong>«تسجيل الدخول»</strong> في أي وقت للوصول إلى بياناتك، واضغط <strong>«خروج»</strong> في الأعلى لقفل الجلسة.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>3. شاشة البيع السريع والبحث الفوري</h4>
-            <p>من تبويب <strong>«المبيعات»</strong> تظهر جميع موادك المتوفرة بشكل بطاقات واضحة:</p>
+            <h4>3. إدارة المخازن وإضافة المواد</h4>
             <ul>
-              <li>استخدم شريط البحث العلوي للوصول السريع لأي مادة بمجرد كتابة أول حرفين من اسمها.</li>
-              <li>اضغط على زر <strong>«إضافة للسلة»</strong> لإدراج المادة في فاتورة الزبون الحالية مع تنبيه فوري في حال نفاد الكمية من المخزن.</li>
+              <li>من تبويب <strong>«المخازن»</strong> أضف موادك الفعلية (الاسم، الوحدة، الكلفة، سعر البيع، الكمية).</li>
+              <li>يتم خصم الكمية تلقائياً من المخزن فور إتمام أي عملية بيع، ويمكنك حذف أي مادة من جدول الجرد.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>4. السلة، الخصومات، وإصدار الفواتير</h4>
-            <p>من تبويب <strong>«السلة»</strong> أو أيقونة السلة العلوية:</p>
+            <h4>4. شاشة البيع والسلة وإصدار الفواتير</h4>
             <ul>
-              <li>يمكنك زيادة أو تقليل الكمية المطلوبة لكل مادة، أو حذف صنف معين من الفاتورة.</li>
-              <li>أدخل اسم العميل (اختياري) ومبلغ الخصم الإضافي إن وجد، وسيحسب النظام المجموع النهائي فوراً.</li>
-              <li>عند الضغط على <strong>«إتمام البيع وحفظ الفاتورة»</strong>، تُسجَّل الفاتورة برقم تسلسلي وتاريخ ووقت دقيقين، وتُفرَّغ السلة تلقائياً لاستقبال الزبون التالي.</li>
+              <li>ابحث عن المادة في تبويب <strong>«المبيعات»</strong> وأضفها إلى <strong>«السلة»</strong>.</li>
+              <li>تحكم بالكميات في السلة، أضف اسم العميل أو الخصم إن وجد، ثم اضغط <strong>«إتمام البيع وحفظ الفاتورة»</strong>.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>5. التقارير المالية وحساب الأرباح</h4>
-            <p>من تبويب <strong>«التقارير»</strong> تحصل على ملخص مالي فوري لوضع عملك:</p>
+            <h4>5. التقارير المالية والنسخ الاحتياطي</h4>
             <ul>
-              <li><strong>إجمالي المبيعات:</strong> مجموع مبالغ الفواتير المنجزة.</li>
-              <li><strong>صافي الأرباح:</strong> يحسبه النظام تلقائياً بطرح سعر الكلفة والخصومات من سعر البيع الفعلي.</li>
-              <li><strong>قيمة المخزن الحالية:</strong> إجمالي قيمة البضاعة المتبقية في مخزنك بسعر الكلفة.</li>
-            </ul>
-          </div>
-
-          <div class="guide-item">
-            <h4>6. حفظ البيانات والنسخ الاحتياطي</h4>
-            <ul>
-              <li>تُحفظ جميع بياناتك محلياً داخل متصفحك بسرعة فائقة وبدون الحاجة لإنترنت مستمر.</li>
-              <li>يُنصح بالضغط على زر <strong>«تحميل نسخة احتياطية»</strong> داخل تبويب التقارير أسبوعياً للاحتفاظ بملف بياناتك على جهازك.</li>
+              <li>يعرض تبويب <strong>«التقارير»</strong> إجمالي المبيعات، صافي الأرباح، عدد الفواتير، وقيمة المخزن الحالية.</li>
+              <li>اضغط <strong>«تحميل نسخة احتياطية»</strong> لحفظ ملف بياناتك على جهازك متى شئت.</li>
             </ul>
           </div>
         </div>
@@ -764,59 +876,73 @@
         <span class="nav-icon">📊</span>
         <span>التقارير</span>
       </button>
+      <button class="nav-btn" id="nav-activation" onclick="switchSection('activation')">
+        <span class="nav-icon">🔑</span>
+        <span>تفعيل النسخة</span>
+      </button>
       <button class="nav-btn" id="nav-guide" onclick="switchSection('guide')">
         <span class="nav-icon">📘</span>
-        <span>دليل المستخدم</span>
+        <span>الدليل</span>
       </button>
     </nav>
   </div>
 
   <script>
-    // مفاتيح التخزين النظيفة (بدون أي بيانات تجريبية)
-    const KEYS = {
-      USER: 'prosto_clean_user_v1',
-      SESSION: 'prosto_clean_session_v1',
-      PRODUCTS: 'prosto_clean_products_v1',
-      CART: 'prosto_clean_cart_v1',
-      INVOICES: 'prosto_clean_invoices_v1'
+    const ADMIN_CREDENTIALS = {
+      username: 'admin',
+      password: 'admin123',
+      store: 'حساب الأدمن (إدارة النظام)',
+      currency: 'د.ع',
+      role: 'admin'
     };
 
-    // تنظيف أي بيانات تجريبية قديمة من النسخ السابقة تلقائياً
-    ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(oldKey => {
-      localStorage.removeItem(oldKey);
-    });
+    const KEYS = {
+      USER: 'prosto_v2_user',
+      SESSION: 'prosto_v2_session',
+      PRODUCTS: 'prosto_v2_products',
+      CART: 'prosto_v2_cart',
+      INVOICES: 'prosto_v2_invoices',
+      CODES: 'prosto_v2_activation_codes',
+      LICENSE: 'prosto_v2_active_license'
+    };
+
+    // إزالة أي بيانات تجريبية قديمة
+    ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
 
     let currentUser = null;
     let products = JSON.parse(localStorage.getItem(KEYS.PRODUCTS)) || [];
     let cart = JSON.parse(localStorage.getItem(KEYS.CART)) || [];
     let invoices = JSON.parse(localStorage.getItem(KEYS.INVOICES)) || [];
+    let activationCodes = JSON.parse(localStorage.getItem(KEYS.CODES)) || [];
+    let activeLicense = JSON.parse(localStorage.getItem(KEYS.LICENSE)) || null;
 
-    // التحقق من حالة الدخول عند فتح الصفحة
     window.addEventListener('DOMContentLoaded', () => {
+      const savedSession = JSON.parse(sessionStorage.getItem(KEYS.SESSION));
       const savedUser = JSON.parse(localStorage.getItem(KEYS.USER));
-      const isLoggedIn = sessionStorage.getItem(KEYS.SESSION) === 'true';
 
-      if (!savedUser) {
-        switchAuthTab('register');
-      } else {
-        switchAuthTab('login');
-      }
-
-      if (savedUser && isLoggedIn) {
-        currentUser = savedUser;
+      if (savedSession && savedSession.role === 'admin') {
+        currentUser = ADMIN_CREDENTIALS;
+        openApp();
+      } else if (savedSession && savedSession.role === 'user' && savedUser) {
+        currentUser = { ...savedUser, role: 'user' };
         openApp();
       } else {
         document.getElementById('auth-screen').style.display = 'flex';
         document.getElementById('app-screen').style.display = 'none';
+        switchAuthTab(savedUser ? 'login' : 'register');
       }
     });
 
     function switchAuthTab(tab) {
       document.getElementById('auth-error').style.display = 'none';
+      document.getElementById('auth-activate-msg').style.display = 'none';
       document.getElementById('tab-login').classList.toggle('active', tab === 'login');
       document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('tab-activate').classList.toggle('active', tab === 'activate');
+
       document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
       document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('activate-form').style.display = tab === 'activate' ? 'block' : 'none';
     }
 
     function showAuthError(msg) {
@@ -832,9 +958,9 @@
       const password = document.getElementById('reg-password').value;
       const currency = document.getElementById('reg-currency').value;
 
-      const userObj = { store, username, password, currency };
+      const userObj = { store, username, password, currency, role: 'user' };
       localStorage.setItem(KEYS.USER, JSON.stringify(userObj));
-      sessionStorage.setItem(KEYS.SESSION, 'true');
+      sessionStorage.setItem(KEYS.SESSION, JSON.stringify({ role: 'user' }));
       currentUser = userObj;
       openApp();
     }
@@ -843,16 +969,18 @@
       e.preventDefault();
       const username = document.getElementById('login-username').value.trim();
       const password = document.getElementById('login-password').value;
-      const savedUser = JSON.parse(localStorage.getItem(KEYS.USER));
 
-      if (!savedUser) {
-        showAuthError('لا يوجد حساب مسجل بعد. يرجى اختيار "إنشاء حساب محل" أولاً.');
+      if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+        sessionStorage.setItem(KEYS.SESSION, JSON.stringify({ role: 'admin' }));
+        currentUser = ADMIN_CREDENTIALS;
+        openApp();
         return;
       }
 
-      if (username === savedUser.username && password === savedUser.password) {
-        sessionStorage.setItem(KEYS.SESSION, 'true');
-        currentUser = savedUser;
+      const savedUser = JSON.parse(localStorage.getItem(KEYS.USER));
+      if (savedUser && username === savedUser.username && password === savedUser.password) {
+        sessionStorage.setItem(KEYS.SESSION, JSON.stringify({ role: 'user' }));
+        currentUser = { ...savedUser, role: 'user' };
         openApp();
       } else {
         showAuthError('اسم المستخدم أو كلمة المرور غير صحيحة.');
@@ -873,6 +1001,7 @@
       document.getElementById('app-screen').style.display = 'block';
       document.getElementById('header-store-name').textContent = currentUser.store || 'إدارة المبيعات';
       document.getElementById('header-currency').textContent = currentUser.currency || 'د.ع';
+      updateLicenseUI();
       refreshAll();
     }
 
@@ -882,12 +1011,139 @@
       document.getElementById('sec-' + sec).classList.add('active');
       const navBtn = document.getElementById('nav-' + sec);
       if (navBtn) navBtn.classList.add('active');
+      updateLicenseUI();
       refreshAll();
     }
 
     function formatMoney(num) {
       const cur = (currentUser && currentUser.currency) ? currentUser.currency : 'د.ع';
       return Number(num || 0).toLocaleString('en-US') + ' ' + cur;
+    }
+
+    // نظام الأكواد وتفعيل النسخة المدفوعة
+    function generateActivationCode(e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'admin') return;
+
+      const clientName = document.getElementById('gen-client-name').value.trim();
+      const planType = document.getElementById('gen-plan-type').value;
+      const randPart = () => Math.random().toString(36).substring(2, 6).toUpperCase();
+      const code = `PRO-${randPart()}-${randPart()}`;
+
+      activationCodes.unshift({
+        code,
+        clientName,
+        planType,
+        used: false,
+        createdAt: new Date().toLocaleDateString('ar-IQ')
+      });
+
+      localStorage.setItem(KEYS.CODES, JSON.stringify(activationCodes));
+      document.getElementById('generated-code-value').textContent = code;
+      document.getElementById('generated-code-box').style.display = 'flex';
+      document.getElementById('gen-client-name').value = '';
+      renderAdminCodesTable();
+    }
+
+    function copyGeneratedCode() {
+      const code = document.getElementById('generated-code-value').textContent;
+      navigator.clipboard?.writeText(code);
+      alert('تم نسخ الكود: ' + code);
+    }
+
+    function deleteGeneratedCode(codeStr) {
+      if (!confirm('حذف هذا الكود من السجل؟')) return;
+      activationCodes = activationCodes.filter(c => c.code !== codeStr);
+      localStorage.setItem(KEYS.CODES, JSON.stringify(activationCodes));
+      renderAdminCodesTable();
+    }
+
+    function verifyAndActivateCode(rawCode) {
+      const cleanCode = (rawCode || '').trim().toUpperCase();
+      if (!cleanCode) return { ok: false, msg: 'يرجى إدخال كود التفعيل.' };
+
+      const found = activationCodes.find(c => c.code.toUpperCase() === cleanCode);
+      if (found) {
+        found.used = true;
+        localStorage.setItem(KEYS.CODES, JSON.stringify(activationCodes));
+        activeLicense = { code: cleanCode, clientName: found.clientName, planType: found.planType, activatedAt: new Date().toLocaleDateString('ar-IQ') };
+        localStorage.setItem(KEYS.LICENSE, JSON.stringify(activeLicense));
+        updateLicenseUI();
+        renderAdminCodesTable();
+        return { ok: true, msg: `تم تفعيل النسخة المدفوعة بنجاح (${found.planType})!` };
+      }
+
+      return { ok: false, msg: 'الكود غير صحيح أو غير موجود في سجل الأدمن.' };
+    }
+
+    function handleActivateFromAuth(e) {
+      e.preventDefault();
+      const code = document.getElementById('auth-license-code').value;
+      const res = verifyAndActivateCode(code);
+      const msgEl = document.getElementById('auth-activate-msg');
+      msgEl.style.display = 'block';
+      msgEl.style.background = res.ok ? '#f0fdf4' : '#fef2f2';
+      msgEl.style.color = res.ok ? '#166534' : '#dc2626';
+      msgEl.style.borderColor = res.ok ? '#bbf7d0' : '#fecaca';
+      msgEl.textContent = res.msg;
+      if (res.ok) document.getElementById('auth-license-code').value = '';
+    }
+
+    function applyLicenseCodeInsideApp(e) {
+      e.preventDefault();
+      const code = document.getElementById('app-license-input').value;
+      const res = verifyAndActivateCode(code);
+      const msgEl = document.getElementById('app-activate-msg');
+      msgEl.style.display = 'block';
+      msgEl.style.background = res.ok ? '#f0fdf4' : '#fef2f2';
+      msgEl.style.color = res.ok ? '#166534' : '#dc2626';
+      msgEl.style.borderColor = res.ok ? '#bbf7d0' : '#fecaca';
+      msgEl.textContent = res.msg;
+      if (res.ok) document.getElementById('app-license-input').value = '';
+    }
+
+    function updateLicenseUI() {
+      const badge = document.getElementById('header-license-badge');
+      const statusText = document.getElementById('license-status-text');
+      const isAdmin = currentUser && currentUser.role === 'admin';
+
+      document.getElementById('admin-code-generator-card').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('admin-codes-list-card').style.display = isAdmin ? 'block' : 'none';
+
+      if (isAdmin) {
+        badge.className = 'badge-pill badge-admin';
+        badge.textContent = 'وضع الأدمن';
+      } else if (activeLicense) {
+        badge.className = 'badge-pill badge-pro';
+        badge.textContent = 'نسخة مدفوعة مفعّلة ✓';
+      } else {
+        badge.className = 'badge-pill badge-trial';
+        badge.textContent = 'نسخة غير مفعّلة';
+      }
+
+      if (statusText) {
+        statusText.textContent = activeLicense
+          ? `الحالة الحالية: النسخة المدفوعة مفعّلة بالكود (${activeLicense.code}) - ${activeLicense.planType}`
+          : 'الحالة الحالية: النسخة غير مفعّلة بعد. أدخل كود التفعيل الصادر من الأدمن لتفعيلها.';
+      }
+    }
+
+    function renderAdminCodesTable() {
+      const tbody = document.getElementById('admin-codes-tbody');
+      if (!tbody) return;
+      if (activationCodes.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:16px;">لم يتم توليد أي أكواد بعد.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = activationCodes.map(item => `
+        <tr>
+          <td><strong style="font-family:monospace;">${item.code}</strong></td>
+          <td>${item.clientName}</td>
+          <td>${item.planType}</td>
+          <td>${item.used ? '<span style="color:#166534; font-weight:800;">مفعّل ✓</span>' : '<span style="color:#b45309; font-weight:700;">بانتظار التفعيل</span>'}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteGeneratedCode('${item.code}')">حذف</button></td>
+        </tr>
+      `).join('');
     }
 
     // إدارة المخازن
@@ -899,15 +1155,7 @@
       const price = parseFloat(document.getElementById('prod-price').value) || 0;
       const qty = parseFloat(document.getElementById('prod-qty').value) || 0;
 
-      products.push({
-        id: Date.now(),
-        name,
-        unit,
-        cost,
-        price,
-        qty
-      });
-
+      products.push({ id: Date.now(), name, unit, cost, price, qty });
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
       e.target.reset();
       document.getElementById('prod-unit').value = 'قطعة';
@@ -1138,12 +1386,7 @@
     }
 
     function exportBackup() {
-      const data = {
-        user: currentUser,
-        products,
-        invoices,
-        exportedAt: new Date().toISOString()
-      };
+      const data = { user: currentUser, products, invoices, exportedAt: new Date().toISOString() };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1158,6 +1401,7 @@
       renderCart();
       renderInventory();
       renderReports();
+      renderAdminCodesTable();
     }
   </script>
 </body>
