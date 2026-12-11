@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prosto POS - إدارة المبيعات والمخازن</title>
+  <title>مجهول بوس - إدارة المبيعات والمخازن</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -45,7 +45,7 @@
     .auth-card {
       background: var(--card);
       width: 100%;
-      max-width: 450px;
+      max-width: 440px;
       border-radius: 20px;
       padding: 30px 24px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
@@ -67,7 +67,7 @@
 
     .auth-title {
       text-align: center;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 4px;
@@ -93,7 +93,7 @@
       text-align: center;
       padding: 9px 6px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       border: none;
@@ -320,6 +320,42 @@
       gap: 8px;
     }
 
+    /* صندوق العداد التنازلي 30 يوم */
+    .countdown-card {
+      background: linear-gradient(135deg, #064e3b 0%, #0f5132 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cd-unit {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .cd-lbl {
+      font-size: 11px;
+      color: #e2e8f0;
+    }
+
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -535,13 +571,12 @@
   <div id="auth-screen">
     <div class="auth-card">
       <div class="auth-logo">🏪</div>
-      <h1 class="auth-title">Prosto POS</h1>
+      <h1 class="auth-title">مجهول بوس</h1>
       <p class="auth-subtitle">نظام إدارة المبيعات والمخازن والفواتير</p>
 
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
         <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">إنشاء حساب محل</button>
-        <button class="auth-tab" id="tab-activate" onclick="switchAuthTab('activate')">تفعيل كود</button>
       </div>
 
       <div id="auth-error" class="alert-error"></div>
@@ -550,7 +585,7 @@
       <form id="login-form" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label>اسم المستخدم</label>
-          <input type="text" id="login-username" class="form-control" placeholder="اسم المستخدم أو admin" required />
+          <input type="text" id="login-username" class="form-control" placeholder="اسم المستخدم" required />
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
@@ -566,8 +601,8 @@
           <input type="text" id="reg-store" class="form-control" placeholder="مثال: صيدلية النور / مخزن البركة" required />
         </div>
         <div class="form-group">
-          <label>اسم المستخدم للدخول</label>
-          <input type="text" id="reg-username" class="form-control" placeholder="اختر اسم مستخدم" required />
+          <label>اسم المستخدم</label>
+          <input type="text" id="reg-username" class="form-control" placeholder="اسم المستخدم" required />
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
@@ -582,16 +617,6 @@
         </div>
         <button type="submit" class="btn btn-primary">حفظ الحساب والدخول</button>
       </form>
-
-      <!-- نموذج تفعيل كود النسخة المدفوعة -->
-      <form id="activate-form" style="display: none;" onsubmit="handleActivateFromAuth(event)">
-        <div class="form-group">
-          <label>أدخل كود التفعيل الصادر من الأدمن</label>
-          <input type="text" id="auth-license-code" class="form-control" placeholder="مثال: PRO-XXXX-XXXX" required />
-        </div>
-        <button type="submit" class="btn btn-primary">🔑 تفعيل النسخة المدفوعة</button>
-        <div id="auth-activate-msg" class="alert-success"></div>
-      </form>
     </div>
   </div>
 
@@ -600,7 +625,7 @@
     <header class="topbar">
       <div class="topbar-row">
         <div>
-          <strong id="header-store-name" style="font-size: 16px;">إدارة المبيعات</strong>
+          <strong id="header-store-name" style="font-size: 16px;">مجهول بوس</strong>
           <span id="header-currency" class="badge-pill" style="background: rgba(255,255,255,0.2); color:#fff;">د.ع</span>
           <span id="header-license-badge" class="badge-pill badge-trial">نسخة غير مفعّلة</span>
         </div>
@@ -736,51 +761,39 @@
         </div>
       </section>
 
-      <!-- قسم 5: تبويب تفعيل النسخة المدفوعة (يظهر للأدمن لتوليد الأكواد وللمستخدم لتفعيل الكود) -->
-      <section id="sec-activation" class="section-page">
-        <!-- صندوق توليد الأكواد للأدمن -->
-        <div id="admin-code-generator-card" class="card" style="display: none;">
-          <div class="card-title"><span>🛡️ لوحة الأدمن: توليد كود تفعيل النسخة المدفوعة</span></div>
+      <!-- قسم 5: إنشاء كود نسخة (خاص بحساب الأدمن فقط) -->
+      <section id="sec-admin-codes" class="section-page">
+        <div class="card">
+          <div class="card-title"><span>🛡️ إنشاء كود نسخة (اشتراك شهر - 30 يوم)</span></div>
           <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
-            أدخل اسم المحل أو الزبون لتوليد كود تفعيل خاص به وتسليمه إياه لتفعيل النسخة المدفوعة.
+            هذه الخانة خاصة بحساب الأدمن فقط. عند إنشاء كود وإرساله للزبون، يبدأ العداد التنازلي 30 يوماً فور إدخاله في حسابه.
           </p>
           <form onsubmit="generateActivationCode(event)">
-            <div class="grid-2">
-              <div class="form-group">
-                <label>اسم الزبون أو المحل</label>
-                <input type="text" id="gen-client-name" class="form-control" placeholder="مثال: صيدلية الشفاء" required />
-              </div>
-              <div class="form-group">
-                <label>مدة أو نوع التفعيل</label>
-                <select id="gen-plan-type" class="form-control">
-                  <option value="مدفوع - دائم (PRO)">نسخة مدفوعة دائمة (PRO)</option>
-                  <option value="مدفوع - سنوي">اشتراك سنوي</option>
-                  <option value="مدفوع - شهري">اشتراك شهري</option>
-                </select>
-              </div>
+            <div class="form-group">
+              <label>اسم الزبون أو المحل</label>
+              <input type="text" id="gen-client-name" class="form-control" placeholder="اكتب اسم الزبون" required />
             </div>
-            <button type="submit" class="btn btn-primary">⚡ توليد كود تفعيل جديد</button>
+            <button type="submit" class="btn btn-primary">⚡ إنشاء كود نسخة (30 يوم)</button>
           </form>
 
           <div id="generated-code-box" class="code-box" style="display: none;">
             <div>
-              <div style="font-size: 11px; color: var(--muted); font-weight: 700;">الكود الجاهز للإرسال للزبون:</div>
+              <div style="font-size: 11px; color: var(--muted); font-weight: 700;">كود الاشتراك الشهري (30 يوم):</div>
               <div id="generated-code-value" class="code-text"></div>
             </div>
             <button class="btn btn-accent btn-sm" onclick="copyGeneratedCode()">📋 نسخ الكود</button>
           </div>
         </div>
 
-        <!-- جدول الأكواد المولّدة للأدمن -->
-        <div id="admin-codes-list-card" class="card" style="display: none;">
-          <div class="card-title"><span>📜 سجل أكواد التفعيل الصادرة</span></div>
+        <div class="card">
+          <div class="card-title"><span>📜 سجل الأكواد الشهرية الصادرة</span></div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>الكود</th>
-                  <th>الزبون / المحل</th>
-                  <th>الباقة</th>
+                  <th>الزبون</th>
+                  <th>المدة</th>
                   <th>الحالة</th>
                   <th>حذف</th>
                 </tr>
@@ -789,53 +802,77 @@
             </table>
           </div>
         </div>
+      </section>
 
-        <!-- صندوق إدخال كود التفعيل للنسخة المدفوعة -->
+      <!-- قسم 6: تفعيل النسخة المدفوعة والعداد التنازلي 30 يوم (داخل النظام) -->
+      <section id="sec-activation" class="section-page">
+        <!-- صندوق العداد التنازلي التلقائي لـ 30 يوماً -->
+        <div id="countdown-wrapper" class="countdown-card" style="display: none;">
+          <div style="font-size: 15px; font-weight: 800;">⏳ الوقت المتبقي من اشتراكك الشهري (30 يوم)</div>
+          <div style="font-size: 12px; color: #d1fae5; margin-top: 3px;" id="countdown-plan-info"></div>
+          <div class="countdown-grid">
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-days">30</span>
+              <span class="cd-lbl">يوم</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-lbl">ساعة</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-lbl">دقيقة</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-lbl">ثانية</span>
+            </div>
+          </div>
+        </div>
+
         <div class="card">
-          <div class="card-title"><span>🔑 تفعيل النسخة المدفوعة بكود</span></div>
+          <div class="card-title"><span>🔑 تفعيل النسخة المدفوعة</span></div>
           <p id="license-status-text" style="font-size: 13px; margin-bottom: 12px; font-weight: 700;"></p>
           <form onsubmit="applyLicenseCodeInsideApp(event)">
             <div class="form-group">
-              <label>كود التفعيل</label>
-              <input type="text" id="app-license-input" class="form-control" placeholder="أدخل الكود هنا مثل PRO-XXXX-XXXX" required />
+              <label>أدخل كود التفعيل الشهري</label>
+              <input type="text" id="app-license-input" class="form-control" placeholder="MJH-XXXX-XXXX" required />
             </div>
-            <button type="submit" class="btn btn-primary">تفعيل الآن</button>
+            <button type="submit" class="btn btn-primary">تفعيل النسخة وبدء عداد الـ 30 يوم</button>
           </form>
           <div id="app-activate-msg" class="alert-success"></div>
         </div>
       </section>
 
-      <!-- قسم 6: دليل المستخدم الشامل -->
+      <!-- قسم 7: دليل المستخدم الشامل -->
       <section id="sec-guide" class="section-page">
         <div class="card">
-          <div class="card-title"><span>📘 دليل المستخدم الشامل لنظام Prosto POS</span></div>
+          <div class="card-title"><span>📘 دليل المستخدم الشامل لنظام مجهول بوس</span></div>
           <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-            شرح تفصيلي لجميع مميزات النظام وطريقة تشغيله وإدارة الحسابات والأكواد.
+            شرح تفصيلي لجميع أقسام ومميزات نظام مجهول بوس لإدارة المبيعات والمخازن.
           </p>
 
           <div class="guide-item">
-            <h4>1. حساب الأدمن وتوليد أكواد التفعيل</h4>
-            <p>يمكن لصاحب النظام الدخول بحساب الأدمن لتوليد أكواد تفعيل للعملاء:</p>
+            <h4>1. إنشاء حساب محل وتسجيل الدخول</h4>
             <ul>
-              <li>سجل الدخول باسم <strong>admin</strong> وكلمة المرور <strong>admin123</strong>.</li>
-              <li>افتح تبويب <strong>«تفعيل النسخة»</strong>، اكتب اسم الزبون أو المحل، واضغط <strong>«توليد كود تفعيل جديد»</strong>.</li>
-              <li>انسخ الكود الناتج وأرسله للزبون؛ وعندما يدخله في خانة التفعيل تتحول نسخته إلى <strong>نسخة مفعّلة ✓</strong>.</li>
+              <li>من شاشة البداية، اختر <strong>«إنشاء حساب محل»</strong> وأدخل اسم المحل، اسم المستخدم، كلمة المرور، والعملة المعتمدة.</li>
+              <li>استخدم تبويب <strong>«تسجيل الدخول»</strong> للدخول بحسابك، واضغط <strong>«خروج»</strong> في الأعلى لقفل النظام.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>2. إنشاء حساب محل وتسجيل الدخول</h4>
+            <h4>2. تفعيل النسخة المدفوعة والعداد التنازلي (30 يوم)</h4>
             <ul>
-              <li>من شاشة البداية، اختر <strong>«إنشاء حساب محل»</strong> لإدخال اسم المحل، اسم المستخدم، كلمة المرور، والعملة.</li>
-              <li>استخدم <strong>«تسجيل الدخول»</strong> في أي وقت للوصول إلى بياناتك، واضغط <strong>«خروج»</strong> في الأعلى لقفل الجلسة.</li>
+              <li>بعد الدخول إلى النظام، افتح تبويب <strong>«تفعيل النسخة»</strong> في الشريط السفلي.</li>
+              <li>أدخل كود التفعيل الشهري واضغط تفعيل؛ سيبدأ فوراً <strong>عداد تنازلي من 30 يوماً نزولاً</strong> بالأيام والساعات والدقائق والثواني حتى انتهاء الشهر.</li>
             </ul>
           </div>
 
           <div class="guide-item">
             <h4>3. إدارة المخازن وإضافة المواد</h4>
             <ul>
-              <li>من تبويب <strong>«المخازن»</strong> أضف موادك الفعلية (الاسم، الوحدة، الكلفة، سعر البيع، الكمية).</li>
-              <li>يتم خصم الكمية تلقائياً من المخزن فور إتمام أي عملية بيع، ويمكنك حذف أي مادة من جدول الجرد.</li>
+              <li>من تبويب <strong>«المخازن»</strong> أضف موادك الفعلية (الاسم، الوحدة، سعر الكلفة، سعر البيع، الكمية).</li>
+              <li>يخصم النظام الكمية المباعة تلقائياً من رصيد المخزن عند إتمام أي فاتورة.</li>
             </ul>
           </div>
 
@@ -843,15 +880,14 @@
             <h4>4. شاشة البيع والسلة وإصدار الفواتير</h4>
             <ul>
               <li>ابحث عن المادة في تبويب <strong>«المبيعات»</strong> وأضفها إلى <strong>«السلة»</strong>.</li>
-              <li>تحكم بالكميات في السلة، أضف اسم العميل أو الخصم إن وجد، ثم اضغط <strong>«إتمام البيع وحفظ الفاتورة»</strong>.</li>
+              <li>اضبط الكميات والخصم واسم العميل، ثم اضغط <strong>«إتمام البيع وحفظ الفاتورة»</strong>.</li>
             </ul>
           </div>
 
           <div class="guide-item">
             <h4>5. التقارير المالية والنسخ الاحتياطي</h4>
             <ul>
-              <li>يعرض تبويب <strong>«التقارير»</strong> إجمالي المبيعات، صافي الأرباح، عدد الفواتير، وقيمة المخزن الحالية.</li>
-              <li>اضغط <strong>«تحميل نسخة احتياطية»</strong> لحفظ ملف بياناتك على جهازك متى شئت.</li>
+              <li>يعرض تبويب <strong>«التقارير»</strong> إجمالي المبيعات، صافي الأرباح، عدد الفواتير، وقيمة المخزن الحالية، مع إمكانية تحميل نسخة احتياطية كاملة لبياناتك.</li>
             </ul>
           </div>
         </div>
@@ -876,6 +912,11 @@
         <span class="nav-icon">📊</span>
         <span>التقارير</span>
       </button>
+      <!-- زر خاص يظهر بحساب الأدمن فقط -->
+      <button class="nav-btn" id="nav-admin-codes" style="display:none;" onclick="switchSection('admin-codes')">
+        <span class="nav-icon">🛡️</span>
+        <span>إنشاء كود نسخة</span>
+      </button>
       <button class="nav-btn" id="nav-activation" onclick="switchSection('activation')">
         <span class="nav-icon">🔑</span>
         <span>تفعيل النسخة</span>
@@ -891,22 +932,24 @@
     const ADMIN_CREDENTIALS = {
       username: 'admin',
       password: 'admin123',
-      store: 'حساب الأدمن (إدارة النظام)',
+      store: 'مجهول بوس - الإدارة',
       currency: 'د.ع',
       role: 'admin'
     };
 
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
     const KEYS = {
-      USER: 'prosto_v2_user',
-      SESSION: 'prosto_v2_session',
-      PRODUCTS: 'prosto_v2_products',
-      CART: 'prosto_v2_cart',
-      INVOICES: 'prosto_v2_invoices',
-      CODES: 'prosto_v2_activation_codes',
-      LICENSE: 'prosto_v2_active_license'
+      USER: 'majhool_pos_user_v3',
+      SESSION: 'majhool_pos_session_v3',
+      PRODUCTS: 'majhool_pos_products_v3',
+      CART: 'majhool_pos_cart_v3',
+      INVOICES: 'majhool_pos_invoices_v3',
+      CODES: 'majhool_pos_codes_v3',
+      LICENSE: 'majhool_pos_license_v3'
     };
 
-    // إزالة أي بيانات تجريبية قديمة
+    // تنظيف أي بيانات تجريبية قديمة
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
 
     let currentUser = null;
@@ -915,6 +958,7 @@
     let invoices = JSON.parse(localStorage.getItem(KEYS.INVOICES)) || [];
     let activationCodes = JSON.parse(localStorage.getItem(KEYS.CODES)) || [];
     let activeLicense = JSON.parse(localStorage.getItem(KEYS.LICENSE)) || null;
+    let countdownTimer = null;
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedSession = JSON.parse(sessionStorage.getItem(KEYS.SESSION));
@@ -935,14 +979,10 @@
 
     function switchAuthTab(tab) {
       document.getElementById('auth-error').style.display = 'none';
-      document.getElementById('auth-activate-msg').style.display = 'none';
       document.getElementById('tab-login').classList.toggle('active', tab === 'login');
       document.getElementById('tab-register').classList.toggle('active', tab === 'register');
-      document.getElementById('tab-activate').classList.toggle('active', tab === 'activate');
-
       document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
       document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
-      document.getElementById('activate-form').style.display = tab === 'activate' ? 'block' : 'none';
     }
 
     function showAuthError(msg) {
@@ -990,6 +1030,7 @@
     function logout() {
       sessionStorage.removeItem(KEYS.SESSION);
       currentUser = null;
+      if (countdownTimer) clearInterval(countdownTimer);
       document.getElementById('login-password').value = '';
       document.getElementById('app-screen').style.display = 'none';
       document.getElementById('auth-screen').style.display = 'flex';
@@ -999,9 +1040,16 @@
     function openApp() {
       document.getElementById('auth-screen').style.display = 'none';
       document.getElementById('app-screen').style.display = 'block';
-      document.getElementById('header-store-name').textContent = currentUser.store || 'إدارة المبيعات';
+      document.getElementById('header-store-name').textContent = currentUser.store || 'مجهول بوس';
       document.getElementById('header-currency').textContent = currentUser.currency || 'د.ع';
-      updateLicenseUI();
+
+      const isAdmin = currentUser.role === 'admin';
+      // إظهار خانة إنشاء كود نسخة للأدمن فقط وإخفاؤها عن البقية
+      document.getElementById('nav-admin-codes').style.display = isAdmin ? 'flex' : 'none';
+      // إظهار تبويب تفعيل النسخة للمستخدمين داخل النظام
+      document.getElementById('nav-activation').style.display = isAdmin ? 'none' : 'flex';
+
+      startLicenseCountdown();
       refreshAll();
     }
 
@@ -1020,20 +1068,19 @@
       return Number(num || 0).toLocaleString('en-US') + ' ' + cur;
     }
 
-    // نظام الأكواد وتفعيل النسخة المدفوعة
+    // توليد كود اشتراك شهر (30 يوماً) من حساب الأدمن فقط
     function generateActivationCode(e) {
       e.preventDefault();
       if (!currentUser || currentUser.role !== 'admin') return;
 
       const clientName = document.getElementById('gen-client-name').value.trim();
-      const planType = document.getElementById('gen-plan-type').value;
       const randPart = () => Math.random().toString(36).substring(2, 6).toUpperCase();
-      const code = `PRO-${randPart()}-${randPart()}`;
+      const code = `MJH-${randPart()}-${randPart()}`;
 
       activationCodes.unshift({
         code,
         clientName,
-        planType,
+        durationDays: 30,
         used: false,
         createdAt: new Date().toLocaleDateString('ar-IQ')
       });
@@ -1048,7 +1095,7 @@
     function copyGeneratedCode() {
       const code = document.getElementById('generated-code-value').textContent;
       navigator.clipboard?.writeText(code);
-      alert('تم نسخ الكود: ' + code);
+      alert('تم نسخ كود الشهر: ' + code);
     }
 
     function deleteGeneratedCode(codeStr) {
@@ -1058,73 +1105,100 @@
       renderAdminCodesTable();
     }
 
-    function verifyAndActivateCode(rawCode) {
-      const cleanCode = (rawCode || '').trim().toUpperCase();
-      if (!cleanCode) return { ok: false, msg: 'يرجى إدخال كود التفعيل.' };
-
-      const found = activationCodes.find(c => c.code.toUpperCase() === cleanCode);
-      if (found) {
-        found.used = true;
-        localStorage.setItem(KEYS.CODES, JSON.stringify(activationCodes));
-        activeLicense = { code: cleanCode, clientName: found.clientName, planType: found.planType, activatedAt: new Date().toLocaleDateString('ar-IQ') };
-        localStorage.setItem(KEYS.LICENSE, JSON.stringify(activeLicense));
-        updateLicenseUI();
-        renderAdminCodesTable();
-        return { ok: true, msg: `تم تفعيل النسخة المدفوعة بنجاح (${found.planType})!` };
-      }
-
-      return { ok: false, msg: 'الكود غير صحيح أو غير موجود في سجل الأدمن.' };
-    }
-
-    function handleActivateFromAuth(e) {
-      e.preventDefault();
-      const code = document.getElementById('auth-license-code').value;
-      const res = verifyAndActivateCode(code);
-      const msgEl = document.getElementById('auth-activate-msg');
-      msgEl.style.display = 'block';
-      msgEl.style.background = res.ok ? '#f0fdf4' : '#fef2f2';
-      msgEl.style.color = res.ok ? '#166534' : '#dc2626';
-      msgEl.style.borderColor = res.ok ? '#bbf7d0' : '#fecaca';
-      msgEl.textContent = res.msg;
-      if (res.ok) document.getElementById('auth-license-code').value = '';
-    }
-
     function applyLicenseCodeInsideApp(e) {
       e.preventDefault();
-      const code = document.getElementById('app-license-input').value;
-      const res = verifyAndActivateCode(code);
+      const rawCode = document.getElementById('app-license-input').value;
+      const cleanCode = (rawCode || '').trim().toUpperCase();
       const msgEl = document.getElementById('app-activate-msg');
+
+      const found = activationCodes.find(c => c.code.toUpperCase() === cleanCode);
+      if (!found) {
+        msgEl.style.display = 'block';
+        msgEl.style.background = '#fef2f2';
+        msgEl.style.color = '#dc2626';
+        msgEl.style.borderColor = '#fecaca';
+        msgEl.textContent = 'الكود غير صحيح أو غير صادر من الأدمن.';
+        return;
+      }
+
+      found.used = true;
+      localStorage.setItem(KEYS.CODES, JSON.stringify(activationCodes));
+
+      const now = Date.now();
+      activeLicense = {
+        code: cleanCode,
+        clientName: found.clientName,
+        activatedAt: now,
+        expiresAt: now + THIRTY_DAYS_MS
+      };
+      localStorage.setItem(KEYS.LICENSE, JSON.stringify(activeLicense));
+
+      document.getElementById('app-license-input').value = '';
       msgEl.style.display = 'block';
-      msgEl.style.background = res.ok ? '#f0fdf4' : '#fef2f2';
-      msgEl.style.color = res.ok ? '#166534' : '#dc2626';
-      msgEl.style.borderColor = res.ok ? '#bbf7d0' : '#fecaca';
-      msgEl.textContent = res.msg;
-      if (res.ok) document.getElementById('app-license-input').value = '';
+      msgEl.style.background = '#f0fdf4';
+      msgEl.style.color = '#166534';
+      msgEl.style.borderColor = '#bbf7d0';
+      msgEl.textContent = 'تم تفعيل النسخة المدفوعة لمدة شهر (30 يوماً) وبدأ العد التنازلي الآن!';
+
+      startLicenseCountdown();
+    }
+
+    function startLicenseCountdown() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      updateLicenseUI();
+      countdownTimer = setInterval(updateLicenseUI, 1000);
     }
 
     function updateLicenseUI() {
       const badge = document.getElementById('header-license-badge');
       const statusText = document.getElementById('license-status-text');
+      const cdWrapper = document.getElementById('countdown-wrapper');
       const isAdmin = currentUser && currentUser.role === 'admin';
-
-      document.getElementById('admin-code-generator-card').style.display = isAdmin ? 'block' : 'none';
-      document.getElementById('admin-codes-list-card').style.display = isAdmin ? 'block' : 'none';
 
       if (isAdmin) {
         badge.className = 'badge-pill badge-admin';
-        badge.textContent = 'وضع الأدمن';
-      } else if (activeLicense) {
-        badge.className = 'badge-pill badge-pro';
-        badge.textContent = 'نسخة مدفوعة مفعّلة ✓';
-      } else {
-        badge.className = 'badge-pill badge-trial';
-        badge.textContent = 'نسخة غير مفعّلة';
+        badge.textContent = 'حساب الأدمن';
+        if (cdWrapper) cdWrapper.style.display = 'none';
+        return;
       }
 
+      if (activeLicense && activeLicense.expiresAt) {
+        const remaining = activeLicense.expiresAt - Date.now();
+        if (remaining > 0) {
+          const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+          const mins = Math.floor((remaining / (1000 * 60)) % 60);
+          const secs = Math.floor((remaining / 1000) % 60);
+
+          badge.className = 'badge-pill badge-pro';
+          badge.textContent = `مفعّلة (${days} يوم متبقي)`;
+
+          if (cdWrapper) {
+            cdWrapper.style.display = 'block';
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            document.getElementById('countdown-plan-info').textContent =
+              `الكود الفعّال: ${activeLicense.code} | ينتهي بتاريخ: ${new Date(activeLicense.expiresAt).toLocaleDateString('ar-IQ')}`;
+          }
+
+          if (statusText) {
+            statusText.textContent = `النسخة المدفوعة نشطة حالياً (يتبقى ${days} يوم و ${hours} ساعة).`;
+          }
+          return;
+        } else {
+          // انتهت مدة الـ 30 يوم
+          activeLicense = null;
+          localStorage.removeItem(KEYS.LICENSE);
+        }
+      }
+
+      badge.className = 'badge-pill badge-trial';
+      badge.textContent = 'نسخة غير مفعّلة';
+      if (cdWrapper) cdWrapper.style.display = 'none';
       if (statusText) {
-        statusText.textContent = activeLicense
-          ? `الحالة الحالية: النسخة المدفوعة مفعّلة بالكود (${activeLicense.code}) - ${activeLicense.planType}`
-          : 'الحالة الحالية: النسخة غير مفعّلة بعد. أدخل كود التفعيل الصادر من الأدمن لتفعيلها.';
+        statusText.textContent = 'النسخة غير مفعّلة حالياً. أدخل كود الاشتراك الشهري لتفعيلها وبدء عداد الـ 30 يوم.';
       }
     }
 
@@ -1132,15 +1206,15 @@
       const tbody = document.getElementById('admin-codes-tbody');
       if (!tbody) return;
       if (activationCodes.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:16px;">لم يتم توليد أي أكواد بعد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:16px;">لم يتم إنشاء أي كود بعد.</td></tr>';
         return;
       }
       tbody.innerHTML = activationCodes.map(item => `
         <tr>
           <td><strong style="font-family:monospace;">${item.code}</strong></td>
           <td>${item.clientName}</td>
-          <td>${item.planType}</td>
-          <td>${item.used ? '<span style="color:#166534; font-weight:800;">مفعّل ✓</span>' : '<span style="color:#b45309; font-weight:700;">بانتظار التفعيل</span>'}</td>
+          <td>30 يوم (شهر)</td>
+          <td>${item.used ? '<span style="color:#166534; font-weight:800;">مُستخدم ✓</span>' : '<span style="color:#b45309; font-weight:700;">جاهز للتفعيل</span>'}</td>
           <td><button class="btn btn-danger btn-sm" onclick="deleteGeneratedCode('${item.code}')">حذف</button></td>
         </tr>
       `).join('');
@@ -1391,7 +1465,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'prosto-pos-backup.json';
+      a.download = 'majhool-pos-backup.json';
       a.click();
       URL.revokeObjectURL(url);
     }
