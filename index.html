@@ -250,28 +250,37 @@
     .trend-up {
       color: #b91c1c;
       background: #fee2e2;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .trend-down {
       color: #15803d;
       background: #dcfce7;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .trend-flat {
       color: #475569;
       background: #f1f5f9;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .topbar-actions {
@@ -375,7 +384,7 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -635,7 +644,6 @@
       }
     }
 
-    /* تنسيق الطباعة / PDF للطابعات الحرارية والبلوتوث */
     @media print {
       body * { visibility: hidden; }
       #receipt-print-modal, #receipt-print-modal * { visibility: visible; }
@@ -735,13 +743,31 @@
     </header>
 
     <main class="container">
-      <!-- قسم 1: شاشة البيع -->
+      <!-- قسم 1: شاشة البيع مع حاسبة نسبة الصعود والنزول الفورية -->
       <section id="sec-sales" class="section-page active">
         <div class="card">
           <div class="card-title">
-            <span>🛍️ شاشة البيع السريع</span>
+            <span>🛍️ شاشة البيع ومراقبة نسبة السعر</span>
             <button class="btn btn-outline btn-sm" onclick="switchSection('add-item')">+ إضافة مادة</button>
           </div>
+
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+            <div style="font-size:13px; font-weight:800; color:var(--primary-dark); margin-bottom:8px;">
+              📈 اختبار/تعديل سعر البيع وحساب نسبة الصعود أو النزول بالسهم:
+            </div>
+            <div class="grid-2">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>السعر الأساسي / السابق</label>
+                <input type="number" id="calc-base-price" class="form-control" value="1000" min="0" step="any" oninput="updateLivePriceTrend()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>السعر الحالي / الجديد</label>
+                <input type="number" id="calc-current-price" class="form-control" value="1200" min="0" step="any" oninput="updateLivePriceTrend()" />
+              </div>
+            </div>
+            <div id="live-price-trend-box" style="margin-top:10px; font-size:13px; font-weight:800;"></div>
+          </div>
+
           <input type="text" id="sales-search" class="form-control" placeholder="ابحث باسم المادة..." oninput="renderSalesProducts()" />
           <div id="sales-products-grid" class="products-grid"></div>
         </div>
@@ -817,7 +843,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>🔄 زيادة كمية أو تعديل سعر مادة مضافة مسبقاً</span></div>
+          <div class="card-title"><span>🔄 اختيار مادة مضافة من قبل لتعديل الكمية والأسعار</span></div>
           <form onsubmit="updateExistingProduct(event)">
             <div class="form-group">
               <label>اختر المادة المضافة من قبل</label>
@@ -859,6 +885,7 @@
                   <th>سعر البيع</th>
                   <th>نسبة التغير</th>
                   <th>المتوفر</th>
+                  <th>تعديل سريع</th>
                   <th>حذف</th>
                 </tr>
               </thead>
@@ -896,7 +923,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>🏪 قائمة المحلات المسجلة</span></div>
+          <div class="card-title"><span>🏪 قاعدة بيانات المحلات المسجلة</span></div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -934,7 +961,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span>📒 ذمم العملاء (اضغط على المحل أو زر السداد)</span>
+            <span>📒 ذمم العملاء (ابحث عن المحل واضغط عليه للسداد)</span>
             <input type="text" id="shops-search" class="form-control" style="max-width: 230px; padding: 6px 10px; font-size: 12px;" placeholder="ابحث عن المحل..." oninput="renderShopsAndDebts()" />
           </div>
           <div class="table-wrap">
@@ -1100,7 +1127,7 @@
             <h4>3. فواتير اليوم وطباعة PDF / بلوتوث</h4>
             <ul>
               <li>يعرض تبويب <strong>«فواتير اليوم»</strong> كل الفواتير المقطوعة خلال اليوم الحالي.</li>
-              <li>اضغط <strong>«PDF / طباعة»</strong> على أي فاتورة أو وصل سداد لحفظه كملف PDF أو طباعته عبر طابعة بلوتوث / حرارية.</li>
+              <li>اضغط <strong>«PDF / بلوتوث»</strong> على أي فاتورة أو وصل سداد لحفظه كملف PDF أو طباعته عبر طابعة بلوتوث / حرارية.</li>
             </ul>
           </div>
         </div>
@@ -1198,15 +1225,15 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v5',
-      SESSION: 'majhool_pos_session_v5',
-      PRODUCTS: 'majhool_pos_products_v5',
-      CART: 'majhool_pos_cart_v5',
-      INVOICES: 'majhool_pos_invoices_v5',
-      SHOPS: 'majhool_pos_shops_v5',
-      RECEIPTS: 'majhool_pos_receipts_v5',
-      CODES: 'majhool_pos_codes_v5',
-      LICENSE: 'majhool_pos_license_v5'
+      USER: 'majhool_pos_user_v6',
+      SESSION: 'majhool_pos_session_v6',
+      PRODUCTS: 'majhool_pos_products_v6',
+      CART: 'majhool_pos_cart_v6',
+      INVOICES: 'majhool_pos_invoices_v6',
+      SHOPS: 'majhool_pos_shops_v6',
+      RECEIPTS: 'majhool_pos_receipts_v6',
+      CODES: 'majhool_pos_codes_v6',
+      LICENSE: 'majhool_pos_license_v6'
     };
 
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
@@ -1230,16 +1257,25 @@
       const base = Number(basePrice) || 0;
       const curr = Number(currentPrice) || 0;
       if (base <= 0 || curr === base) {
-        return '<span class="trend-flat">0%</span>';
+        return '<span class="trend-flat">― 0%</span>';
       }
       const diffPct = Math.round(((curr - base) / base) * 100);
       if (diffPct > 0) {
-        return `<span class="trend-up">▲ +${diffPct}%</span>`;
+        return `<span class="trend-up">▲ صاعد +${diffPct}%</span>`;
       }
-      return `<span class="trend-down">▼ ${diffPct}%</span>`;
+      return `<span class="trend-down">▼ نازل ${diffPct}%</span>`;
+    }
+
+    function updateLivePriceTrend() {
+      const base = parseFloat(document.getElementById('calc-base-price')?.value) || 0;
+      const curr = parseFloat(document.getElementById('calc-current-price')?.value) || 0;
+      const box = document.getElementById('live-price-trend-box');
+      if (!box) return;
+      box.innerHTML = `حالة السعر: ${calcTrendBadge(base, curr)}`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateLivePriceTrend();
       const savedSession = JSON.parse(sessionStorage.getItem(KEYS.SESSION));
       const savedUser = JSON.parse(localStorage.getItem(KEYS.USER));
 
@@ -1351,7 +1387,7 @@
       const price = parseFloat(document.getElementById('new-prod-price').value) || 0;
       const el = document.getElementById('new-item-trend-preview');
       if (!cost || !price) { el.innerHTML = ''; return; }
-      el.innerHTML = `هامش السعر مقارنة بالكلفة: ${calcTrendBadge(cost, price)}`;
+      el.innerHTML = `نسبة السعر مقارنة بالكلفة: ${calcTrendBadge(cost, price)}`;
     }
 
     function addNewProduct(e) {
@@ -1378,15 +1414,21 @@
       alert('تمت إضافة المادة بنجاح.');
     }
 
-    function populateEditProductSelect() {
+    function populateEditProductSelect(selectedId = null) {
       const sel = document.getElementById('edit-prod-select');
       if (!sel) return;
-      const prev = sel.value;
+      const prev = selectedId || sel.value;
       sel.innerHTML = '<option value="">-- اختر مادة مضافة من قبل --</option>' +
         products.map(p => `<option value="${p.id}">${p.name} (متوفر: ${p.qty} | السعر: ${formatMoney(p.price)})</option>`).join('');
       if (prev && products.some(p => String(p.id) === String(prev))) {
         sel.value = prev;
       }
+    }
+
+    function selectProductForQuickEdit(id) {
+      switchSection('add-item');
+      populateEditProductSelect(id);
+      loadSelectedProductToEdit();
     }
 
     function loadSelectedProductToEdit() {
@@ -1453,7 +1495,7 @@
       populateEditProductSelect();
       const tbody = document.getElementById('inventory-table-body');
       if (products.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:18px;">لا توجد مواد مضافة بعد.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">لا توجد مواد مضافة بعد.</td></tr>';
         return;
       }
       tbody.innerHTML = products.map(p => {
@@ -1465,6 +1507,7 @@
             <td>${formatMoney(p.price)}</td>
             <td>${calcTrendBadge(ref, p.price)}</td>
             <td>${p.qty}</td>
+            <td><button class="btn btn-outline btn-sm" onclick="selectProductForQuickEdit(${p.id})">تعديل</button></td>
             <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button></td>
           </tr>
         `;
@@ -1669,7 +1712,6 @@
         shopSelect.value = currentVal;
       }
 
-      // جدول تبويب إضافة عميل (كل المحلات)
       const clientsTbody = document.getElementById('clients-list-tbody');
       if (clientsTbody) {
         if (shops.length === 0) {
@@ -1688,7 +1730,6 @@
         }
       }
 
-      // إحصائيات ذمم العملاء
       const debtorShops = shops.filter(s => (s.debt || 0) > 0);
       const totalDebts = shops.reduce((sum, s) => sum + (s.debt || 0), 0);
       const totalPaid = paymentReceipts.reduce((sum, r) => sum + (r.paidAmount || 0), 0);
@@ -1728,7 +1769,7 @@
               <strong>${r.receiptNo} - ${r.shopName}</strong>
               <div style="font-size:12px; color:var(--muted);">${r.date} | المسدد: <strong style="color:var(--primary);">${formatMoney(r.paidAmount)}</strong> | المتبقي: ${formatMoney(r.remainingDebt)}</div>
             </div>
-            <button class="btn btn-outline btn-sm" onclick='showPaymentReceiptModal(paymentReceipts[${idx}])'>🖨️ PDF / طباعة</button>
+            <button class="btn btn-outline btn-sm" onclick="showPaymentReceiptModal(paymentReceipts[${idx}])">🖨️ PDF / طباعة</button>
           </div>
         `).join('');
       }
