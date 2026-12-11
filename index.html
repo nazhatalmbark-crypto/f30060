@@ -212,6 +212,11 @@
       color: #fff;
     }
 
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
     .btn-sm {
       padding: 6px 10px;
       font-size: 12px;
@@ -385,6 +390,28 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .change-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .change-box.insufficient {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .change-result-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 8px;
     }
 
     .low-stock-alert {
@@ -757,8 +784,8 @@
 
     @media print {
       body * { visibility: hidden; }
-      #receipt-print-modal, #receipt-print-modal * { visibility: visible; }
-      #receipt-print-modal {
+      #receipt-print-modal, #receipt-print-modal *, #statement-modal, #statement-modal * { visibility: visible; }
+      #receipt-print-modal, #statement-modal {
         position: fixed;
         inset: 0;
         background: #fff !important;
@@ -910,11 +937,11 @@
         </div>
       </section>
 
-      <!-- قسم 2: السلة وإصدار الفاتورة -->
+      <!-- قسم 2: السلة وحاسبة الباقي وإصدار الفاتورة -->
       <section id="sec-cart" class="section-page">
         <div class="card">
           <div class="card-title">
-            <span data-i18n="cartTitle">🧾 السلة وإصدار الفاتورة</span>
+            <span data-i18n="cartTitle">🧾 السلة وحاسبة الباقي وإصدار الفاتورة</span>
             <button class="btn btn-danger btn-sm" onclick="clearCart()" data-i18n="clearCartBtn">تفريغ السلة</button>
           </div>
           <div id="cart-items-container"></div>
@@ -937,7 +964,7 @@
               </div>
               <div class="form-group">
                 <label data-i18n="discountLbl">خصم إضافي (مبلغ)</label>
-                <input type="number" id="checkout-discount" class="form-control" value="0" min="0" oninput="renderCart()" />
+                <input type="number" id="checkout-discount" class="form-control" value="0" min="0" step="any" oninput="renderCart()" />
                 <span class="field-sub-lang">Additional Discount</span>
               </div>
               <div class="form-group">
@@ -946,17 +973,51 @@
                 <span class="field-sub-lang">Invoice Note</span>
               </div>
             </div>
+
             <div style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0; font-size: 17px; font-weight: 800;">
               <span data-i18n="finalTotalLbl">المجموع النهائي:</span>
               <span id="cart-final-total" style="color: var(--primary);">0 د.ع</span>
             </div>
+
+            <!-- حاسبة الباقي للعميل -->
+            <div id="customer-change-box" class="change-box">
+              <div class="form-group" style="margin-bottom:4px;">
+                <label>💵 المبلغ المستلم من الزبون (اللي الزبون نطاك إياه)</label>
+                <input type="number" id="checkout-cash-given" class="form-control" placeholder="اكتب المبلغ المستلم من الزبون..." min="0" step="any" oninput="renderCart()" />
+                <span class="field-sub-lang">Amount Received from Customer (Change Calculator)</span>
+              </div>
+              <div class="change-result-line">
+                <span>🔄 الباقي للعميل / Change Due:</span>
+                <span id="cart-change-due" style="color:var(--primary-dark);">0 د.ع</span>
+              </div>
+            </div>
+
             <button class="btn btn-primary" onclick="completeSale()" data-i18n="completeSaleBtn">✅ إتمام البيع وإصدار فاتورة PDF</button>
           </div>
         </div>
       </section>
 
-      <!-- قسم 3: إضافة مادة جديدة وتعديل/زيادة مادة موجودة مسبقاً -->
+      <!-- قسم 3: إضافة مادة جديدة، تعديل مادة، وجرد المخزن -->
       <section id="sec-add-item" class="section-page">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">قيمة المخزون بالكلفة<br><small>Stock Cost Value</small></div>
+            <div id="stat-stock-cost-val" class="stat-val" style="color:var(--primary-dark);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">قيمة المخزون بالبيع<br><small>Stock Sale Value</small></div>
+            <div id="stat-stock-sale-val" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">الربح المتوقع بالمخزون<br><small>Expected Stock Profit</small></div>
+            <div id="stat-stock-profit-val" class="stat-val" style="color:var(--success);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">مواد منخفضة المخزون<br><small>Low Stock Items</small></div>
+            <div id="stat-low-stock-count" class="stat-val" style="color:var(--warning);">0</div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-title"><span data-i18n="addNewItemTitle">➕ إضافة مادة جديدة إلى المخزن</span></div>
           <form onsubmit="addNewProduct(event)">
@@ -1048,7 +1109,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span data-i18n="inventoryTableTitle">📋 جدول المواد الحالية</span>
+            <span data-i18n="inventoryTableTitle">📋 جدول المواد وجرد القيمة الحالية</span>
             <input type="text" id="inventory-search" class="form-control" style="max-width:230px; padding:6px 10px; font-size:12px;" placeholder="بحث بالاسم أو الباركود..." oninput="renderInventory()" />
           </div>
           <div class="table-wrap">
@@ -1061,6 +1122,8 @@
                   <th>البيع / Price</th>
                   <th>ربح أو خسارة / Status</th>
                   <th>المتوفر / Qty</th>
+                  <th>قيمة الكلفة / Stock Cost</th>
+                  <th>قيمة البيع / Stock Sale</th>
                   <th>تعديل / Edit</th>
                   <th>حذف / Delete</th>
                 </tr>
@@ -1329,18 +1392,33 @@
       </div>
     </div>
 
+    <!-- نافذة مرتجع جزئي لمادة داخل فاتورة -->
+    <div id="partial-return-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="card-title">
+          <span>↩️ مرتجع جزئي لمادة / Partial Item Return</span>
+          <button class="btn btn-sm" onclick="closePartialReturnModal()">✕</button>
+        </div>
+        <div id="partial-return-content"></div>
+      </div>
+    </div>
+
     <!-- نافذة كشف حساب المحل -->
     <div id="statement-modal" class="modal-backdrop">
       <div class="modal-card" style="max-width:560px;">
-        <div class="card-title">
+        <div class="card-title" class="no-print">
           <span>📊 كشف حساب المحل / Shop Account Statement</span>
           <button class="btn btn-sm" onclick="closeStatementModal()">✕</button>
         </div>
         <div id="statement-content"></div>
+        <div class="grid-2 no-print" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+          <button class="btn btn-outline" onclick="closeStatementModal()">إغلاق / Close</button>
+        </div>
       </div>
     </div>
 
-    <!-- نافذة عرض وطباعة الفاتورة / وصل السداد بصيغة PDF وبلوتوث وحراري -->
+    <!-- نافذة عرض وطباعة الفاتورة / وصل السداد بصيغة PDF وبلوتوث وحراري وواتساب -->
     <div id="receipt-print-modal" class="modal-backdrop">
       <div class="modal-card">
         <div class="card-title no-print">
@@ -1356,9 +1434,10 @@
           </select>
         </div>
         <div id="receipt-content" class="receipt-paper"></div>
-        <div class="grid-2 no-print">
-          <button class="btn btn-primary" onclick="window.print()">🖨️ حفظ PDF / طباعة بلوتوث</button>
-          <button class="btn btn-outline" onclick="closeReceiptModal()">إغلاق / Close</button>
+        <div class="grid-3 no-print">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ PDF / بلوتوث</button>
+          <button class="btn btn-whatsapp" onclick="shareCurrentReceiptWhatsApp()">💬 واتساب</button>
+          <button class="btn btn-outline" onclick="closeReceiptModal()">إغلاق</button>
         </div>
       </div>
     </div>
@@ -1405,23 +1484,41 @@
   </div>
 
   <script>
-    const APP_VERSION = 'v9.0';
+    const APP_VERSION = 'v11.0';
     const APP_UPDATE_DATE = '2026-12-11';
 
-    // سجل الميزات والدليل: كل تحديث يضيف هنا ويحدّث الدليل تلقائياً
     const GUIDE_CHANGELOG = [
+      {
+        version: 'v11.0',
+        date: '2026-12-11',
+        title: 'حاسبة الباقي للعميل تلقائياً عند الدفع',
+        features: [
+          '<strong>حاسبة الباقي للعميل:</strong> في قسم «السلة» أدخل المبلغ المستلم من الزبون ليحسب النظام فوراً المبلغ المتبقي الواجب إرجاعه له، مع تنبيه إذا كان المستلم أقل من المجموع النهائي، وتسجيل المبلغ المستلم والباقي في الفاتورة ورسالة واتساب.'
+        ]
+      },
+      {
+        version: 'v10.0',
+        date: '2026-12-11',
+        title: 'جرد قيمة المخزون، المرتجع الجزئي لمادة، مشاركة واتساب، وطباعة كشف الحساب',
+        features: [
+          '<strong>جرد المخزن وقيمة البضاعة الحالية:</strong> عرض إجمالي قيمة البضاعة بالمخزن (بسعر الكلفة وبسعر البيع والربح المتوقع وعدد المواد الناقصة) إضافة إلى قيمة كل مادة في جدول المخزن.',
+          '<strong>مرتجع جزئي لمادة واحدة:</strong> زر «مرتجع جزئي» على الفاتورة لإرجاع كمية محددة من مادة واحدة فقط وإعادة رصيدها للمخزن وتعديل قيمة الفاتورة وذمة المحل.',
+          '<strong>مشاركة الفاتورة أو الوصل على واتساب:</strong> زر «واتساب» داخل معاينة الفاتورة أو الوصل لإرسال النص الجاهز مباشرة عبر واتساب.',
+          '<strong>طباعة كشف حساب المحل:</strong> زر طباعة / حفظ PDF داخل نافذة كشف حساب المحل لتسليمه للعميل.'
+        ]
+      },
       {
         version: 'v9.0',
         date: '2026-12-11',
-        title: 'تحديث الميزات الكاملة، المرتجع، كشف الحساب، النسخ الاحتياطي، والطباعة الحرارية',
+        title: 'تنبيه نقص المخزون، الباركود، المرتجع الكامل، كشف الحساب، النسخ الاحتياطي، والطباعة الحرارية',
         features: [
-          '<strong>تنبيه نقص المخزون (Low Stock):</strong> تحديد حد أدنى لكل مادة وعرض شارة تحذير وزر تصفية للمواد التي أوشكت على النفاد.',
-          '<strong>البحث بالباركود أو رقم المادة:</strong> دعم إدخال الباركود لكل مادة والبحث الفوري بالاسم أو الباركود في شاشة البيع والمخزن.',
-          '<strong>مرتجع بيع / إلغاء فاتورة:</strong> زر «مرتجع» على الفاتورة لإرجاعها كاملة وإعادة الكميات للمخزن وتعديل الأرباح وذمم المحلات تلقائياً.',
-          '<strong>كشف حساب كامل لكل محل:</strong> عرض كل الفواتير الآجلة ودفعات السداد الخاصة بالمحل مرتبة زمنياً مع الرصيد بعد كل حركة.',
-          '<strong>استرجاع نسخة احتياطية (Restore JSON):</strong> استيراد ملف النسخة الاحتياطية لاستعادة المحلات والمواد والفواتير والوصولات.',
-          '<strong>تنسيق طباعة حرارية (80mm / 58mm):</strong> اختيار مقاس الطابعة الحرارية أو القياسي/PDF قبل الطباعة أو الإرسال للبلوتوث.',
-          '<strong>إدارة الأكواد والاشتراكات للأدمن:</strong> إمكانية تمديد صلاحية الكود (+30 يوم) أو إيقافه/تفعيله أو حذفه من تبويب «إنشاء كود نسخة».'
+          '<strong>تنبيه نقص المخزون (Low Stock):</strong> تحديد حد أدنى لكل مادة وعرض شارة تحذير وزر تصفية للمواد المنخفضة.',
+          '<strong>البحث بالباركود أو رقم المادة:</strong> دعم إدخال الباركود والبحث السريع بالاسم أو الباركود في البيع والمخزن.',
+          '<strong>مرتجع بيع كامل / إلغاء فاتورة:</strong> إرجاع الفاتورة كاملة وإعادة الكميات وتعديل الأرباح والذمم.',
+          '<strong>كشف حساب كامل لكل محل:</strong> عرض الفواتير ودفعات السداد مرتبة زمنياً.',
+          '<strong>استرجاع نسخة احتياطية (Restore JSON):</strong> استيراد ملف النسخة الاحتياطية لاستعادة البيانات.',
+          '<strong>تنسيق طباعة حرارية (80mm / 58mm):</strong> اختيار مقاس الطابعة الحرارية أو القياسي/PDF.',
+          '<strong>إدارة الأكواد والاشتراكات للأدمن:</strong> تمديد الكود (+30 يوم) أو إيقافه/تفعيله أو حذفه.'
         ]
       },
       {
@@ -1429,9 +1526,9 @@
         date: '2026-12-11',
         title: 'قاعدة بيانات الوصولات والفواتير والذمم ومؤشر السهم واللغات',
         features: [
-          '<strong>السهم الأخضر والأحمر:</strong> السهم الأخضر (▲ ربحان) يوضح الربح، والسهم الأحمر (▼ خسران) يوضح الخسارة أو النزول.',
-          '<strong>دعم اللغتين العربية والإنجليزية:</strong> شروحات ثنائية اللغة تحت الحقول ومبدّل لغة سريع في شاشة الدخول والشريط العلوي.',
-          '<strong>قاعدة بيانات الوصولات والذمم:</strong> حفظ وصولات السداد والفواتير مع البحث والطباعة وتصدير نسخة احتياطية JSON.'
+          '<strong>السهم الأخضر والأحمر:</strong> الأخضر (▲ ربحان) يوضح الربح، والأحمر (▼ خسران) يوضح الخسارة أو النزول.',
+          '<strong>دعم اللغتين العربية والإنجليزية:</strong> شروحات ثنائية اللغة ومبدّل لغة سريع.',
+          '<strong>قاعدة بيانات الوصولات والذمم:</strong> حفظ وصولات السداد والفواتير مع البحث والطباعة وتصدير JSON.'
         ]
       }
     ];
@@ -1447,16 +1544,16 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v9',
-      SESSION: 'majhool_pos_session_v9',
-      PRODUCTS: 'majhool_pos_products_v9',
-      CART: 'majhool_pos_cart_v9',
-      INVOICES: 'majhool_pos_invoices_v9',
-      SHOPS: 'majhool_pos_shops_v9',
-      RECEIPTS_DB: 'majhool_pos_receipts_db_v9',
-      CODES: 'majhool_pos_codes_v9',
-      LICENSE: 'majhool_pos_license_v9',
-      LANG: 'majhool_pos_lang_v9'
+      USER: 'majhool_pos_user_v11',
+      SESSION: 'majhool_pos_session_v11',
+      PRODUCTS: 'majhool_pos_products_v11',
+      CART: 'majhool_pos_cart_v11',
+      INVOICES: 'majhool_pos_invoices_v11',
+      SHOPS: 'majhool_pos_shops_v11',
+      RECEIPTS_DB: 'majhool_pos_receipts_db_v11',
+      CODES: 'majhool_pos_codes_v11',
+      LICENSE: 'majhool_pos_license_v11',
+      LANG: 'majhool_pos_lang_v11'
     };
 
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
@@ -1487,7 +1584,7 @@
         addItemQuick: '+ إضافة مادة',
         basePriceLbl: 'سعر الكلفة / السابق',
         currentPriceLbl: 'سعر البيع الحالي',
-        cartTitle: '🧾 السلة وإصدار الفاتورة',
+        cartTitle: '🧾 السلة وحاسبة الباقي وإصدار الفاتورة',
         clearCartBtn: 'تفريغ السلة',
         selectShopLbl: 'اختر المحل / العميل',
         paymentTypeLbl: 'نوع الدفع',
@@ -1507,7 +1604,7 @@
         totalQtyLbl: 'الكمية الإجمالية الجديدة',
         newSalePriceLbl: 'سعر البيع الجديد',
         updateItemBtn: '✅ تحديث المادة والأسعار',
-        inventoryTableTitle: '📋 جدول المواد الحالية',
+        inventoryTableTitle: '📋 جدول المواد وجرد القيمة الحالية',
         addClientTitle: '🏬 إضافة عميل (قاعدة بيانات المحلات)',
         saveShopBtn: '➕ حفظ المحل في قاعدة البيانات',
         clientsDbTitle: '🏪 قاعدة بيانات المحلات المسجلة',
@@ -1540,7 +1637,7 @@
         addItemQuick: '+ Add Item',
         basePriceLbl: 'Cost / Previous Price',
         currentPriceLbl: 'Current Selling Price',
-        cartTitle: '🧾 Cart & Invoice Checkout',
+        cartTitle: '🧾 Cart, Change Calculator & Invoice',
         clearCartBtn: 'Clear Cart',
         selectShopLbl: 'Select Shop / Customer',
         paymentTypeLbl: 'Payment Type',
@@ -1560,7 +1657,7 @@
         totalQtyLbl: 'New Total Quantity',
         newSalePriceLbl: 'New Selling Price',
         updateItemBtn: '✅ Update Item & Prices',
-        inventoryTableTitle: '📋 Current Inventory Table',
+        inventoryTableTitle: '📋 Current Inventory & Valuation',
         addClientTitle: '🏬 Add Client (Shops Database)',
         saveShopBtn: '➕ Save Shop to Database',
         clientsDbTitle: '🏪 Registered Shops Database',
@@ -1581,6 +1678,7 @@
     let activeLicense = JSON.parse(localStorage.getItem(KEYS.LICENSE)) || null;
     let countdownTimer = null;
     let lowStockFilterActive = false;
+    let lastWhatsAppText = '';
 
     function saveAllData() {
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
@@ -1619,7 +1717,28 @@
       }
     }
 
-    // ==================== توليد وتحديث دليل المستخدم تلقائياً ====================
+    function renderStockValuationStats() {
+      let costTotal = 0;
+      let saleTotal = 0;
+      products.forEach(p => {
+        const qty = Number(p.qty) || 0;
+        costTotal += qty * (Number(p.cost) || 0);
+        saleTotal += qty * (Number(p.price) || 0);
+      });
+      const expectedProfit = saleTotal - costTotal;
+      const lowCount = products.filter(isLowStock).length;
+
+      const elCost = document.getElementById('stat-stock-cost-val');
+      const elSale = document.getElementById('stat-stock-sale-val');
+      const elProf = document.getElementById('stat-stock-profit-val');
+      const elLow = document.getElementById('stat-low-stock-count');
+
+      if (elCost) elCost.textContent = formatMoney(costTotal);
+      if (elSale) elSale.textContent = formatMoney(saleTotal);
+      if (elProf) elProf.textContent = formatMoney(expectedProfit);
+      if (elLow) elLow.textContent = lowCount;
+    }
+
     function renderUserGuide() {
       const badge = document.getElementById('guide-version-badge');
       const container = document.getElementById('dynamic-user-guide');
@@ -1631,8 +1750,8 @@
           <h4>📌 أساسيات العمل في مجهول بوس</h4>
           <ul>
             <li><strong>الدخول والحسابات:</strong> حساب الأدمن الرئيسي باسم <strong>ياسر</strong> (كلمة المرور <code>admin123</code>)، ويمكن إنشاء حساب محل مستقل من تبويب «إنشاء حساب محل».</li>
-            <li><strong>مؤشر السهم الأخضر والأحمر:</strong> السهم الأخضر (<strong>▲ ربحان</strong>) يعني ربحاً أو ارتفاعاً لصالحك، والسهم الأحمر (<strong>▼ خسران</strong>) يعني خسارة أو نزولاً عن الكلفة.</li>
-            <li><strong>تبديل اللغة:</strong> يمكنك التحويل بين العربية والإنجليزية من شاشة الدخول أو زر <strong>🌐 EN / عربي</strong> في الشريط العلوي.</li>
+            <li><strong>مؤشر السهم الأخضر والأحمر:</strong> السهم الأخضر (<strong>▲ ربحان</strong>) يوضح الربح، والسهم الأحمر (<strong>▼ خسران</strong>) يوضح الخسارة أو النزول عن الكلفة.</li>
+            <li><strong>تبديل اللغة:</strong> التحويل بين العربية والإنجليزية من شاشة الدخول أو زر <strong>🌐 EN / عربي</strong> في الشريط العلوي.</li>
             <li><strong>البيع والذمم والوصولات:</strong> أضف المواد للسلة وأصدر فاتورة نقدية أو آجلة (تُضاف تلقائياً لذمة المحل)، وسدّد الذمم من «ذمم العملاء» ليُحفظ الوصل في قاعدة البيانات.</li>
           </ul>
         </div>
@@ -1807,7 +1926,6 @@
       return Number(num || 0).toLocaleString('en-US') + ' ' + cur;
     }
 
-    // ==================== إدارة المواد والباركود ونقص المخزون ====================
     function previewNewItemTrend() {
       const cost = parseFloat(document.getElementById('new-prod-cost').value) || 0;
       const price = parseFloat(document.getElementById('new-prod-price').value) || 0;
@@ -1924,6 +2042,7 @@
     }
 
     function renderInventory() {
+      renderStockValuationStats();
       populateEditProductSelect();
       const q = (document.getElementById('inventory-search')?.value || '').toLowerCase().trim();
       const list = products.filter(p =>
@@ -1932,12 +2051,15 @@
 
       const tbody = document.getElementById('inventory-table-body');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:18px;">لا توجد مواد مطابقة / No items found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#64748b; padding:18px;">لا توجد مواد مطابقة / No items found.</td></tr>';
         return;
       }
 
       tbody.innerHTML = list.map(p => {
         const low = isLowStock(p);
+        const qtyNum = Number(p.qty) || 0;
+        const rowCostVal = qtyNum * (Number(p.cost) || 0);
+        const rowSaleVal = qtyNum * (Number(p.price) || 0);
         return `
           <tr style="${low ? 'background:#fffbeb;' : ''}">
             <td><strong>${p.name}</strong> ${low ? '<span class="badge-pill badge-low">نقص مخزون</span>' : ''}</td>
@@ -1946,6 +2068,8 @@
             <td>${formatMoney(p.price)}</td>
             <td>${calcTrendBadge(p.cost, p.price)}</td>
             <td><strong style="color:${low ? '#b45309' : 'var(--text)'};">${p.qty}</strong> <small style="color:var(--muted);">/ حد ${p.minStock ?? 5}</small></td>
+            <td>${formatMoney(rowCostVal)}</td>
+            <td><strong style="color:var(--primary);">${formatMoney(rowSaleVal)}</strong></td>
             <td><button class="btn btn-outline btn-sm" onclick="selectProductForQuickEdit(${p.id})">تعديل</button></td>
             <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button></td>
           </tr>
@@ -2006,7 +2130,6 @@
       }).join('');
     }
 
-    // ==================== المحلات، الذمم، الوصولات، وكشف الحساب ====================
     function addShop(e) {
       e.preventDefault();
       const name = document.getElementById('shop-name').value.trim();
@@ -2072,20 +2195,16 @@
 
       movements.sort((a, b) => a.ts - b.ts);
 
-      let runningDebt = 0;
       const rowsHtml = movements.length === 0
         ? '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:16px;">لا توجد حركات مسجلة لهذا المحل بعد.</td></tr>'
-        : movements.map(m => {
-            runningDebt = Math.max(0, runningDebt + m.debit - m.credit);
-            return `
-              <tr>
-                <td><small>${m.date}</small></td>
-                <td>${m.desc}</td>
-                <td style="color:var(--danger); font-weight:700;">${m.debit > 0 ? formatMoney(m.debit) : '-'}</td>
-                <td style="color:var(--success); font-weight:700;">${m.credit > 0 ? formatMoney(m.credit) : '-'}</td>
-              </tr>
-            `;
-          }).join('');
+        : movements.map(m => `
+            <tr>
+              <td><small>${m.date}</small></td>
+              <td>${m.desc}</td>
+              <td style="color:var(--danger); font-weight:700;">${m.debit > 0 ? formatMoney(m.debit) : '-'}</td>
+              <td style="color:var(--success); font-weight:700;">${m.credit > 0 ? formatMoney(m.credit) : '-'}</td>
+            </tr>
+          `).join('');
 
       document.getElementById('statement-content').innerHTML = `
         <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
@@ -2188,8 +2307,23 @@
       if (format === 'thermal-58') paper.classList.add('thermal-58');
     }
 
+    function shareCurrentReceiptWhatsApp() {
+      if (!lastWhatsAppText) return;
+      const url = 'https://wa.me/?text=' + encodeURIComponent(lastWhatsAppText);
+      window.open(url, '_blank');
+    }
+
     function showPaymentReceiptModal(receipt) {
       const storeTitle = (currentUser && currentUser.store) ? currentUser.store : 'مجهول بوس';
+      lastWhatsAppText =
+        `*${storeTitle}*\n` +
+        `وصل سداد ذمة: *${receipt.receiptNo}*\n` +
+        `التاريخ: ${receipt.date}\n` +
+        `المحل: *${receipt.shopName}*\n` +
+        `الذمة السابقة: ${formatMoney(receipt.prevDebt)}\n` +
+        `المبلغ المسدد: *${formatMoney(receipt.paidAmount)}*\n` +
+        `المتبقي: *${formatMoney(receipt.remainingDebt)}*`;
+
       document.getElementById('receipt-content').innerHTML = `
         <div style="text-align:center; margin-bottom:10px;">
           <strong style="font-size:16px; color:var(--primary-dark);">${storeTitle}</strong>
@@ -2212,12 +2346,30 @@
     function showInvoicePdfModal(inv) {
       const storeTitle = (currentUser && currentUser.store) ? currentUser.store : 'مجهول بوس';
       const payLabel = inv.paymentType === 'debt' ? 'آجل / Credit' : 'نقدي / Cash';
+      const itemsText = inv.items.map(i => `• ${i.name} (${i.qty} × ${formatMoney(i.price)})`).join('\n');
+      const changeText = (inv.cashGiven > 0)
+        ? `\nالمستلم من الزبون: ${formatMoney(inv.cashGiven)}\nالباقي للعميل: *${formatMoney(inv.changeDue)}*`
+        : '';
+
+      lastWhatsAppText =
+        `*${storeTitle}*\n` +
+        `فاتورة: *${inv.id}*\n` +
+        `التاريخ: ${inv.date}\n` +
+        `العميل: *${inv.customer}* (${payLabel})\n` +
+        `${itemsText}\n` +
+        `المجموع النهائي: *${formatMoney(inv.total)}*${changeText}`;
+
       const rowsHtml = inv.items.map(i => `
         <div class="receipt-row">
           <span>${i.name} (${i.qty} × ${formatMoney(i.price)})</span>
           <strong>${formatMoney(i.price * i.qty)}</strong>
         </div>
       `).join('');
+
+      const cashRowsHtml = (inv.cashGiven > 0) ? `
+        <div class="receipt-row"><span>المستلم من الزبون:</span><span>${formatMoney(inv.cashGiven)}</span></div>
+        <div class="receipt-row" style="color:var(--primary); font-weight:800;"><span>الباقي للعميل:</span><span>${formatMoney(inv.changeDue)}</span></div>
+      ` : '';
 
       document.getElementById('receipt-content').innerHTML = `
         <div style="text-align:center; margin-bottom:10px;">
@@ -2236,6 +2388,7 @@
           <span>الإجمالي:</span>
           <span>${formatMoney(inv.total)}</span>
         </div>
+        ${cashRowsHtml}
         ${inv.note ? `<div class="receipt-row"><span>ملاحظة:</span><span>${inv.note}</span></div>` : ''}
       `;
       applyPaperFormat();
@@ -2323,7 +2476,7 @@
               <div style="font-size:12px; color:var(--muted);">${r.date} | المسدد: <strong style="color:var(--primary);">${formatMoney(r.paidAmount)}</strong> | المتبقي: ${formatMoney(r.remainingDebt)}</div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="showPaymentReceiptModal(paymentReceipts[${idx}])">🖨️ PDF / بلوتوث</button>
+              <button class="btn btn-outline btn-sm" onclick="showPaymentReceiptModal(paymentReceipts[${idx}])">🖨️ PDF / واتساب</button>
               <button class="btn btn-danger btn-sm" onclick="deleteReceiptById('${r.id}')">حذف</button>
             </div>
           </div>
@@ -2331,7 +2484,6 @@
       }
     }
 
-    // ==================== السلة، البيع، والمرتجع ====================
     function addToCart(id) {
       const prod = products.find(p => p.id === id);
       if (!prod || prod.qty <= 0) return;
@@ -2371,6 +2523,8 @@
 
     function clearCart() {
       cart = [];
+      const cashInput = document.getElementById('checkout-cash-given');
+      if (cashInput) cashInput.value = '';
       saveAllData();
       refreshAll();
     }
@@ -2383,6 +2537,10 @@
       if (cart.length === 0) {
         container.innerHTML = '<div class="empty-state"><p>السلة فارغة حالياً / Cart is empty.</p></div>';
         document.getElementById('cart-final-total').textContent = formatMoney(0);
+        const changeEl = document.getElementById('cart-change-due');
+        const boxEl = document.getElementById('customer-change-box');
+        if (changeEl) { changeEl.textContent = formatMoney(0); changeEl.style.color = 'var(--primary-dark)'; }
+        if (boxEl) boxEl.classList.remove('insufficient');
         return;
       }
 
@@ -2408,6 +2566,27 @@
       const discount = parseFloat(document.getElementById('checkout-discount').value) || 0;
       const finalTotal = Math.max(0, subtotal - discount);
       document.getElementById('cart-final-total').textContent = formatMoney(finalTotal);
+
+      const cashGivenRaw = document.getElementById('checkout-cash-given')?.value;
+      const cashGiven = parseFloat(cashGivenRaw);
+      const changeEl = document.getElementById('cart-change-due');
+      const boxEl = document.getElementById('customer-change-box');
+
+      if (changeEl && boxEl) {
+        if (cashGivenRaw === '' || cashGivenRaw === undefined || Number.isNaN(cashGiven)) {
+          boxEl.classList.remove('insufficient');
+          changeEl.style.color = 'var(--primary-dark)';
+          changeEl.textContent = formatMoney(0);
+        } else if (cashGiven < finalTotal) {
+          boxEl.classList.add('insufficient');
+          changeEl.style.color = 'var(--danger)';
+          changeEl.textContent = `ناقص ${formatMoney(finalTotal - cashGiven)}`;
+        } else {
+          boxEl.classList.remove('insufficient');
+          changeEl.style.color = 'var(--success)';
+          changeEl.textContent = formatMoney(cashGiven - finalTotal);
+        }
+      }
     }
 
     function completeSale() {
@@ -2438,6 +2617,8 @@
 
       const finalTotal = Math.max(0, subtotal - discount);
       const profit = finalTotal - totalCost;
+      const cashGiven = parseFloat(document.getElementById('checkout-cash-given')?.value) || 0;
+      const changeDue = cashGiven > finalTotal ? (cashGiven - finalTotal) : 0;
 
       let customerName = 'عميل نقدي / Cash';
       let shopIdNum = null;
@@ -2461,9 +2642,11 @@
         customer: customerName,
         paymentType,
         note,
-        items: [...cart],
+        items: cart.map(c => ({ ...c })),
         discount,
         total: finalTotal,
+        cashGiven,
+        changeDue,
         profit,
         returned: false
       };
@@ -2472,16 +2655,88 @@
       cart = [];
       document.getElementById('checkout-discount').value = '0';
       document.getElementById('checkout-note').value = '';
+      if (document.getElementById('checkout-cash-given')) {
+        document.getElementById('checkout-cash-given').value = '';
+      }
 
       saveAllData();
       refreshAll();
       showInvoicePdfModal(newInvoice);
     }
 
+    function openPartialReturnModal(invId) {
+      const inv = invoices.find(i => i.id === invId);
+      if (!inv || inv.returned) return;
+
+      const rows = inv.items.map((item, idx) => `
+        <div style="border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">المباع: ${item.qty} | السعر: ${formatMoney(item.price)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" id="ret-qty-${idx}" class="form-control" style="width:76px; padding:5px 8px;" min="0" max="${item.qty}" step="any" value="0" />
+            <button class="btn btn-warning btn-sm" onclick="submitSingleItemReturn('${inv.id}', ${idx})">إرجاع</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('partial-return-content').innerHTML = `
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">الفاتورة ${inv.id} — أدخل الكمية المراد إرجاعها لأي مادة واضغط «إرجاع»:</p>
+        ${rows}
+      `;
+      document.getElementById('partial-return-modal').style.display = 'flex';
+    }
+
+    function closePartialReturnModal() {
+      document.getElementById('partial-return-modal').style.display = 'none';
+    }
+
+    function submitSingleItemReturn(invId, itemIndex) {
+      const inv = invoices.find(i => i.id === invId);
+      if (!inv || inv.returned) return;
+      const item = inv.items[itemIndex];
+      if (!item) return;
+
+      const inputEl = document.getElementById(`ret-qty-${itemIndex}`);
+      const retQty = parseFloat(inputEl?.value) || 0;
+      if (retQty <= 0 || retQty > item.qty) {
+        alert('أدخل كمية صحيحة ضمن الكمية المباعة.');
+        return;
+      }
+
+      const refundAmount = retQty * (Number(item.price) || 0);
+      const refundProfit = retQty * ((Number(item.price) || 0) - (Number(item.cost) || 0));
+
+      const prod = products.find(p => p.id === item.id);
+      if (prod) prod.qty = (Number(prod.qty) || 0) + retQty;
+
+      item.qty = Number((item.qty - retQty).toFixed(4));
+      inv.total = Math.max(0, (Number(inv.total) || 0) - refundAmount);
+      inv.profit = (Number(inv.profit) || 0) - refundProfit;
+
+      if (inv.paymentType === 'debt' && inv.shopId) {
+        const shop = shops.find(s => s.id === inv.shopId);
+        if (shop) shop.debt = Math.max(0, (Number(shop.debt) || 0) - refundAmount);
+      }
+
+      if (item.qty <= 0) {
+        inv.items.splice(itemIndex, 1);
+      }
+      if (inv.items.length === 0) {
+        inv.returned = true;
+      }
+
+      saveAllData();
+      refreshAll();
+      closePartialReturnModal();
+      alert('تم تسجيل المرتجع الجزئي وتحديث المخزون والفاتورة.');
+    }
+
     function returnInvoice(invId) {
       const inv = invoices.find(i => i.id === invId);
       if (!inv || inv.returned) return;
-      if (!confirm(`إرجاع الفاتورة ${inv.id} وإعادة المواد للمخزن؟ / Return invoice & restock items?`)) return;
+      if (!confirm(`إرجاع الفاتورة ${inv.id} كاملة وإعادة المواد للمخزن؟`)) return;
 
       inv.items.forEach(item => {
         const prod = products.find(p => p.id === item.id);
@@ -2500,10 +2755,9 @@
 
       saveAllData();
       refreshAll();
-      alert('تم تسجيل المرتجع وإعادة الكميات للمخزن بنجاح.');
+      alert('تم تسجيل المرتجع الكامل وإعادة الكميات للمخزن بنجاح.');
     }
 
-    // ==================== فواتير اليوم والتقارير ====================
     function renderInvoiceCard(inv, idxInAll) {
       const typeBadge = inv.paymentType === 'debt'
         ? '<span class="badge-pill badge-debt">آجل / Credit</span>'
@@ -2518,8 +2772,9 @@
             <span>${inv.id} - ${inv.customer} ${typeBadge} ${retBadge}</span>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span style="color:var(--primary);">${formatMoney(inv.total)}</span>
-              <button class="btn btn-outline btn-sm" onclick="showInvoicePdfModal(invoices[${idxInAll}])">🖨️ PDF / بلوتوث</button>
-              ${!inv.returned ? `<button class="btn btn-warning btn-sm" onclick="returnInvoice('${inv.id}')">↩️ مرتجع</button>` : ''}
+              <button class="btn btn-outline btn-sm" onclick="showInvoicePdfModal(invoices[${idxInAll}])">🖨️ PDF / واتساب</button>
+              ${!inv.returned ? `<button class="btn btn-outline btn-sm" onclick="openPartialReturnModal('${inv.id}')">مرتجع جزئي</button>` : ''}
+              ${!inv.returned ? `<button class="btn btn-warning btn-sm" onclick="returnInvoice('${inv.id}')">↩️ مرتجع كلي</button>` : ''}
             </div>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
@@ -2566,7 +2821,6 @@
       }
     }
 
-    // ==================== أكواد الأدمن والعداد التنازلي 30 يوم ====================
     function generateActivationCode(e) {
       e.preventDefault();
       if (!currentUser || currentUser.role !== 'admin') return;
@@ -2749,7 +3003,6 @@
       `).join('');
     }
 
-    // ==================== تصدير واسترجاع النسخة الاحتياطية ====================
     function exportBackup() {
       const data = {
         appVersion: APP_VERSION,
