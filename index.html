@@ -1593,7 +1593,6 @@
       return Number(num || 0).toLocaleString('en-US') + ' ' + cur;
     }
 
-    // ==================== إضافة مادة وتعديل الأسعار/الكميات ====================
     function previewNewItemTrend() {
       const cost = parseFloat(document.getElementById('new-prod-cost').value) || 0;
       const price = parseFloat(document.getElementById('new-prod-price').value) || 0;
@@ -1721,7 +1720,6 @@
       `).join('');
     }
 
-    // ==================== شاشة البيع ====================
     function renderSalesProducts() {
       const grid = document.getElementById('sales-products-grid');
       const query = (document.getElementById('sales-search').value || '').toLowerCase();
@@ -1766,7 +1764,6 @@
       }).join('');
     }
 
-    // ==================== إضافة عميل وذمم العملاء وقاعدة بيانات الوصولات ====================
     function addShop(e) {
       e.preventDefault();
       const name = document.getElementById('shop-name').value.trim();
@@ -2000,7 +1997,6 @@
       }
     }
 
-    // ==================== السلة وإتمام البيع ====================
     function addToCart(id) {
       const prod = products.find(p => p.id === id);
       if (!prod || prod.qty <= 0) return;
@@ -2146,7 +2142,6 @@
       showInvoicePdfModal(newInvoice);
     }
 
-    // ==================== فواتير اليوم والتقارير ====================
     function renderInvoiceCard(inv, idxInAll) {
       const typeBadge = inv.paymentType === 'debt'
         ? '<span class="badge-pill badge-debt">آجل / Credit</span>'
@@ -2203,7 +2198,6 @@
       }
     }
 
-    // ==================== أكواد الأدمن والعداد التنازلي 30 يوم ====================
     function generateActivationCode(e) {
       e.preventDefault();
       if (!currentUser || currentUser.role !== 'admin') return;
