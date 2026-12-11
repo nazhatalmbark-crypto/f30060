@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مجهول بوس - إدارة المبيعات والمخازن</title>
+  <title>مجهول بوس - إدارة المبيعات والمخازن وذمم العملاء</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -16,6 +16,7 @@
       --text: #1e293b;
       --muted: #64748b;
       --danger: #dc2626;
+      --warning: #d97706;
       --border: #e2e8f0;
     }
 
@@ -109,7 +110,7 @@
     }
 
     .form-group {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
@@ -210,7 +211,7 @@
     /* ================= واجهة التطبيق الرئيسية ================= */
     #app-screen {
       display: none;
-      padding-bottom: 85px;
+      padding-bottom: 90px;
     }
 
     .topbar {
@@ -241,20 +242,11 @@
       margin-right: 6px;
     }
 
-    .badge-pro {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-trial {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .badge-admin {
-      background: #e0e7ff;
-      color: #1e40af;
-    }
+    .badge-pro { background: #dcfce7; color: #166534; }
+    .badge-trial { background: #fef3c7; color: #92400e; }
+    .badge-admin { background: #e0e7ff; color: #1e40af; }
+    .badge-debt { background: #fee2e2; color: #b91c1c; }
+    .badge-cash { background: #dcfce7; color: #15803d; }
 
     .topbar-actions {
       display: flex;
@@ -443,8 +435,8 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
 
@@ -452,7 +444,7 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       text-align: center;
     }
 
@@ -463,10 +455,51 @@
     }
 
     .stat-val {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--primary);
       margin-top: 4px;
+    }
+
+    /* نافذة وصل السداد */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .receipt-paper {
+      border: 2px dashed var(--primary);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
     }
 
     .code-box {
@@ -523,9 +556,10 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 7px 4px;
+      padding: 7px 2px;
       z-index: 60;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      overflow-x: auto;
     }
 
     .nav-btn {
@@ -535,12 +569,13 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
       padding: 4px 6px;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     .nav-btn.active {
@@ -563,6 +598,13 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-print-modal, #receipt-print-modal * { visibility: visible; }
+      #receipt-print-modal { position: absolute; left: 0; top: 0; width: 100%; background: #fff; }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -572,7 +614,7 @@
     <div class="auth-card">
       <div class="auth-logo">🏪</div>
       <h1 class="auth-title">مجهول بوس</h1>
-      <p class="auth-subtitle">نظام إدارة المبيعات والمخازن والفواتير</p>
+      <p class="auth-subtitle">نظام إدارة المبيعات والمخازن وذمم العملاء</p>
 
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</button>
@@ -598,7 +640,7 @@
       <form id="register-form" style="display: none;" onsubmit="handleRegister(event)">
         <div class="form-group">
           <label>اسم المحل أو الصيدلية أو المخزن</label>
-          <input type="text" id="reg-store" class="form-control" placeholder="مثال: صيدلية النور / مخزن البركة" required />
+          <input type="text" id="reg-store" class="form-control" placeholder="مثال: مخزن البركة" required />
         </div>
         <div class="form-group">
           <label>اسم المستخدم</label>
@@ -653,7 +695,7 @@
         </div>
       </section>
 
-      <!-- قسم 2: السلة وإصدار الفاتورة -->
+      <!-- قسم 2: السلة وإصدار الفاتورة (نقدي أو آجل على ذمة محل) -->
       <section id="sec-cart" class="section-page">
         <div class="card">
           <div class="card-title">
@@ -664,12 +706,25 @@
           <div style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px;">
             <div class="grid-2">
               <div class="form-group">
-                <label>اسم العميل (اختياري)</label>
-                <input type="text" id="checkout-customer" class="form-control" placeholder="عميل نقدي" />
+                <label>اختر المحل / العميل</label>
+                <select id="checkout-shop-select" class="form-control">
+                  <option value="">-- عميل نقدي مباشر --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>نوع الدفع</label>
+                <select id="checkout-payment-type" class="form-control">
+                  <option value="cash">نقدي (واصل بالكامل)</option>
+                  <option value="debt">آجل / دين (يُسجل في ذمم العملاء)</option>
+                </select>
               </div>
               <div class="form-group">
                 <label>خصم إضافي (مبلغ)</label>
                 <input type="number" id="checkout-discount" class="form-control" value="0" min="0" oninput="renderCart()" />
+              </div>
+              <div class="form-group">
+                <label>ملاحظات الفاتورة (اختياري)</label>
+                <input type="text" id="checkout-note" class="form-control" placeholder="ملاحظة..." />
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0; font-size: 17px; font-weight: 800;">
@@ -731,37 +786,120 @@
         </div>
       </section>
 
-      <!-- قسم 4: الفواتير والتقارير المالية -->
+      <!-- قسم 4: ذمم العملاء وإضافة المحلات ووصل السداد -->
+      <section id="sec-debts" class="section-page">
+        <!-- نموذج قاعدة بيانات إضافة المحلات -->
+        <div class="card">
+          <div class="card-title"><span>🏬 قاعدة بيانات إضافة المحلات والعملاء</span></div>
+          <form onsubmit="addShop(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>1. اسم المحل</label>
+                <input type="text" id="shop-name" class="form-control" placeholder="أدخل اسم المحل" required />
+              </div>
+              <div class="form-group">
+                <label>2. العنوان</label>
+                <input type="text" id="shop-address" class="form-control" placeholder="المنطقة / الشارع" required />
+              </div>
+              <div class="form-group">
+                <label>3. رقم الهاتف</label>
+                <input type="tel" id="shop-phone" class="form-control" placeholder="07XXXXXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label>4. أقرب مكان للمحل (نقطة دالة)</label>
+                <input type="text" id="shop-landmark" class="form-control" placeholder="قرب جامع / مدرسة / تقاطع..." required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">➕ حفظ المحل في قاعدة البيانات</button>
+          </form>
+        </div>
+
+        <!-- ملخص ذمم العملاء -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">إجمالي ذمم العملاء (الديون)</div>
+            <div id="stat-total-debts" class="stat-val" style="color: var(--danger);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">عدد المحلات المسجلة</div>
+            <div id="stat-shops-count" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">إجمالي المبالغ المسددة</div>
+            <div id="stat-total-paid" class="stat-val">0</div>
+          </div>
+        </div>
+
+        <!-- جدول ذمم العملاء وأزرار وصل السداد -->
+        <div class="card">
+          <div class="card-title">
+            <span>📒 ذمم العملاء والمحلات المسجلة</span>
+            <input type="text" id="shops-search" class="form-control" style="max-width: 220px; padding: 6px 10px; font-size: 12px;" placeholder="ابحث باسم المحل أو الهاتف..." oninput="renderShopsAndDebts()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اسم المحل</th>
+                  <th>العنوان وأقرب مكان</th>
+                  <th>رقم الهاتف</th>
+                  <th>الذمة (الدين)</th>
+                  <th>وصل سداد / إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="shops-debts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- سجل وصولات السداد الصادرة -->
+        <div class="card">
+          <div class="card-title"><span>🧾 سجل وصولات السداد الصادرة</span></div>
+          <div id="payment-receipts-list"></div>
+        </div>
+      </section>
+
+      <!-- قسم 5: التقارير وفواتير اليوم -->
       <section id="sec-reports" class="section-page">
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-label">إجمالي المبيعات</div>
+            <div class="stat-label">مبيعات اليوم</div>
+            <div id="stat-today-sales" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">عدد فواتير اليوم</div>
+            <div id="stat-today-count" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">إجمالي المبيعات الكلي</div>
             <div id="stat-total-sales" class="stat-val">0</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">صافي الأرباح</div>
             <div id="stat-total-profit" class="stat-val">0</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">عدد الفواتير</div>
-            <div id="stat-invoices-count" class="stat-val">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">قيمة المخزن الحالية</div>
-            <div id="stat-stock-value" class="stat-val">0</div>
-          </div>
         </div>
 
+        <!-- حقل جديد: كل الفواتير المقطوعة اليوم -->
+        <div class="card" style="border: 1.5px solid var(--primary);">
+          <div class="card-title">
+            <span>📅 فواتير اليوم (<span id="today-date-label"></span>)</span>
+            <span id="today-summary-badge" class="badge-pill badge-pro">0 فاتورة</span>
+          </div>
+          <div id="today-invoices-list"></div>
+        </div>
+
+        <!-- سجل جميع الفواتير -->
         <div class="card">
           <div class="card-title">
-            <span>📑 سجل الفواتير الصادرة</span>
+            <span>📑 سجل الفواتير الكلي</span>
             <button class="btn btn-outline btn-sm" onclick="exportBackup()">💾 تحميل نسخة احتياطية</button>
           </div>
           <div id="invoices-list"></div>
         </div>
       </section>
 
-      <!-- قسم 5: إنشاء كود نسخة (خاص بحساب الأدمن فقط) -->
+      <!-- قسم 6: إنشاء كود نسخة (خاص بحساب الأدمن فقط) -->
       <section id="sec-admin-codes" class="section-page">
         <div class="card">
           <div class="card-title"><span>🛡️ إنشاء كود نسخة (اشتراك شهر - 30 يوم)</span></div>
@@ -804,9 +942,8 @@
         </div>
       </section>
 
-      <!-- قسم 6: تفعيل النسخة المدفوعة والعداد التنازلي 30 يوم (داخل النظام) -->
+      <!-- قسم 7: تفعيل النسخة المدفوعة والعداد التنازلي 30 يوم -->
       <section id="sec-activation" class="section-page">
-        <!-- صندوق العداد التنازلي التلقائي لـ 30 يوماً -->
         <div id="countdown-wrapper" class="countdown-card" style="display: none;">
           <div style="font-size: 15px; font-weight: 800;">⏳ الوقت المتبقي من اشتراكك الشهري (30 يوم)</div>
           <div style="font-size: 12px; color: #d1fae5; margin-top: 3px;" id="countdown-plan-info"></div>
@@ -844,55 +981,81 @@
         </div>
       </section>
 
-      <!-- قسم 7: دليل المستخدم الشامل -->
+      <!-- قسم 8: دليل المستخدم الشامل -->
       <section id="sec-guide" class="section-page">
         <div class="card">
           <div class="card-title"><span>📘 دليل المستخدم الشامل لنظام مجهول بوس</span></div>
-          <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-            شرح تفصيلي لجميع أقسام ومميزات نظام مجهول بوس لإدارة المبيعات والمخازن.
-          </p>
 
           <div class="guide-item">
-            <h4>1. إنشاء حساب محل وتسجيل الدخول</h4>
+            <h4>1. قاعدة بيانات المحلات وذمم العملاء</h4>
             <ul>
-              <li>من شاشة البداية، اختر <strong>«إنشاء حساب محل»</strong> وأدخل اسم المحل، اسم المستخدم، كلمة المرور، والعملة المعتمدة.</li>
-              <li>استخدم تبويب <strong>«تسجيل الدخول»</strong> للدخول بحسابك، واضغط <strong>«خروج»</strong> في الأعلى لقفل النظام.</li>
+              <li>من تبويب <strong>«ذمم العملاء»</strong> أضف بيانات كل محل: <strong>اسم المحل، العنوان، رقم الهاتف، وأقرب مكان للمحل</strong>.</li>
+              <li>عند البيع من السلة، اختر المحل وحدد نوع الدفع <strong>«آجل / دين»</strong> ليُضاف مبلغ الفاتورة تلقائياً على ذمة المحل.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>2. تفعيل النسخة المدفوعة والعداد التنازلي (30 يوم)</h4>
+            <h4>2. إصدار وصل سداد للديون</h4>
             <ul>
-              <li>بعد الدخول إلى النظام، افتح تبويب <strong>«تفعيل النسخة»</strong> في الشريط السفلي.</li>
-              <li>أدخل كود التفعيل الشهري واضغط تفعيل؛ سيبدأ فوراً <strong>عداد تنازلي من 30 يوماً نزولاً</strong> بالأيام والساعات والدقائق والثواني حتى انتهاء الشهر.</li>
+              <li>بجانب كل محل عليه دين في تبويب <strong>«ذمم العملاء»</strong> يوجد زر <strong>«وصل سداد»</strong>.</li>
+              <li>أدخل المبلغ المستلم من المحل ليتم خصمه من ذمته فوراً وإصدار وصل سداد رسمي برقم تسلسلي قابل للطباعة أو الحفظ.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>3. إدارة المخازن وإضافة المواد</h4>
+            <h4>3. متابعة فواتير اليوم</h4>
             <ul>
-              <li>من تبويب <strong>«المخازن»</strong> أضف موادك الفعلية (الاسم، الوحدة، سعر الكلفة، سعر البيع، الكمية).</li>
-              <li>يخصم النظام الكمية المباعة تلقائياً من رصيد المخزن عند إتمام أي فاتورة.</li>
+              <li>في تبويب <strong>«التقارير»</strong> يظهر قسم <strong>«فواتير اليوم»</strong> ليعرض كل فاتورة مقطوعة خلال اليوم الحالي (نقدية أو آجلة) مع إجمالي مبيعات اليوم.</li>
             </ul>
           </div>
 
           <div class="guide-item">
-            <h4>4. شاشة البيع والسلة وإصدار الفواتير</h4>
+            <h4>4. تفعيل النسخة المدفوعة (30 يوماً)</h4>
             <ul>
-              <li>ابحث عن المادة في تبويب <strong>«المبيعات»</strong> وأضفها إلى <strong>«السلة»</strong>.</li>
-              <li>اضبط الكميات والخصم واسم العميل، ثم اضغط <strong>«إتمام البيع وحفظ الفاتورة»</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="guide-item">
-            <h4>5. التقارير المالية والنسخ الاحتياطي</h4>
-            <ul>
-              <li>يعرض تبويب <strong>«التقارير»</strong> إجمالي المبيعات، صافي الأرباح، عدد الفواتير، وقيمة المخزن الحالية، مع إمكانية تحميل نسخة احتياطية كاملة لبياناتك.</li>
+              <li>من تبويب <strong>«تفعيل النسخة»</strong> أدخل الكود الشهري ليبدأ العداد التنازلي من 30 يوماً بالأيام والساعات والدقائق والثواني.</li>
             </ul>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- نافذة إدخال مبلغ السداد -->
+    <div id="pay-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="card-title">
+          <span>💵 إصدار وصل سداد</span>
+          <button class="btn btn-sm" onclick="closePayModal()">✕</button>
+        </div>
+        <form onsubmit="submitDebtPayment(event)">
+          <input type="hidden" id="pay-shop-id" />
+          <p id="pay-shop-info" style="font-size: 13px; margin-bottom: 12px; font-weight: 700; color: var(--primary-dark);"></p>
+          <div class="form-group">
+            <label>المبلغ المسدد الآن</label>
+            <input type="number" id="pay-amount" class="form-control" min="1" step="any" required />
+          </div>
+          <div class="form-group">
+            <label>ملاحظة الوصل (اختياري)</label>
+            <input type="text" id="pay-note" class="form-control" placeholder="دفعة من الحساب..." />
+          </div>
+          <button type="submit" class="btn btn-primary">✅ حفظ وإصدار وصل السداد</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- نافذة عرض وطباعة وصل السداد -->
+    <div id="receipt-print-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="card-title">
+          <span>🧾 وصل سداد رسمي</span>
+          <button class="btn btn-sm no-print" onclick="closeReceiptModal()">✕</button>
+        </div>
+        <div id="receipt-content" class="receipt-paper"></div>
+        <div class="grid-2 no-print">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+          <button class="btn btn-outline" onclick="closeReceiptModal()">إغلاق</button>
+        </div>
+      </div>
+    </div>
 
     <!-- الشريط السفلي للتنقل -->
     <nav class="bottom-nav">
@@ -908,11 +1071,14 @@
         <span class="nav-icon">📦</span>
         <span>المخازن</span>
       </button>
+      <button class="nav-btn" id="nav-debts" onclick="switchSection('debts')">
+        <span class="nav-icon">📒</span>
+        <span>ذمم العملاء</span>
+      </button>
       <button class="nav-btn" id="nav-reports" onclick="switchSection('reports')">
         <span class="nav-icon">📊</span>
-        <span>التقارير</span>
+        <span>فواتير اليوم</span>
       </button>
-      <!-- زر خاص يظهر بحساب الأدمن فقط -->
       <button class="nav-btn" id="nav-admin-codes" style="display:none;" onclick="switchSection('admin-codes')">
         <span class="nav-icon">🛡️</span>
         <span>إنشاء كود نسخة</span>
@@ -940,13 +1106,15 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v3',
-      SESSION: 'majhool_pos_session_v3',
-      PRODUCTS: 'majhool_pos_products_v3',
-      CART: 'majhool_pos_cart_v3',
-      INVOICES: 'majhool_pos_invoices_v3',
-      CODES: 'majhool_pos_codes_v3',
-      LICENSE: 'majhool_pos_license_v3'
+      USER: 'majhool_pos_user_v4',
+      SESSION: 'majhool_pos_session_v4',
+      PRODUCTS: 'majhool_pos_products_v4',
+      CART: 'majhool_pos_cart_v4',
+      INVOICES: 'majhool_pos_invoices_v4',
+      SHOPS: 'majhool_pos_shops_v4',
+      RECEIPTS: 'majhool_pos_receipts_v4',
+      CODES: 'majhool_pos_codes_v4',
+      LICENSE: 'majhool_pos_license_v4'
     };
 
     // تنظيف أي بيانات تجريبية قديمة
@@ -956,9 +1124,16 @@
     let products = JSON.parse(localStorage.getItem(KEYS.PRODUCTS)) || [];
     let cart = JSON.parse(localStorage.getItem(KEYS.CART)) || [];
     let invoices = JSON.parse(localStorage.getItem(KEYS.INVOICES)) || [];
+    let shops = JSON.parse(localStorage.getItem(KEYS.SHOPS)) || [];
+    let paymentReceipts = JSON.parse(localStorage.getItem(KEYS.RECEIPTS)) || [];
     let activationCodes = JSON.parse(localStorage.getItem(KEYS.CODES)) || [];
     let activeLicense = JSON.parse(localStorage.getItem(KEYS.LICENSE)) || null;
     let countdownTimer = null;
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedSession = JSON.parse(sessionStorage.getItem(KEYS.SESSION));
@@ -1044,9 +1219,7 @@
       document.getElementById('header-currency').textContent = currentUser.currency || 'د.ع';
 
       const isAdmin = currentUser.role === 'admin';
-      // إظهار خانة إنشاء كود نسخة للأدمن فقط وإخفاؤها عن البقية
       document.getElementById('nav-admin-codes').style.display = isAdmin ? 'flex' : 'none';
-      // إظهار تبويب تفعيل النسخة للمستخدمين داخل النظام
       document.getElementById('nav-activation').style.display = isAdmin ? 'none' : 'flex';
 
       startLicenseCountdown();
@@ -1068,7 +1241,175 @@
       return Number(num || 0).toLocaleString('en-US') + ' ' + cur;
     }
 
-    // توليد كود اشتراك شهر (30 يوماً) من حساب الأدمن فقط
+    // ==================== قاعدة بيانات المحلات وذمم العملاء ووصل السداد ====================
+    function addShop(e) {
+      e.preventDefault();
+      const name = document.getElementById('shop-name').value.trim();
+      const address = document.getElementById('shop-address').value.trim();
+      const phone = document.getElementById('shop-phone').value.trim();
+      const landmark = document.getElementById('shop-landmark').value.trim();
+
+      shops.unshift({
+        id: Date.now(),
+        name,
+        address,
+        phone,
+        landmark,
+        debt: 0,
+        createdAt: new Date().toLocaleDateString('ar-IQ')
+      });
+
+      localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
+      e.target.reset();
+      refreshAll();
+      alert('تمت إضافة المحل إلى قاعدة البيانات بنجاح.');
+    }
+
+    function deleteShop(id) {
+      const shop = shops.find(s => s.id === id);
+      if (!shop) return;
+      if (shop.debt > 0 && !confirm('هذا المحل بذمته دين حالياً! هل أنت متأكد من حذفه؟')) return;
+      if (shop.debt === 0 && !confirm('هل تريد حذف هذا المحل؟')) return;
+
+      shops = shops.filter(s => s.id !== id);
+      localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
+      refreshAll();
+    }
+
+    function openPayModal(shopId) {
+      const shop = shops.find(s => s.id === shopId);
+      if (!shop) return;
+      document.getElementById('pay-shop-id').value = shop.id;
+      document.getElementById('pay-shop-info').textContent =
+        `المحل: ${shop.name} | الهاتف: ${shop.phone} | الدين الحالي: ${formatMoney(shop.debt)}`;
+      document.getElementById('pay-amount').value = shop.debt > 0 ? shop.debt : '';
+      document.getElementById('pay-note').value = '';
+      document.getElementById('pay-modal').style.display = 'flex';
+    }
+
+    function closePayModal() {
+      document.getElementById('pay-modal').style.display = 'none';
+    }
+
+    function submitDebtPayment(e) {
+      e.preventDefault();
+      const shopId = Number(document.getElementById('pay-shop-id').value);
+      const amount = parseFloat(document.getElementById('pay-amount').value) || 0;
+      const note = document.getElementById('pay-note').value.trim() || 'تسديد دفعة من الذمة';
+
+      const shop = shops.find(s => s.id === shopId);
+      if (!shop || amount <= 0) return;
+
+      const prevDebt = shop.debt;
+      const remainingDebt = Math.max(0, prevDebt - amount);
+      shop.debt = remainingDebt;
+
+      const receipt = {
+        receiptNo: 'REC-' + String(paymentReceipts.length + 1).padStart(4, '0'),
+        date: new Date().toLocaleString('ar-IQ'),
+        shopId: shop.id,
+        shopName: shop.name,
+        shopPhone: shop.phone,
+        shopAddress: shop.address,
+        shopLandmark: shop.landmark,
+        prevDebt,
+        paidAmount: amount,
+        remainingDebt,
+        note
+      };
+
+      paymentReceipts.unshift(receipt);
+      localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
+      localStorage.setItem(KEYS.RECEIPTS, JSON.stringify(paymentReceipts));
+
+      closePayModal();
+      refreshAll();
+      showReceiptModal(receipt);
+    }
+
+    function showReceiptModal(receipt) {
+      const storeTitle = (currentUser && currentUser.store) ? currentUser.store : 'مجهول بوس';
+      document.getElementById('receipt-content').innerHTML = `
+        <div style="text-align:center; margin-bottom:10px;">
+          <strong style="font-size:16px; color:var(--primary-dark);">${storeTitle}</strong>
+          <div style="font-size:12px; color:var(--muted);">وصل قبض / سداد ذمة</div>
+        </div>
+        <div class="receipt-row"><span>رقم الوصل:</span><strong>${receipt.receiptNo}</strong></div>
+        <div class="receipt-row"><span>التاريخ والوقت:</span><span>${receipt.date}</span></div>
+        <div class="receipt-row"><span>اسم المحل:</span><strong>${receipt.shopName}</strong></div>
+        <div class="receipt-row"><span>رقم الهاتف:</span><span>${receipt.shopPhone}</span></div>
+        <div class="receipt-row"><span>العنوان / أقرب مكان:</span><span>${receipt.shopAddress} (${receipt.shopLandmark})</span></div>
+        <div class="receipt-row"><span>الدين السابق:</span><span>${formatMoney(receipt.prevDebt)}</span></div>
+        <div class="receipt-row" style="color:var(--primary); font-weight:800;"><span>المبلغ المسدد:</span><span>${formatMoney(receipt.paidAmount)}</span></div>
+        <div class="receipt-row" style="color:var(--danger); font-weight:800;"><span>المتبقي بذمة المحل:</span><span>${formatMoney(receipt.remainingDebt)}</span></div>
+        <div class="receipt-row"><span>ملاحظة:</span><span>${receipt.note}</span></div>
+      `;
+      document.getElementById('receipt-print-modal').style.display = 'flex';
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-print-modal').style.display = 'none';
+    }
+
+    function renderShopsAndDebts() {
+      // تحديث قائمة المحلات في شاشة السلة
+      const shopSelect = document.getElementById('checkout-shop-select');
+      if (shopSelect) {
+        const currentVal = shopSelect.value;
+        shopSelect.innerHTML = '<option value="">-- عميل نقدي مباشر --</option>' +
+          shops.map(s => `<option value="${s.id}">${s.name} (${s.phone})</option>`).join('');
+        shopSelect.value = currentVal;
+      }
+
+      const totalDebts = shops.reduce((sum, s) => sum + (s.debt || 0), 0);
+      const totalPaid = paymentReceipts.reduce((sum, r) => sum + (r.paidAmount || 0), 0);
+      document.getElementById('stat-total-debts').textContent = formatMoney(totalDebts);
+      document.getElementById('stat-shops-count').textContent = shops.length;
+      document.getElementById('stat-total-paid').textContent = formatMoney(totalPaid);
+
+      const q = (document.getElementById('shops-search')?.value || '').toLowerCase();
+      const filteredShops = shops.filter(s =>
+        s.name.toLowerCase().includes(q) || s.phone.includes(q) || s.address.toLowerCase().includes(q)
+      );
+
+      const tbody = document.getElementById('shops-debts-tbody');
+      if (filteredShops.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:18px;">لا توجد محلات مسجلة بعد. أضف أول محل من النموذج أعلاه.</td></tr>';
+      } else {
+        tbody.innerHTML = filteredShops.map(s => `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.address}<br><small style="color:var(--muted);">قرب: ${s.landmark}</small></td>
+            <td>${s.phone}</td>
+            <td><strong style="color:${s.debt > 0 ? 'var(--danger)' : 'var(--primary)'};">${formatMoney(s.debt)}</strong></td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openPayModal(${s.id})">💵 وصل سداد</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteShop(${s.id})">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // عرض سجل وصولات السداد
+      const recList = document.getElementById('payment-receipts-list');
+      if (paymentReceipts.length === 0) {
+        recList.innerHTML = '<div class="empty-state"><p>لم يتم إصدار أي وصل سداد بعد.</p></div>';
+      } else {
+        recList.innerHTML = paymentReceipts.map((r, idx) => `
+          <div style="border:1px solid var(--border); border-radius:12px; padding:11px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>${r.receiptNo} - ${r.shopName}</strong>
+              <div style="font-size:12px; color:var(--muted);">${r.date} | المسدد: <strong style="color:var(--primary);">${formatMoney(r.paidAmount)}</strong> | المتبقي: ${formatMoney(r.remainingDebt)}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick='showReceiptModal(paymentReceipts[${idx}])'>🖨️ عرض الوصل</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== أكواد الأدمن والعداد التنازلي 30 يوم ====================
     function generateActivationCode(e) {
       e.preventDefault();
       if (!currentUser || currentUser.role !== 'admin') return;
@@ -1188,7 +1529,6 @@
           }
           return;
         } else {
-          // انتهت مدة الـ 30 يوم
           activeLicense = null;
           localStorage.removeItem(KEYS.LICENSE);
         }
@@ -1220,7 +1560,7 @@
       `).join('');
     }
 
-    // إدارة المخازن
+    // ==================== إدارة المخازن ====================
     function addProduct(e) {
       e.preventDefault();
       const name = document.getElementById('prod-name').value.trim();
@@ -1263,7 +1603,7 @@
       `).join('');
     }
 
-    // شاشة البيع
+    // ==================== شاشة البيع والسلة ====================
     function renderSalesProducts() {
       const grid = document.getElementById('sales-products-grid');
       const query = (document.getElementById('sales-search').value || '').toLowerCase();
@@ -1305,7 +1645,6 @@
       }).join('');
     }
 
-    // السلة
     function addToCart(id) {
       const prod = products.find(p => p.id === id);
       if (!prod || prod.qty <= 0) return;
@@ -1390,8 +1729,16 @@
         return;
       }
 
-      const customer = document.getElementById('checkout-customer').value.trim() || 'عميل نقدي';
+      const shopIdVal = document.getElementById('checkout-shop-select').value;
+      const paymentType = document.getElementById('checkout-payment-type').value;
       const discount = parseFloat(document.getElementById('checkout-discount').value) || 0;
+      const note = document.getElementById('checkout-note').value.trim();
+
+      if (paymentType === 'debt' && !shopIdVal) {
+        alert('يرجى اختيار اسم المحل لتسجيل الفاتورة كدين (آجل) في ذمم العملاء!');
+        return;
+      }
+
       let subtotal = 0;
       let totalCost = 0;
 
@@ -1405,10 +1752,25 @@
       const finalTotal = Math.max(0, subtotal - discount);
       const profit = finalTotal - totalCost;
 
+      let customerName = 'عميل نقدي';
+      if (shopIdVal) {
+        const shop = shops.find(s => s.id === Number(shopIdVal));
+        if (shop) {
+          customerName = shop.name;
+          if (paymentType === 'debt') {
+            shop.debt = (shop.debt || 0) + finalTotal;
+            localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
+          }
+        }
+      }
+
       invoices.unshift({
         id: 'INV-' + String(invoices.length + 1).padStart(4, '0'),
         date: new Date().toLocaleString('ar-IQ'),
-        customer,
+        dayISO: getTodayISO(),
+        customer: customerName,
+        paymentType,
+        note,
         items: [...cart],
         discount,
         total: finalTotal,
@@ -1416,51 +1778,81 @@
       });
 
       cart = [];
-      document.getElementById('checkout-customer').value = '';
       document.getElementById('checkout-discount').value = '0';
+      document.getElementById('checkout-note').value = '';
 
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
       localStorage.setItem(KEYS.CART, JSON.stringify(cart));
       localStorage.setItem(KEYS.INVOICES, JSON.stringify(invoices));
 
       refreshAll();
-      alert('تم إتمام البيع وحفظ الفاتورة بنجاح!');
+      alert(paymentType === 'debt'
+        ? `تم حفظ الفاتورة وتسجيل ${formatMoney(finalTotal)} في ذمة (${customerName}).`
+        : 'تم إتمام البيع النقدي وحفظ الفاتورة بنجاح!');
       switchSection('reports');
     }
 
-    // التقارير والفواتير
-    function renderReports() {
-      const totalSales = invoices.reduce((s, inv) => s + inv.total, 0);
-      const totalProfit = invoices.reduce((s, inv) => s + inv.profit, 0);
-      const stockValue = products.reduce((s, p) => s + (p.cost * p.qty), 0);
-
-      document.getElementById('stat-total-sales').textContent = formatMoney(totalSales);
-      document.getElementById('stat-total-profit').textContent = formatMoney(totalProfit);
-      document.getElementById('stat-invoices-count').textContent = invoices.length;
-      document.getElementById('stat-stock-value').textContent = formatMoney(stockValue);
-
-      const list = document.getElementById('invoices-list');
-      if (invoices.length === 0) {
-        list.innerHTML = '<div class="empty-state"><p>لا توجد فواتير صادرة بعد.</p></div>';
-        return;
-      }
-
-      list.innerHTML = invoices.map(inv => `
-        <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;">
-          <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
-            <span>${inv.id} - ${inv.customer}</span>
+    // ==================== التقارير وفواتير اليوم ====================
+    function renderInvoiceCard(inv) {
+      const typeBadge = inv.paymentType === 'debt'
+        ? '<span class="badge-pill badge-debt">آجل / دين</span>'
+        : '<span class="badge-pill badge-cash">نقدي</span>';
+      return `
+        <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; background:#fff;">
+          <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px; flex-wrap:wrap; gap:6px;">
+            <span>${inv.id} - ${inv.customer} ${typeBadge}</span>
             <span style="color:var(--primary);">${formatMoney(inv.total)}</span>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${inv.date} | الربح: ${formatMoney(inv.profit)}</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+            ${inv.date} | الربح: ${formatMoney(inv.profit)} ${inv.note ? '| ' + inv.note : ''}
+          </div>
           <div style="font-size:12px;">
             ${inv.items.map(i => `${i.name} (${i.qty})`).join(' • ')}
           </div>
         </div>
-      `).join('');
+      `;
+    }
+
+    function renderReports() {
+      const todayISO = getTodayISO();
+      document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('ar-IQ');
+
+      const todayInvoices = invoices.filter(inv => inv.dayISO === todayISO);
+      const todaySales = todayInvoices.reduce((s, inv) => s + inv.total, 0);
+
+      const totalSales = invoices.reduce((s, inv) => s + inv.total, 0);
+      const totalProfit = invoices.reduce((s, inv) => s + inv.profit, 0);
+
+      document.getElementById('stat-today-sales').textContent = formatMoney(todaySales);
+      document.getElementById('stat-today-count').textContent = todayInvoices.length;
+      document.getElementById('today-summary-badge').textContent = `${todayInvoices.length} فاتورة اليوم`;
+      document.getElementById('stat-total-sales').textContent = formatMoney(totalSales);
+      document.getElementById('stat-total-profit').textContent = formatMoney(totalProfit);
+
+      const todayListEl = document.getElementById('today-invoices-list');
+      if (todayInvoices.length === 0) {
+        todayListEl.innerHTML = '<div class="empty-state" style="padding:20px;"><p>لم يتم قطع أي فاتورة اليوم بعد.</p></div>';
+      } else {
+        todayListEl.innerHTML = todayInvoices.map(renderInvoiceCard).join('');
+      }
+
+      const list = document.getElementById('invoices-list');
+      if (invoices.length === 0) {
+        list.innerHTML = '<div class="empty-state"><p>لا توجد فواتير صادرة بعد.</p></div>';
+      } else {
+        list.innerHTML = invoices.map(renderInvoiceCard).join('');
+      }
     }
 
     function exportBackup() {
-      const data = { user: currentUser, products, invoices, exportedAt: new Date().toISOString() };
+      const data = {
+        user: currentUser,
+        shops,
+        products,
+        invoices,
+        paymentReceipts,
+        exportedAt: new Date().toISOString()
+      };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1474,6 +1866,7 @@
       renderSalesProducts();
       renderCart();
       renderInventory();
+      renderShopsAndDebts();
       renderReports();
       renderAdminCodesTable();
     }
