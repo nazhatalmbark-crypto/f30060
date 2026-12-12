@@ -3,84 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مجهول بوس - Majhool POS</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>مجهول بوس - نظام إدارة المبيعات والمخازن وذمم العملاء</title>
   <style>
     :root {
-      --primary: #0f5132;
-      --primary-dark: #0a3622;
-      --primary-light: #e8f3ee;
-      --accent: #ffc107;
-      --bg: #f4f7f6;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #0284c7;
       --danger: #dc2626;
-      --success: #15803d;
       --warning: #d97706;
+      --success: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
       --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Cairo', sans-serif;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 84px;
     }
 
-    /* ================= شاشة تسجيل الدخول ================= */
     #auth-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      padding: 20px;
+      padding: 18px;
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
     }
 
     .auth-card {
-      background: var(--card);
       width: 100%;
-      max-width: 450px;
-      border-radius: 20px;
-      padding: 28px 22px;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 26px 22px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
 
     .auth-logo {
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
       background: var(--primary-light);
       color: var(--primary);
-      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
-      margin: 0 auto 10px;
-      font-weight: 800;
+      font-size: 28px;
+      margin: 0 auto 12px;
+      font-weight: bold;
     }
 
-    .auth-title {
-      text-align: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .auth-subtitle {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+    .auth-title { text-align: center; font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+    .auth-subtitle { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
     .lang-bar {
       display: flex;
@@ -90,150 +75,95 @@
     }
 
     .lang-btn {
-      padding: 5px 14px;
-      border-radius: 20px;
-      border: 1.5px solid var(--primary);
-      background: #fff;
-      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
+      color: var(--text);
     }
 
     .lang-btn.active {
-      background: var(--primary);
+      background: var(--primary-dark);
       color: #fff;
+      border-color: var(--primary-dark);
     }
 
     .auth-tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       background: #f1f5f9;
-      border-radius: 12px;
       padding: 4px;
+      border-radius: 10px;
       margin-bottom: 16px;
     }
 
     .auth-tab {
-      flex: 1;
-      text-align: center;
-      padding: 9px 6px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
       border: none;
       background: transparent;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
       color: var(--muted);
     }
 
     .auth-tab.active {
       background: var(--card);
       color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .field-sub-lang {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-      font-weight: 600;
-    }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .field-sub-lang { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .form-control {
       width: 100%;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 14px;
       outline: none;
       background: #fff;
     }
 
-    .form-control:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12);
-    }
+    .form-control:focus { border-color: var(--primary); }
 
     .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #0f172a;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-warning {
-      background: var(--warning);
-      color: #fff;
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-whatsapp { background: #15803d; color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; width: auto; }
 
     .alert-error {
       background: #fef2f2;
       color: var(--danger);
       border: 1px solid #fecaca;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 14px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
       display: none;
-      text-align: center;
-      font-weight: 600;
     }
 
     .alert-success {
@@ -248,155 +178,177 @@
       font-weight: 700;
     }
 
-    /* ================= واجهة التطبيق ================= */
-    #app-screen {
-      display: none;
-      padding-bottom: 96px;
-    }
+    #app-screen { display: none; }
 
     .topbar {
-      background: var(--primary);
+      background: var(--primary-dark);
       color: #fff;
       padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
     .topbar-row {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 1180px;
-      margin: 0 auto;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
     .badge-pill {
+      display: inline-block;
       padding: 3px 9px;
-      border-radius: 20px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      margin-right: 5px;
-      display: inline-block;
+      margin-right: 6px;
     }
 
-    .badge-pro { background: #dcfce7; color: #166534; }
     .badge-trial { background: #fef3c7; color: #92400e; }
-    .badge-admin { background: #e0e7ff; color: #1e40af; }
-    .badge-debt { background: #fee2e2; color: #b91c1c; }
-    .badge-cash { background: #dcfce7; color: #15803d; }
-    .badge-low { background: #fef3c7; color: #b45309; }
-    .badge-returned { background: #e2e8f0; color: #334155; }
+    .badge-pro { background: #dcfce7; color: #166534; }
+    .badge-admin { background: #e0f2fe; color: #075985; }
+    .badge-cash { background: #dcfce7; color: #166534; }
+    .badge-debt { background: #fee2e2; color: #991b1b; }
+    .badge-returned { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .badge-low { background: #fef3c7; color: #92400e; }
+    .badge-exp { background: #fee2e2; color: #991b1b; }
 
-    .trend-up {
-      color: #b91c1c;
-      background: #fee2e2;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .trend-down {
-      color: #15803d;
-      background: #dcfce7;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .trend-flat {
-      color: #475569;
-      background: #f1f5f9;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .icon-pill {
-      background: rgba(255,255,255,0.16);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 6px 11px;
-      border-radius: 20px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
     .cart-count {
-      background: var(--accent);
-      color: #000;
-      border-radius: 50%;
-      padding: 1px 6px;
+      background: #f59e0b;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 1px 7px;
       font-size: 11px;
       font-weight: 800;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .section-page {
-      display: none;
-    }
-
-    .section-page.active {
-      display: block;
-    }
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
+    .section-page { display: none; }
+    .section-page.active { display: block; }
 
     .card {
       background: var(--card);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 16px;
+      box-shadow: var(--shadow);
       border: 1px solid var(--border);
       margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
-      color: var(--primary-dark);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .low-stock-alert {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .expiry-alert {
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    .product-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
     }
+
+    .product-item.low-stock-card {
+      border-color: #f59e0b;
+      background: #fffdf5;
+    }
+
+    .product-icon {
+      height: 68px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .product-name { font-weight: 800; font-size: 14px; }
+    .product-barcode { font-size: 11px; color: var(--muted); font-family: monospace; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .price-tag { font-weight: 800; color: var(--primary); font-size: 13.5px; }
+    .stock-tag { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .stock-tag.low { color: #b45309; }
+
+    .trend-up { color: var(--danger); font-weight: 800; font-size: 12px; }
+    .trend-down { color: var(--success); font-weight: 800; font-size: 12px; }
+    .trend-flat { color: var(--muted); font-weight: 700; font-size: 12px; }
 
     .change-box {
       background: #f0fdf4;
       border: 1.5px solid #86efac;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 12px;
       margin: 12px 0;
     }
 
@@ -409,33 +361,59 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
     }
 
-    .low-stock-alert {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 10px 12px;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: none;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 18px; font-weight: 800; margin-top: 4px; color: var(--primary-dark); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: #f8fafc; font-weight: 800; color: var(--muted); }
+
+    .shop-debt-row { cursor: pointer; transition: background 0.15s; }
+    .shop-debt-row:hover { background: var(--primary-light); }
+
+    .code-box {
+      background: #f8fafc;
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
+    .code-text { font-family: monospace; font-size: 17px; font-weight: 800; color: var(--primary-dark); letter-spacing: 1px; }
+
     .countdown-card {
-      background: linear-gradient(135deg, #064e3b 0%, #0f5132 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #1e293b 100%);
       color: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
+      border-radius: 14px;
+      padding: 16px;
       margin-bottom: 14px;
     }
 
@@ -444,304 +422,88 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-top: 12px;
+      text-align: center;
     }
 
     .cd-unit {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 4px;
-    }
-
-    .cd-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent);
-      display: block;
-      line-height: 1.2;
-    }
-
-    .cd-lbl {
-      font-size: 11px;
-      color: #e2e8f0;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .product-item {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .product-item.low-stock-card {
-      border-color: #f59e0b;
-      background: #fffdf5;
-    }
-
-    .product-icon {
-      background: var(--primary-light);
-      color: var(--primary);
-      height: 54px;
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
+      padding: 10px 6px;
+    }
+
+    .cd-num { font-size: 20px; font-weight: 800; display: block; }
+    .cd-lbl { font-size: 11px; color: #e2e8f0; }
+
+    .guide-item {
+      border-right: 4px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
 
-    .product-name {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .product-barcode {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: monospace;
-      margin-bottom: 6px;
-    }
-
-    .product-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      margin-bottom: 8px;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .price-tag {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 13px;
-    }
-
-    .stock-tag {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 2px 7px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .stock-tag.low {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 30px 16px;
-      color: var(--muted);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-    }
-
-    html[dir="ltr"] th, html[dir="ltr"] td {
-      text-align: left;
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .stat-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 4px;
-    }
-
-    .shop-debt-row {
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .shop-debt-row:hover {
-      background: #f8fafc;
-    }
+    .guide-item h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 5px; }
+    .guide-item p, .guide-item li { font-size: 13px; color: var(--text); }
+    .guide-item ul { padding-right: 18px; margin-top: 4px; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 100;
       padding: 16px;
+      z-index: 60;
     }
 
     .modal-card {
       background: #fff;
+      border-radius: 16px;
       width: 100%;
-      max-width: 480px;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 460px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
       max-height: 90vh;
       overflow-y: auto;
     }
 
     .receipt-paper {
-      border: 2px dashed var(--primary);
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 10px 0;
-    }
-
-    .receipt-paper.thermal-80 {
-      max-width: 300px;
-      margin: 10px auto;
-      font-size: 11.5px;
-      padding: 10px;
-    }
-
-    .receipt-paper.thermal-58 {
-      max-width: 220px;
-      margin: 10px auto;
-      font-size: 10.5px;
-      padding: 8px;
-    }
-
-    .receipt-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 5px 0;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 12.5px;
-      gap: 8px;
-    }
-
-    .receipt-paper.thermal-80 .receipt-row,
-    .receipt-paper.thermal-58 .receipt-row {
-      font-size: inherit;
-      padding: 4px 0;
-    }
-
-    .receipt-row:last-child {
-      border-bottom: none;
-    }
-
-    .code-box {
-      background: #f1f5f9;
-      border: 1.5px dashed var(--primary);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .code-text {
-      font-family: monospace;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      letter-spacing: 1px;
-    }
-
-    .guide-item {
-      border-right: 4px solid var(--primary);
-      background: #f8fafc;
-      padding: 13px;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
-      margin-bottom: 10px;
-    }
-
-    html[dir="ltr"] .guide-item {
-      border-right: none;
-      border-left: 4px solid var(--primary);
-    }
-
-    .guide-item h4 {
-      color: var(--primary-dark);
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-
-    .guide-item li {
+      padding: 14px;
+      background: #fff;
       font-size: 13px;
-      line-height: 1.75;
-      color: #334155;
-      margin-bottom: 3px;
+      margin: 0 auto 12px;
+      max-width: 100%;
     }
 
-    .guide-item ul {
-      padding-right: 18px;
-      padding-left: 18px;
-    }
+    .receipt-paper.thermal-80 { max-width: 80mm; font-size: 11.5px; padding: 8px; }
+    .receipt-paper.thermal-58 { max-width: 58mm; font-size: 10.5px; padding: 6px; }
+
+    .receipt-row { display: flex; justify-content: space-between; margin: 5px 0; gap: 8px; }
+
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); }
 
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #fff;
+      background: var(--card);
       border-top: 1px solid var(--border);
       display: flex;
-      justify-content: space-around;
-      padding: 7px 2px;
-      z-index: 60;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
       overflow-x: auto;
+      z-index: 45;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
     }
 
     .nav-btn {
-      background: none;
+      flex: 1 0 auto;
+      min-width: 78px;
       border: none;
+      background: transparent;
+      padding: 8px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -750,8 +512,6 @@
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 10px;
       white-space: nowrap;
     }
 
@@ -760,26 +520,13 @@
       background: var(--primary-light);
     }
 
-    .nav-icon {
-      font-size: 16px;
-    }
+    .nav-icon { font-size: 16px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     @media (max-width: 720px) {
-      .grid-2, .grid-3 {
-        grid-template-columns: 1fr;
-      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -900,6 +647,7 @@
             <span data-i18n="salesTitle">🛍️ شاشة البيع ومؤشر الربح / الخسارة</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn btn-outline btn-sm" id="btn-filter-low-stock" onclick="toggleLowStockFilter()">⚠️ نقص المخزون</button>
+              <button class="btn btn-outline btn-sm" id="btn-filter-expiry" onclick="toggleExpiryFilter()">⏳ الصلاحية</button>
               <button class="btn btn-outline btn-sm" onclick="switchSection('add-item')" data-i18n="addItemQuick">+ إضافة مادة</button>
             </div>
           </div>
@@ -907,6 +655,11 @@
           <div id="sales-low-stock-alert" class="low-stock-alert">
             <span id="sales-low-stock-text"></span>
             <button class="btn btn-warning btn-sm" onclick="toggleLowStockFilter()">عرض النواقص فقط / Filter Low Stock</button>
+          </div>
+
+          <div id="sales-expiry-alert" class="expiry-alert">
+            <span id="sales-expiry-text"></span>
+            <button class="btn btn-danger btn-sm" onclick="toggleExpiryFilter()">عرض الصلاحية / Filter Expiry</button>
           </div>
 
           <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
@@ -1033,12 +786,17 @@
                 <span class="field-sub-lang">Barcode / SKU (Optional)</span>
               </div>
               <div class="form-group">
+                <label>تاريخ انتهاء الصلاحية (اختياري)</label>
+                <input type="date" id="new-prod-expiry" class="form-control" />
+                <span class="field-sub-lang">Expiry Date (Optional)</span>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group">
                 <label>حد تنبيه نقص المخزون</label>
                 <input type="number" id="new-prod-min-stock" class="form-control" value="5" min="0" step="any" required />
                 <span class="field-sub-lang">Low Stock Alert Threshold</span>
               </div>
-            </div>
-            <div class="grid-3">
               <div class="form-group">
                 <label data-i18n="itemQtyLbl">الكمية المتوفرة</label>
                 <input type="number" id="new-prod-qty" class="form-control" min="0" step="any" required />
@@ -1049,13 +807,17 @@
                 <input type="number" id="new-prod-cost" class="form-control" min="0" step="any" oninput="previewNewItemTrend()" required />
                 <span class="field-sub-lang">Purchase Cost Price</span>
               </div>
+            </div>
+            <div class="grid-2">
               <div class="form-group">
                 <label data-i18n="itemSalePriceLbl">سعر البيع</label>
                 <input type="number" id="new-prod-price" class="form-control" min="0" step="any" oninput="previewNewItemTrend()" required />
                 <span class="field-sub-lang">Selling Price</span>
               </div>
+              <div style="display:flex; align-items:center; padding-top:8px;">
+                <div id="new-item-trend-preview" style="font-size:13px; font-weight:700;"></div>
+              </div>
             </div>
-            <div id="new-item-trend-preview" style="margin-bottom:10px; font-size:13px; font-weight:700;"></div>
             <button type="submit" class="btn btn-primary" data-i18n="saveNewItemBtn">💾 حفظ المادة الجديدة</button>
           </form>
         </div>
@@ -1063,7 +825,7 @@
         <div class="card">
           <div class="card-title"><span data-i18n="editExistingItemTitle">🔄 اختيار مادة مضافة من قبل لتعديل الكمية والأسعار</span></div>
           <form onsubmit="updateExistingProduct(event)">
-            <div class="grid-2">
+            <div class="grid-3">
               <div class="form-group">
                 <label data-i18n="selectExistingItemLbl">اختر المادة المضافة من قبل</label>
                 <select id="edit-prod-select" class="form-control" onchange="loadSelectedProductToEdit()" required>
@@ -1078,6 +840,11 @@
                   <input type="number" id="edit-prod-min-stock" class="form-control" value="5" min="0" step="any" placeholder="حد النقص" />
                 </div>
                 <span class="field-sub-lang">Barcode / Min Stock</span>
+              </div>
+              <div class="form-group">
+                <label>تاريخ انتهاء الصلاحية</label>
+                <input type="date" id="edit-prod-expiry" class="form-control" />
+                <span class="field-sub-lang">Expiry Date</span>
               </div>
             </div>
             <div class="grid-2">
@@ -1110,7 +877,10 @@
         <div class="card">
           <div class="card-title">
             <span data-i18n="inventoryTableTitle">📋 جدول المواد وجرد القيمة الحالية</span>
-            <input type="text" id="inventory-search" class="form-control" style="max-width:230px; padding:6px 10px; font-size:12px;" placeholder="بحث بالاسم أو الباركود..." oninput="renderInventory()" />
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="inventory-search" class="form-control" style="max-width:210px; padding:6px 10px; font-size:12px;" placeholder="بحث بالاسم أو الباركود..." oninput="renderInventory()" />
+              <button class="btn btn-accent btn-sm" onclick="exportInventoryCsv()">📊 تصدير Excel / CSV</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -1118,11 +888,11 @@
                 <tr>
                   <th>المادة / Item</th>
                   <th>الباركود / SKU</th>
+                  <th>الصلاحية / Expiry</th>
                   <th>الكلفة / Cost</th>
                   <th>البيع / Price</th>
                   <th>ربح أو خسارة / Status</th>
                   <th>المتوفر / Qty</th>
-                  <th>قيمة الكلفة / Stock Cost</th>
                   <th>قيمة البيع / Stock Sale</th>
                   <th>تعديل / Edit</th>
                   <th>حذف / Delete</th>
@@ -1206,7 +976,10 @@
         <div class="card">
           <div class="card-title">
             <span data-i18n="debtsTitle">📒 ذمم العملاء (ابحث عن المحل واضغط عليه للسداد)</span>
-            <input type="text" id="shops-search" class="form-control" style="max-width: 240px; padding: 6px 10px; font-size: 12px;" placeholder="ابحث عن المحل / Search shop..." oninput="renderShopsAndDebts()" />
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="shops-search" class="form-control" style="max-width: 210px; padding: 6px 10px; font-size: 12px;" placeholder="ابحث عن المحل / Search shop..." oninput="renderShopsAndDebts()" />
+              <button class="btn btn-accent btn-sm" onclick="exportDebtsCsv()">📊 تصدير الذمم CSV</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -1240,12 +1013,12 @@
             <div id="stat-today-sales" class="stat-val">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">فواتير اليوم<br><small>Today Invoices</small></div>
-            <div id="stat-today-count" class="stat-val">0</div>
+            <div class="stat-label">نقدي اليوم<br><small>Today Cash</small></div>
+            <div id="stat-today-cash" class="stat-val" style="color:var(--success);">0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">إجمالي المبيعات<br><small>Total Sales</small></div>
-            <div id="stat-total-sales" class="stat-val">0</div>
+            <div class="stat-label">آجل اليوم<br><small>Today Credit</small></div>
+            <div id="stat-today-debt" class="stat-val" style="color:var(--danger);">0</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">صافي الأرباح<br><small>Net Profit</small></div>
@@ -1484,16 +1257,26 @@
   </div>
 
   <script>
-    const APP_VERSION = 'v11.0';
+    const APP_VERSION = 'v12.0';
     const APP_UPDATE_DATE = '2026-12-11';
 
     const GUIDE_CHANGELOG = [
+      {
+        version: 'v12.0',
+        date: '2026-12-11',
+        title: 'تتبع الصلاحية، ملخص نقدي وآجل اليوم، وتصدير الجرد والذمم CSV',
+        features: [
+          '<strong>تنبيه الصلاحية (Expiry Alert):</strong> إضافة تاريخ انتهاء الصلاحية للمواد وتنبيه تلقائي للمواد المنتهية أو القريبة من الانتهاء خلال 14 يوماً.',
+          '<strong>ملخص نقدي وآجل اليوم:</strong> عرض إجمالي مبيعات اليوم النقدية والآجلة بشكل منفصل في قسم الفواتير والتقارير.',
+          '<strong>تصدير CSV للمخزن والذمم:</strong> أزرار تصدير مباشرة لفتح جداول المخزون والذمم في Excel.'
+        ]
+      },
       {
         version: 'v11.0',
         date: '2026-12-11',
         title: 'حاسبة الباقي للعميل تلقائياً عند الدفع',
         features: [
-          '<strong>حاسبة الباقي للعميل:</strong> في قسم «السلة» أدخل المبلغ المستلم من الزبون ليحسب النظام فوراً المبلغ المتبقي الواجب إرجاعه له، مع تنبيه إذا كان المستلم أقل من المجموع النهائي، وتسجيل المبلغ المستلم والباقي في الفاتورة ورسالة واتساب.'
+          '<strong>حاسبة الباقي للعميل:</strong> في قسم «السلة» أدخل المبلغ المستلم من الزبون ليحسب النظام فوراً المبلغ المتبقي الواجب إرجاعه له، مع تنبيه إذا كان المستلم أقل من المجموع النهائي.'
         ]
       },
       {
@@ -1501,41 +1284,16 @@
         date: '2026-12-11',
         title: 'جرد قيمة المخزون، المرتجع الجزئي لمادة، مشاركة واتساب، وطباعة كشف الحساب',
         features: [
-          '<strong>جرد المخزن وقيمة البضاعة الحالية:</strong> عرض إجمالي قيمة البضاعة بالمخزن (بسعر الكلفة وبسعر البيع والربح المتوقع وعدد المواد الناقصة) إضافة إلى قيمة كل مادة في جدول المخزن.',
-          '<strong>مرتجع جزئي لمادة واحدة:</strong> زر «مرتجع جزئي» على الفاتورة لإرجاع كمية محددة من مادة واحدة فقط وإعادة رصيدها للمخزن وتعديل قيمة الفاتورة وذمة المحل.',
-          '<strong>مشاركة الفاتورة أو الوصل على واتساب:</strong> زر «واتساب» داخل معاينة الفاتورة أو الوصل لإرسال النص الجاهز مباشرة عبر واتساب.',
-          '<strong>طباعة كشف حساب المحل:</strong> زر طباعة / حفظ PDF داخل نافذة كشف حساب المحل لتسليمه للعميل.'
-        ]
-      },
-      {
-        version: 'v9.0',
-        date: '2026-12-11',
-        title: 'تنبيه نقص المخزون، الباركود، المرتجع الكامل، كشف الحساب، النسخ الاحتياطي، والطباعة الحرارية',
-        features: [
-          '<strong>تنبيه نقص المخزون (Low Stock):</strong> تحديد حد أدنى لكل مادة وعرض شارة تحذير وزر تصفية للمواد المنخفضة.',
-          '<strong>البحث بالباركود أو رقم المادة:</strong> دعم إدخال الباركود والبحث السريع بالاسم أو الباركود في البيع والمخزن.',
-          '<strong>مرتجع بيع كامل / إلغاء فاتورة:</strong> إرجاع الفاتورة كاملة وإعادة الكميات وتعديل الأرباح والذمم.',
-          '<strong>كشف حساب كامل لكل محل:</strong> عرض الفواتير ودفعات السداد مرتبة زمنياً.',
-          '<strong>استرجاع نسخة احتياطية (Restore JSON):</strong> استيراد ملف النسخة الاحتياطية لاستعادة البيانات.',
-          '<strong>تنسيق طباعة حرارية (80mm / 58mm):</strong> اختيار مقاس الطابعة الحرارية أو القياسي/PDF.',
-          '<strong>إدارة الأكواد والاشتراكات للأدمن:</strong> تمديد الكود (+30 يوم) أو إيقافه/تفعيله أو حذفه.'
-        ]
-      },
-      {
-        version: 'v8.0',
-        date: '2026-12-11',
-        title: 'قاعدة بيانات الوصولات والفواتير والذمم ومؤشر السهم واللغات',
-        features: [
-          '<strong>السهم الأخضر والأحمر:</strong> الأخضر (▲ ربحان) يوضح الربح، والأحمر (▼ خسران) يوضح الخسارة أو النزول.',
-          '<strong>دعم اللغتين العربية والإنجليزية:</strong> شروحات ثنائية اللغة ومبدّل لغة سريع.',
-          '<strong>قاعدة بيانات الوصولات والذمم:</strong> حفظ وصولات السداد والفواتير مع البحث والطباعة وتصدير JSON.'
+          '<strong>جرد المخزن وقيمة البضاعة الحالية:</strong> عرض قيمة المخزون بالكلفة والبيع والربح المتوقع.',
+          '<strong>مرتجع جزئي لمادة واحدة:</strong> إرجاع كمية محددة من مادة واحدة داخل الفاتورة.',
+          '<strong>مشاركة واتساب وكشف الحساب:</strong> إرسال ملخص الفاتورة أو الوصل على واتساب وطباعة كشف حساب المحل.'
         ]
       }
     ];
 
     const ADMIN_CREDENTIALS = {
       username: 'ياسر',
-      password: 'admin123',
+      password: '2009',
       store: 'مجهول بوس - ياسر (الإدارة)',
       currency: 'د.ع',
       role: 'admin'
@@ -1544,16 +1302,16 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v11',
-      SESSION: 'majhool_pos_session_v11',
-      PRODUCTS: 'majhool_pos_products_v11',
-      CART: 'majhool_pos_cart_v11',
-      INVOICES: 'majhool_pos_invoices_v11',
-      SHOPS: 'majhool_pos_shops_v11',
-      RECEIPTS_DB: 'majhool_pos_receipts_db_v11',
-      CODES: 'majhool_pos_codes_v11',
-      LICENSE: 'majhool_pos_license_v11',
-      LANG: 'majhool_pos_lang_v11'
+      USER: 'majhool_pos_user_v12',
+      SESSION: 'majhool_pos_session_v12',
+      PRODUCTS: 'majhool_pos_products_v12',
+      CART: 'majhool_pos_cart_v12',
+      INVOICES: 'majhool_pos_invoices_v12',
+      SHOPS: 'majhool_pos_shops_v12',
+      RECEIPTS_DB: 'majhool_pos_receipts_db_v12',
+      CODES: 'majhool_pos_codes_v12',
+      LICENSE: 'majhool_pos_license_v12',
+      LANG: 'majhool_pos_lang_v12'
     };
 
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
@@ -1678,6 +1436,7 @@
     let activeLicense = JSON.parse(localStorage.getItem(KEYS.LICENSE)) || null;
     let countdownTimer = null;
     let lowStockFilterActive = false;
+    let expiryFilterActive = false;
     let lastWhatsAppText = '';
 
     function saveAllData() {
@@ -1687,6 +1446,39 @@
       localStorage.setItem(KEYS.SHOPS, JSON.stringify(shops));
       localStorage.setItem(KEYS.RECEIPTS_DB, JSON.stringify(paymentReceipts));
       localStorage.setItem(KEYS.CODES, JSON.stringify(activationCodes));
+    }
+
+    function getExpiryStatus(prod) {
+      if (!prod.expiryDate) return 'ok';
+      const today = new Date(getTodayISO() + 'T00:00:00');
+      const exp = new Date(prod.expiryDate + 'T00:00:00');
+      const diffDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) return 'expired';
+      if (diffDays <= 14) return 'soon';
+      return 'ok';
+    }
+
+    function toggleExpiryFilter() {
+      expiryFilterActive = !expiryFilterActive;
+      const btn = document.getElementById('btn-filter-expiry');
+      if (btn) {
+        btn.classList.toggle('btn-danger', expiryFilterActive);
+        btn.classList.toggle('btn-outline', !expiryFilterActive);
+      }
+      renderSalesProducts();
+    }
+
+    function renderExpiryBanner() {
+      const alertItems = products.filter(p => getExpiryStatus(p) !== 'ok');
+      const banner = document.getElementById('sales-expiry-alert');
+      const txt = document.getElementById('sales-expiry-text');
+      if (!banner || !txt) return;
+      if (alertItems.length > 0) {
+        banner.style.display = 'flex';
+        txt.textContent = `⏳ تنبيه الصلاحية: يوجد ${alertItems.length} مادة منتهية أو قريبة من الانتهاء (${alertItems.map(i => i.name).slice(0, 4).join('، ')}).`;
+      } else {
+        banner.style.display = 'none';
+      }
     }
 
     function isLowStock(prod) {
@@ -1739,6 +1531,39 @@
       if (elLow) elLow.textContent = lowCount;
     }
 
+    function downloadCsvFile(filename, headers, rows) {
+      const escapeCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows.map(r => r.map(escapeCsv).join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportInventoryCsv() {
+      const headers = ['اسم المادة', 'الباركود', 'الصلاحية', 'سعر الكلفة', 'سعر البيع', 'الكمية', 'قيمة الكلفة', 'قيمة البيع'];
+      const rows = products.map(p => [
+        p.name,
+        p.barcode || '',
+        p.expiryDate || '',
+        p.cost || 0,
+        p.price || 0,
+        p.qty || 0,
+        (Number(p.qty) || 0) * (Number(p.cost) || 0),
+        (Number(p.qty) || 0) * (Number(p.price) || 0)
+      ]);
+      downloadCsvFile('majhool-pos-inventory.csv', headers, rows);
+    }
+
+    function exportDebtsCsv() {
+      const headers = ['اسم المحل', 'العنوان', 'الهاتف', 'أقرب مكان', 'الذمة المستحقة'];
+      const rows = shops.map(s => [s.name, s.address, s.phone, s.landmark, s.debt || 0]);
+      downloadCsvFile('majhool-pos-debts.csv', headers, rows);
+    }
+
     function renderUserGuide() {
       const badge = document.getElementById('guide-version-badge');
       const container = document.getElementById('dynamic-user-guide');
@@ -1749,9 +1574,9 @@
         <div class="guide-item">
           <h4>📌 أساسيات العمل في مجهول بوس</h4>
           <ul>
-            <li><strong>الدخول والحسابات:</strong> حساب الأدمن الرئيسي باسم <strong>ياسر</strong> (كلمة المرور <code>admin123</code>)، ويمكن إنشاء حساب محل مستقل من تبويب «إنشاء حساب محل».</li>
+            <li><strong>الدخول والحسابات:</strong> حساب الأدمن الرئيسي باسم <strong>ياسر</strong> (كلمة المرور <code>2009</code>)، ويمكن إنشاء حساب محل مستقل من تبويب «إنشاء حساب محل».</li>
             <li><strong>مؤشر السهم الأخضر والأحمر:</strong> السهم الأخضر (<strong>▲ ربحان</strong>) يوضح الربح، والسهم الأحمر (<strong>▼ خسران</strong>) يوضح الخسارة أو النزول عن الكلفة.</li>
-            <li><strong>تبديل اللغة:</strong> التحويل بين العربية والإنجليزية من شاشة الدخول أو زر <strong>🌐 EN / عربي</strong> في الشريط العلوي.</li>
+            <li><strong>حاسبة الباقي للعميل:</strong> في قسم «السلة» أدخل المبلغ المستلم من الزبون ليحسب النظام فوراً المبلغ المتبقي الواجب إرجاعه له.</li>
             <li><strong>البيع والذمم والوصولات:</strong> أضف المواد للسلة وأصدر فاتورة نقدية أو آجلة (تُضاف تلقائياً لذمة المحل)، وسدّد الذمم من «ذمم العملاء» ليُحفظ الوصل في قاعدة البيانات.</li>
           </ul>
         </div>
@@ -1938,6 +1763,7 @@
       e.preventDefault();
       const name = document.getElementById('new-prod-name').value.trim();
       const barcode = document.getElementById('new-prod-barcode').value.trim();
+      const expiryDate = document.getElementById('new-prod-expiry').value || '';
       const minStock = parseFloat(document.getElementById('new-prod-min-stock').value);
       const qty = parseFloat(document.getElementById('new-prod-qty').value) || 0;
       const cost = parseFloat(document.getElementById('new-prod-cost').value) || 0;
@@ -1947,6 +1773,7 @@
         id: Date.now(),
         name,
         barcode,
+        expiryDate,
         minStock: Number.isNaN(minStock) ? 5 : minStock,
         cost,
         price,
@@ -1984,6 +1811,7 @@
       const prod = products.find(p => p.id === id);
       if (!prod) return;
       document.getElementById('edit-prod-barcode').value = prod.barcode || '';
+      document.getElementById('edit-prod-expiry').value = prod.expiryDate || '';
       document.getElementById('edit-prod-min-stock').value = prod.minStock ?? 5;
       document.getElementById('edit-prod-add-qty').value = 0;
       document.getElementById('edit-prod-total-qty').value = prod.qty;
@@ -2022,6 +1850,7 @@
       const minStock = parseFloat(document.getElementById('edit-prod-min-stock').value);
 
       prod.barcode = document.getElementById('edit-prod-barcode').value.trim();
+      prod.expiryDate = document.getElementById('edit-prod-expiry').value || '';
       prod.minStock = Number.isNaN(minStock) ? 5 : minStock;
       prod.qty = totalQty;
       prod.cost = newCost;
@@ -2057,18 +1886,22 @@
 
       tbody.innerHTML = list.map(p => {
         const low = isLowStock(p);
+        const expStatus = getExpiryStatus(p);
         const qtyNum = Number(p.qty) || 0;
-        const rowCostVal = qtyNum * (Number(p.cost) || 0);
         const rowSaleVal = qtyNum * (Number(p.price) || 0);
+        const expBadge = expStatus === 'expired'
+          ? `<span class="badge-pill badge-exp">${p.expiryDate} (منتهي)</span>`
+          : (expStatus === 'soon' ? `<span class="badge-pill badge-low">${p.expiryDate} (قريب)</span>` : (p.expiryDate || '-'));
+
         return `
           <tr style="${low ? 'background:#fffbeb;' : ''}">
             <td><strong>${p.name}</strong> ${low ? '<span class="badge-pill badge-low">نقص مخزون</span>' : ''}</td>
             <td style="font-family:monospace;">${p.barcode || '-'}</td>
+            <td>${expBadge}</td>
             <td>${formatMoney(p.cost)}</td>
             <td>${formatMoney(p.price)}</td>
             <td>${calcTrendBadge(p.cost, p.price)}</td>
             <td><strong style="color:${low ? '#b45309' : 'var(--text)'};">${p.qty}</strong> <small style="color:var(--muted);">/ حد ${p.minStock ?? 5}</small></td>
-            <td>${formatMoney(rowCostVal)}</td>
             <td><strong style="color:var(--primary);">${formatMoney(rowSaleVal)}</strong></td>
             <td><button class="btn btn-outline btn-sm" onclick="selectProductForQuickEdit(${p.id})">تعديل</button></td>
             <td><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button></td>
@@ -2079,6 +1912,7 @@
 
     function renderSalesProducts() {
       renderLowStockBanner();
+      renderExpiryBanner();
       const grid = document.getElementById('sales-products-grid');
       const query = (document.getElementById('sales-search').value || '').toLowerCase().trim();
 
@@ -2087,6 +1921,9 @@
       );
       if (lowStockFilterActive) {
         filtered = filtered.filter(isLowStock);
+      }
+      if (expiryFilterActive) {
+        filtered = filtered.filter(p => getExpiryStatus(p) !== 'ok');
       }
 
       if (products.length === 0) {
@@ -2108,12 +1945,13 @@
         const inCart = cart.find(c => c.id === p.id);
         const countLabel = inCart ? ` (${inCart.qty})` : '';
         const low = isLowStock(p);
+        const expStatus = getExpiryStatus(p);
         return `
           <div class="product-item ${low ? 'low-stock-card' : ''}">
             <div>
-              <div class="product-icon">${low ? '⚠️' : '📦'}</div>
+              <div class="product-icon">${expStatus === 'expired' ? '⛔' : (low ? '⚠️' : '📦')}</div>
               <div class="product-name">${p.name}</div>
-              <div class="product-barcode">${p.barcode ? 'باركود: ' + p.barcode : 'بدون باركود'}</div>
+              <div class="product-barcode">${p.barcode ? 'باركود: ' + p.barcode : 'بدون باركود'} ${p.expiryDate ? '• ' + p.expiryDate : ''}</div>
               <div class="product-meta">
                 <span class="price-tag">${formatMoney(p.price)}</span>
                 ${calcTrendBadge(p.cost, p.price)}
@@ -2796,14 +2634,16 @@
         .map((inv, idx) => ({ inv, idx }))
         .filter(entry => entry.inv.dayISO === todayISO);
 
-      const todaySales = todayEntries.filter(e => !e.inv.returned).reduce((s, e) => s + e.inv.total, 0);
-      const totalSales = activeInvoices.reduce((s, inv) => s + inv.total, 0);
+      const todayActive = todayEntries.filter(e => !e.inv.returned);
+      const todaySales = todayActive.reduce((s, e) => s + e.inv.total, 0);
+      const todayCash = todayActive.filter(e => e.inv.paymentType !== 'debt').reduce((s, e) => s + e.inv.total, 0);
+      const todayDebt = todayActive.filter(e => e.inv.paymentType === 'debt').reduce((s, e) => s + e.inv.total, 0);
       const totalProfit = activeInvoices.reduce((s, inv) => s + inv.profit, 0);
 
       document.getElementById('stat-today-sales').textContent = formatMoney(todaySales);
-      document.getElementById('stat-today-count').textContent = todayEntries.length;
+      document.getElementById('stat-today-cash').textContent = formatMoney(todayCash);
+      document.getElementById('stat-today-debt').textContent = formatMoney(todayDebt);
       document.getElementById('today-summary-badge').textContent = `${todayEntries.length} فاتورة اليوم`;
-      document.getElementById('stat-total-sales').textContent = formatMoney(totalSales);
       document.getElementById('stat-total-profit').textContent = formatMoney(totalProfit);
 
       const todayListEl = document.getElementById('today-invoices-list');
