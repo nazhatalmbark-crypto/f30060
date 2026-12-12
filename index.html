@@ -269,6 +269,26 @@
       flex-wrap: wrap;
     }
 
+    .daily-money-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .daily-money-amount {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
     .category-bar {
       display: flex;
       gap: 8px;
@@ -1112,8 +1132,20 @@
         </div>
       </section>
 
-      <!-- قسم 6: فواتير اليوم والمواد الأكثر حركة والتقارير -->
+      <!-- قسم 6: فواتير اليوم، مجموع الفلوس اليومية، كشف الحسابات، والمواد الأكثر حركة -->
       <section id="sec-reports" class="section-page">
+        <div class="daily-money-banner">
+          <div>
+            <div style="font-size:13px; font-weight:700; opacity:0.95;">
+              💰 مجموع الفلوس اليومية لليوم (<span id="daily-banner-date"></span>) — يتجدد تلقائياً بكل يوم جديد
+            </div>
+            <div style="font-size:12px; opacity:0.88; margin-top:2px;">
+              يشمل مبيعات هذا اليوم فقط (نقدي + آجل/دفعتين) ويبدأ من جديد مع كل يوم
+            </div>
+          </div>
+          <div id="daily-money-total" class="daily-money-amount">0 د.ع</div>
+        </div>
+
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-label">مبيعات اليوم<br><small>Today Sales</small></div>
@@ -1133,9 +1165,59 @@
           </div>
         </div>
 
+        <!-- سجل المجاميع اليومية حسب الأيام -->
+        <div class="card">
+          <div class="card-title">
+            <span>📅 سجل مجموع الفلوس اليومية حسب الأيام (كل يوم بمبيعاته)</span>
+            <span class="badge-pill badge-pro">Daily Totals</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ / Date</th>
+                  <th>عدد الفواتير / Bills</th>
+                  <th>النقدي / Cash</th>
+                  <th>الآجل / Credit</th>
+                  <th>مجموع اليوم / Day Total</th>
+                </tr>
+              </thead>
+              <tbody id="daily-totals-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- كشف الحسابات الشامل -->
+        <div class="card" style="border: 1.5px solid var(--primary-dark);">
+          <div class="card-title">
+            <span>📒 كشف الحسابات الشامل (حساب المحلات والصندوق)</span>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select id="ledger-shop-filter" class="form-control" style="max-width:220px; padding:6px 10px; font-size:12.5px;" onchange="renderGeneralLedger()">
+                <option value="ALL">جميع المحلات والحركات / All Accounts</option>
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="printGeneralLedger()">🖨️ طباعة الكشف PDF</button>
+            </div>
+          </div>
+          <div id="ledger-summary-bar" style="font-size:12.5px; font-weight:800; color:var(--primary-dark); margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ / Date</th>
+                  <th>الحساب / المحل</th>
+                  <th>البيان / Details</th>
+                  <th>مدين (مطلوب / آجل)</th>
+                  <th>دائن (واصل / مسدد)</th>
+                </tr>
+              </thead>
+              <tbody id="general-ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="card" style="border: 1.5px solid var(--primary);">
           <div class="card-title">
-            <span>📅 فواتير اليوم / Today Invoices (<span id="today-date-label"></span>)</span>
+            <span>🧾 فواتير اليوم / Today Invoices (<span id="today-date-label"></span>)</span>
             <span id="today-summary-badge" class="badge-pill badge-pro">0 فاتورة</span>
           </div>
           <div id="today-invoices-list"></div>
@@ -1398,16 +1480,16 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v15',
-      SESSION: 'majhool_pos_session_v15',
-      PRODUCTS: 'majhool_pos_products_v15',
-      CART: 'majhool_pos_cart_v15',
-      INVOICES: 'majhool_pos_invoices_v15',
-      SHOPS: 'majhool_pos_shops_v15',
-      RECEIPTS_DB: 'majhool_pos_receipts_db_v15',
-      CODES: 'majhool_pos_codes_v15',
-      LICENSE: 'majhool_pos_license_v15',
-      LANG: 'majhool_pos_lang_v15'
+      USER: 'majhool_pos_user_v16',
+      SESSION: 'majhool_pos_session_v16',
+      PRODUCTS: 'majhool_pos_products_v16',
+      CART: 'majhool_pos_cart_v16',
+      INVOICES: 'majhool_pos_invoices_v16',
+      SHOPS: 'majhool_pos_shops_v16',
+      RECEIPTS_DB: 'majhool_pos_receipts_db_v16',
+      CODES: 'majhool_pos_codes_v16',
+      LICENSE: 'majhool_pos_license_v16',
+      LANG: 'majhool_pos_lang_v16'
     };
 
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
@@ -1784,11 +1866,11 @@
         </div>
 
         <div class="guide-item">
-          <h4>7️⃣ خانة «فواتير اليوم» (المواد الأكثر حركة، المرتجع، والنسخ الاحتياطي)</h4>
+          <h4>7️⃣ خانة «فواتير اليوم» (مجموع الفلوس اليومية، كشف الحسابات، والمواد الأكثر حركة)</h4>
           <ul>
-            <li><strong>ملخص اليوم والمواد الأكثر حركة:</strong> تعرض مبيعات اليوم، النقدي، الآجل، الأرباح، وجدول <strong>🔥 المواد الأكثر حركة</strong> المرتب حسب الكمية المباعة وعدد الفواتير.</li>
-            <li><strong>المرتجع الكلي والجزئي:</strong> زر <strong>↩️ مرتجع كلي</strong> يعيد الفاتورة كاملة للمخزن، وزر <strong>مرتجع جزئي</strong> يتيح إرجاع كمية محددة من مادة واحدة داخل الفاتورة وتحديث المخزون والذمة تلقائياً.</li>
-            <li><strong>النسخ الاحتياطي (Backup & Restore):</strong> صدّر ملف نسخة احتياطية أو استرجعها في أي وقت.</li>
+            <li><strong>مجموع الفلوس اليومية وسجل الأيام:</strong> يظهر مجموع مبيعات اليوم الحالي ويتجدد مع كل يوم جديد، كما يعرض جدولاً بمجموع كل يوم على حدة.</li>
+            <li><strong>كشف الحسابات الشامل:</strong> يجمع حركات الفواتير والذمم والسداد مع إمكانية الفلترة حسب المحل وطباعة الكشف PDF.</li>
+            <li><strong>المواد الأكثر حركة والمرتجع:</strong> يعرض المواد الأكثر مبيعاً، ويدعم المرتجع الكلي والجزئي والنسخ الاحتياطي.</li>
           </ul>
         </div>
 
@@ -2346,6 +2428,107 @@
 
     function closeStatementModal() {
       document.getElementById('statement-modal').style.display = 'none';
+    }
+
+    function printGeneralLedger() {
+      const selectVal = document.getElementById('ledger-shop-filter')?.value || 'ALL';
+      const titleLabel = selectVal === 'ALL'
+        ? 'كشف الحسابات الشامل (جميع المحلات والحركات)'
+        : `كشف حساب: ${document.getElementById('ledger-shop-filter')?.selectedOptions?.[0]?.text || ''}`;
+
+      const rowsHtml = document.getElementById('general-ledger-tbody')?.innerHTML || '';
+      const summaryHtml = document.getElementById('ledger-summary-bar')?.innerHTML || '';
+
+      document.getElementById('statement-content').innerHTML = `
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <strong style="font-size:15px; color:var(--primary-dark);">${titleLabel}</strong>
+          <div style="margin-top:6px; font-size:12.5px; color:var(--primary-dark); font-weight:800;">${summaryHtml}</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>الحساب / المحل</th>
+                <th>البيان</th>
+                <th>مدين (آجل)</th>
+                <th>دائن (واصل)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('statement-modal').style.display = 'flex';
+    }
+
+    function renderGeneralLedger() {
+      const sel = document.getElementById('ledger-shop-filter');
+      const tbody = document.getElementById('general-ledger-tbody');
+      const summaryBar = document.getElementById('ledger-summary-bar');
+      if (!sel || !tbody) return;
+
+      const prevSelected = sel.value || 'ALL';
+      sel.innerHTML = '<option value="ALL">جميع المحلات والحركات / All Accounts</option>' +
+        shops.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      if (prevSelected !== 'ALL' && shops.some(s => String(s.id) === String(prevSelected))) {
+        sel.value = prevSelected;
+      } else {
+        sel.value = 'ALL';
+      }
+
+      const filterShopId = sel.value === 'ALL' ? null : Number(sel.value);
+      const entries = [];
+
+      invoices.forEach(inv => {
+        if (filterShopId !== null && inv.shopId !== filterShopId) return;
+        const debtPart = inv.returned ? 0 : (inv.paymentType === 'debt' ? inv.total : (inv.paymentType === 'split' ? (Number(inv.creditPart) || 0) : 0));
+        const cashPart = inv.returned ? 0 : (inv.paymentType === 'cash' ? inv.total : (inv.paymentType === 'split' ? (Number(inv.cashPart) || 0) : 0));
+
+        entries.push({
+          ts: inv.createdAtTs || 0,
+          date: inv.date,
+          account: inv.customer || 'عميل نقدي',
+          desc: `فاتورة ${inv.id} (${getPaymentLabel(inv.paymentType)})${inv.returned ? ' — مرتجع' : ''}`,
+          debit: debtPart,
+          credit: cashPart
+        });
+      });
+
+      paymentReceipts.forEach(rec => {
+        if (filterShopId !== null && rec.shopId !== filterShopId) return;
+        entries.push({
+          ts: rec.createdAtTs || 0,
+          date: rec.date,
+          account: rec.shopName || '-',
+          desc: `وصل سداد ${rec.receiptNo} (${rec.note || ''})`,
+          debit: 0,
+          credit: Number(rec.paidAmount) || 0
+        });
+      });
+
+      entries.sort((a, b) => b.ts - a.ts);
+
+      const totalDebit = entries.reduce((s, e) => s + e.debit, 0);
+      const totalCredit = entries.reduce((s, e) => s + e.credit, 0);
+      if (summaryBar) {
+        summaryBar.textContent = `إجمالي المدين (آجل): ${formatMoney(totalDebit)}  |  إجمالي الدائن (واصل/مسدد): ${formatMoney(totalCredit)}`;
+      }
+
+      if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:16px;">لا توجد حركات مسجلة في كشف الحساب.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = entries.map(e => `
+        <tr>
+          <td><small>${e.date}</small></td>
+          <td><strong>${e.account}</strong></td>
+          <td>${e.desc}</td>
+          <td style="color:var(--danger); font-weight:700;">${e.debit > 0 ? formatMoney(e.debit) : '-'}</td>
+          <td style="color:var(--success); font-weight:700;">${e.credit > 0 ? formatMoney(e.credit) : '-'}</td>
+        </tr>
+      `).join('');
     }
 
     function openPayModal(shopId) {
@@ -3016,9 +3199,55 @@
       `).join('');
     }
 
+    function renderDailyTotalsHistory() {
+      const tbody = document.getElementById('daily-totals-history-tbody');
+      if (!tbody) return;
+
+      const dayMap = new Map();
+      invoices.filter(inv => !inv.returned).forEach(inv => {
+        const day = inv.dayISO || getTodayISO();
+        if (!dayMap.has(day)) {
+          dayMap.set(day, { day, count: 0, cash: 0, debt: 0, total: 0 });
+        }
+        const row = dayMap.get(day);
+        const total = Number(inv.total) || 0;
+        const cash = inv.paymentType === 'debt' ? 0 : (inv.paymentType === 'split' ? (Number(inv.cashPart) || 0) : total);
+        const debt = inv.paymentType === 'debt' ? total : (inv.paymentType === 'split' ? (Number(inv.creditPart) || 0) : 0);
+
+        row.count += 1;
+        row.cash += cash;
+        row.debt += debt;
+        row.total += total;
+      });
+
+      const sortedDays = Array.from(dayMap.values()).sort((a, b) => b.day.localeCompare(a.day));
+      const todayISO = getTodayISO();
+
+      if (sortedDays.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:16px;">لا توجد مبيعات يومية مسجلة بعد.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = sortedDays.map(d => {
+        const isToday = d.day === todayISO;
+        return `
+          <tr style="${isToday ? 'background:var(--primary-light);' : ''}">
+            <td><strong>${d.day}</strong> ${isToday ? '<span class="badge-pill badge-pro">اليوم</span>' : ''}</td>
+            <td>${d.count}</td>
+            <td style="color:var(--success); font-weight:700;">${formatMoney(d.cash)}</td>
+            <td style="color:var(--danger); font-weight:700;">${formatMoney(d.debt)}</td>
+            <td><strong style="color:var(--primary-dark);">${formatMoney(d.total)}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderReports() {
       const todayISO = getTodayISO();
-      document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('ar-IQ');
+      const todayFormatted = new Date().toLocaleDateString('ar-IQ');
+      document.getElementById('today-date-label').textContent = todayFormatted;
+      const dailyBannerDate = document.getElementById('daily-banner-date');
+      if (dailyBannerDate) dailyBannerDate.textContent = `${todayFormatted} (${todayISO})`;
 
       const activeInvoices = invoices.filter(inv => !inv.returned);
       const todayEntries = invoices
@@ -3039,11 +3268,17 @@
       }, 0);
       const totalProfit = activeInvoices.reduce((s, inv) => s + inv.profit, 0);
 
+      const dailyMoneyEl = document.getElementById('daily-money-total');
+      if (dailyMoneyEl) dailyMoneyEl.textContent = formatMoney(todaySales);
+
       document.getElementById('stat-today-sales').textContent = formatMoney(todaySales);
       document.getElementById('stat-today-cash').textContent = formatMoney(todayCash);
       document.getElementById('stat-today-debt').textContent = formatMoney(todayDebt);
       document.getElementById('today-summary-badge').textContent = `${todayEntries.length} فاتورة اليوم`;
       document.getElementById('stat-total-profit').textContent = formatMoney(totalProfit);
+
+      renderDailyTotalsHistory();
+      renderGeneralLedger();
 
       const todayListEl = document.getElementById('today-invoices-list');
       if (todayEntries.length === 0) {
