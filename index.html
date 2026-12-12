@@ -214,6 +214,7 @@
     .badge-admin { background: #e0f2fe; color: #075985; }
     .badge-cash { background: #dcfce7; color: #166534; }
     .badge-debt { background: #fee2e2; color: #991b1b; }
+    .badge-split { background: #fef3c7; color: #92400e; }
     .badge-returned { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .badge-low { background: #fef3c7; color: #92400e; }
     .badge-exp { background: #fee2e2; color: #991b1b; }
@@ -328,6 +329,15 @@
       padding: 4px 10px;
       font-size: 12px;
       font-weight: 800;
+    }
+
+    .split-pay-box {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: none;
     }
 
     .low-stock-alert {
@@ -759,11 +769,11 @@
         </div>
       </section>
 
-      <!-- قسم 2: السلة وحاسبة الباقي وإصدار الفاتورة -->
+      <!-- قسم 2: السلة وحاسبة الباقي وتقسيم الدفع وإصدار الفاتورة -->
       <section id="sec-cart" class="section-page">
         <div class="card">
           <div class="card-title">
-            <span data-i18n="cartTitle">🧾 السلة وحاسبة الباقي وإصدار الفاتورة</span>
+            <span data-i18n="cartTitle">🧾 السلة وحاسبة الباقي وتقسيم الدفع وإصدار الفاتورة</span>
             <button class="btn btn-danger btn-sm" onclick="clearCart()" data-i18n="clearCartBtn">تفريغ السلة</button>
           </div>
           <div id="cart-items-container"></div>
@@ -778,11 +788,12 @@
               </div>
               <div class="form-group">
                 <label data-i18n="paymentTypeLbl">نوع الدفع</label>
-                <select id="checkout-payment-type" class="form-control">
+                <select id="checkout-payment-type" class="form-control" onchange="renderCart()">
                   <option value="cash">نقدي (واصل بالكامل)</option>
                   <option value="debt">آجل / دين (يُسجل في ذمم العملاء)</option>
+                  <option value="split">دفعتين (نقدي + الباقي آجل على المحل)</option>
                 </select>
-                <span class="field-sub-lang">Payment Type (Cash / Credit Debt)</span>
+                <span class="field-sub-lang">Payment Type (Cash / Credit / Split 2 Payments)</span>
               </div>
               <div class="form-group">
                 <label data-i18n="discountLbl">خصم إضافي (مبلغ)</label>
@@ -793,6 +804,19 @@
                 <label data-i18n="noteLbl">ملاحظات الفاتورة</label>
                 <input type="text" id="checkout-note" class="form-control" placeholder="ملاحظة..." />
                 <span class="field-sub-lang">Invoice Note</span>
+              </div>
+            </div>
+
+            <!-- صندوق تقسيم الدفع على دفعتين -->
+            <div id="split-payment-box" class="split-pay-box">
+              <div class="form-group" style="margin-bottom:6px;">
+                <label>✂️ تقسيم الدفع على دفعتين — المبلغ المدفوع نقداً الآن</label>
+                <input type="number" id="checkout-split-cash" class="form-control" placeholder="اكتب الدفعة النقدية المستلمة..." min="0" step="any" oninput="renderCart()" />
+                <span class="field-sub-lang">Cash Part Paid Now (Remainder becomes Credit Debt on Shop)</span>
+              </div>
+              <div class="change-result-line">
+                <span>📌 الدفعة الثانية (الآجل المتبقي على المحل):</span>
+                <span id="cart-split-remaining-debt" style="color:var(--danger);">0 د.ع</span>
               </div>
             </div>
 
@@ -1088,7 +1112,7 @@
         </div>
       </section>
 
-      <!-- قسم 6: فواتير اليوم والتقارير -->
+      <!-- قسم 6: فواتير اليوم والمواد الأكثر حركة والتقارير -->
       <section id="sec-reports" class="section-page">
         <div class="stats-grid">
           <div class="stat-box">
@@ -1115,6 +1139,29 @@
             <span id="today-summary-badge" class="badge-pill badge-pro">0 فاتورة</span>
           </div>
           <div id="today-invoices-list"></div>
+        </div>
+
+        <div class="card" style="border: 1.5px solid var(--accent);">
+          <div class="card-title">
+            <span>🔥 المواد الأكثر حركة (حسب المبيعات الفعلية في الفواتير)</span>
+            <span class="badge-pill badge-cat">Top Moving Items</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الترتيب / Rank</th>
+                  <th>المادة / Item</th>
+                  <th>الصنف / Category</th>
+                  <th>الكمية المباعة / Sold Qty</th>
+                  <th>عدد الفواتير / Bills</th>
+                  <th>المبلغ المحقق / Revenue</th>
+                  <th>الربح / Profit</th>
+                </tr>
+              </thead>
+              <tbody id="top-moving-items-tbody"></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="card">
@@ -1351,16 +1398,16 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const KEYS = {
-      USER: 'majhool_pos_user_v14',
-      SESSION: 'majhool_pos_session_v14',
-      PRODUCTS: 'majhool_pos_products_v14',
-      CART: 'majhool_pos_cart_v14',
-      INVOICES: 'majhool_pos_invoices_v14',
-      SHOPS: 'majhool_pos_shops_v14',
-      RECEIPTS_DB: 'majhool_pos_receipts_db_v14',
-      CODES: 'majhool_pos_codes_v14',
-      LICENSE: 'majhool_pos_license_v14',
-      LANG: 'majhool_pos_lang_v14'
+      USER: 'majhool_pos_user_v15',
+      SESSION: 'majhool_pos_session_v15',
+      PRODUCTS: 'majhool_pos_products_v15',
+      CART: 'majhool_pos_cart_v15',
+      INVOICES: 'majhool_pos_invoices_v15',
+      SHOPS: 'majhool_pos_shops_v15',
+      RECEIPTS_DB: 'majhool_pos_receipts_db_v15',
+      CODES: 'majhool_pos_codes_v15',
+      LICENSE: 'majhool_pos_license_v15',
+      LANG: 'majhool_pos_lang_v15'
     };
 
     ['products', 'cart', 'invoices', 'demoProducts', 'prosto_products', 'prosto_cart'].forEach(k => localStorage.removeItem(k));
@@ -1391,7 +1438,7 @@
         addItemQuick: '+ إضافة مادة',
         basePriceLbl: 'سعر الكلفة / السابق',
         currentPriceLbl: 'سعر البيع الحالي',
-        cartTitle: '🧾 السلة وحاسبة الباقي وإصدار الفاتورة',
+        cartTitle: '🧾 السلة وحاسبة الباقي وتقسيم الدفع وإصدار الفاتورة',
         clearCartBtn: 'تفريغ السلة',
         selectShopLbl: 'اختر المحل / العميل',
         paymentTypeLbl: 'نوع الدفع',
@@ -1444,7 +1491,7 @@
         addItemQuick: '+ Add Item',
         basePriceLbl: 'Cost / Previous Price',
         currentPriceLbl: 'Current Selling Price',
-        cartTitle: '🧾 Cart, Change Calculator & Invoice',
+        cartTitle: '🧾 Cart, Split Payment, Change & Invoice',
         clearCartBtn: 'Clear Cart',
         selectShopLbl: 'Select Shop / Customer',
         paymentTypeLbl: 'Payment Type',
@@ -1711,10 +1758,10 @@
         </div>
 
         <div class="guide-item">
-          <h4>4️⃣ خانة «السلة» (حاسبة الباقي وإصدار الفاتورة النقدية أو الآجلة)</h4>
+          <h4>4️⃣ خانة «السلة» (تقسيم الدفع على دفعتين، حاسبة الباقي، والفاتورة)</h4>
           <ul>
             <li><strong>تعديل الكميات والخصم:</strong> غيّر كمية كل مادة بـ (<code>+</code> و <code>-</code>)، وأضف خصماً أو ملاحظة على الفاتورة.</li>
-            <li><strong>نوع الدفع (نقدي أو آجل):</strong> اختر <strong>نقدي</strong> للبيع المباشر، أو اختر اسم المحل مع دفع <strong>آجل / دين</strong> ليُضاف مبلغ الفاتورة تلقائياً إلى ذمة المحل.</li>
+            <li><strong>نوع الدفع (نقدي، آجل، أو دفعتين):</strong> اختر <strong>نقدي</strong>، أو <strong>آجل / دين</strong>، أو <strong>دفعتين (نقدي + الباقي آجل على المحل)</strong> لإدخال الدفعة النقدية الحالية وتسجيل الباقي تلقائياً كدين على المحل.</li>
             <li><strong>حاسبة الباقي للعميل:</strong> أدخل في خانة <strong>المبلغ المستلم من الزبون</strong> المبلغ الذي أعطاك إياه ليحسب النظام فوراً الباقي الواجب إرجاعه له.</li>
             <li><strong>طباعة ومشاركة الفاتورة:</strong> اطبع الفاتورة بصيغة PDF أو طابعة حرارية (80mm / 58mm) أو أرسلها عبر <strong>واتساب</strong>.</li>
           </ul>
@@ -1737,9 +1784,9 @@
         </div>
 
         <div class="guide-item">
-          <h4>7️⃣ خانة «فواتير اليوم» (المرتجع الكلي والجزئي والنسخ الاحتياطي)</h4>
+          <h4>7️⃣ خانة «فواتير اليوم» (المواد الأكثر حركة، المرتجع، والنسخ الاحتياطي)</h4>
           <ul>
-            <li><strong>ملخص اليوم والأرباح:</strong> تعرض مبيعات اليوم الكلية، النقدي اليوم، الآجل اليوم، وصافي الأرباح.</li>
+            <li><strong>ملخص اليوم والمواد الأكثر حركة:</strong> تعرض مبيعات اليوم، النقدي، الآجل، الأرباح، وجدول <strong>🔥 المواد الأكثر حركة</strong> المرتب حسب الكمية المباعة وعدد الفواتير.</li>
             <li><strong>المرتجع الكلي والجزئي:</strong> زر <strong>↩️ مرتجع كلي</strong> يعيد الفاتورة كاملة للمخزن، وزر <strong>مرتجع جزئي</strong> يتيح إرجاع كمية محددة من مادة واحدة داخل الفاتورة وتحديث المخزون والذمة تلقائياً.</li>
             <li><strong>النسخ الاحتياطي (Backup & Restore):</strong> صدّر ملف نسخة احتياطية أو استرجعها في أي وقت.</li>
           </ul>
@@ -2227,12 +2274,19 @@
       const movements = [];
       invoices.forEach(inv => {
         if (inv.shopId === shop.id && !inv.returned) {
+          const debtPart = inv.paymentType === 'debt'
+            ? inv.total
+            : (inv.paymentType === 'split' ? (Number(inv.creditPart) || 0) : 0);
+          const cashPart = inv.paymentType === 'cash'
+            ? inv.total
+            : (inv.paymentType === 'split' ? (Number(inv.cashPart) || 0) : 0);
+
           movements.push({
             ts: inv.createdAtTs || 0,
             date: inv.date,
-            desc: `فاتورة ${inv.id} (${inv.paymentType === 'debt' ? 'آجل / دين' : 'نقدي'})`,
-            debit: inv.paymentType === 'debt' ? inv.total : 0,
-            credit: inv.paymentType === 'cash' ? inv.total : 0
+            desc: `فاتورة ${inv.id} (${inv.paymentType === 'split' ? 'دفعتين' : (inv.paymentType === 'debt' ? 'آجل / دين' : 'نقدي')})`,
+            debit: debtPart,
+            credit: cashPart
           });
         }
       });
@@ -2399,10 +2453,19 @@
       document.getElementById('receipt-print-modal').style.display = 'flex';
     }
 
+    function getPaymentLabel(paymentType) {
+      if (paymentType === 'debt') return 'آجل / Credit';
+      if (paymentType === 'split') return 'دفعتين (نقدي + آجل)';
+      return 'نقدي / Cash';
+    }
+
     function showInvoicePdfModal(inv) {
       const storeTitle = (currentUser && currentUser.store) ? currentUser.store : 'مجهول بوس';
-      const payLabel = inv.paymentType === 'debt' ? 'آجل / Credit' : 'نقدي / Cash';
+      const payLabel = getPaymentLabel(inv.paymentType);
       const itemsText = inv.items.map(i => `• ${i.name} (${i.qty} × ${formatMoney(i.price)})`).join('\n');
+      const splitText = (inv.paymentType === 'split')
+        ? `\nالدفعة النقدية: ${formatMoney(inv.cashPart || 0)}\nالباقي آجل على المحل: *${formatMoney(inv.creditPart || 0)}*`
+        : '';
       const changeText = (inv.cashGiven > 0)
         ? `\nالمستلم من الزبون: ${formatMoney(inv.cashGiven)}\nالباقي للعميل: *${formatMoney(inv.changeDue)}*`
         : '';
@@ -2413,7 +2476,7 @@
         `التاريخ: ${inv.date}\n` +
         `العميل: *${inv.customer}* (${payLabel})\n` +
         `${itemsText}\n` +
-        `المجموع النهائي: *${formatMoney(inv.total)}*${changeText}`;
+        `المجموع النهائي: *${formatMoney(inv.total)}*${splitText}${changeText}`;
 
       const rowsHtml = inv.items.map(i => `
         <div class="receipt-row">
@@ -2421,6 +2484,11 @@
           <strong>${formatMoney(i.price * i.qty)}</strong>
         </div>
       `).join('');
+
+      const splitRowsHtml = (inv.paymentType === 'split') ? `
+        <div class="receipt-row" style="color:var(--success); font-weight:800;"><span>الدفعة النقدية:</span><span>${formatMoney(inv.cashPart || 0)}</span></div>
+        <div class="receipt-row" style="color:var(--danger); font-weight:800;"><span>الباقي آجل على المحل:</span><span>${formatMoney(inv.creditPart || 0)}</span></div>
+      ` : '';
 
       const cashRowsHtml = (inv.cashGiven > 0) ? `
         <div class="receipt-row"><span>المستلم من الزبون:</span><span>${formatMoney(inv.cashGiven)}</span></div>
@@ -2444,6 +2512,7 @@
           <span>الإجمالي:</span>
           <span>${formatMoney(inv.total)}</span>
         </div>
+        ${splitRowsHtml}
         ${cashRowsHtml}
         ${inv.note ? `<div class="receipt-row"><span>ملاحظة:</span><span>${inv.note}</span></div>` : ''}
       `;
@@ -2580,7 +2649,9 @@
     function clearCart() {
       cart = [];
       const cashInput = document.getElementById('checkout-cash-given');
+      const splitInput = document.getElementById('checkout-split-cash');
       if (cashInput) cashInput.value = '';
+      if (splitInput) splitInput.value = '';
       saveAllData();
       refreshAll();
     }
@@ -2590,9 +2661,17 @@
       const totalBadge = cart.reduce((acc, item) => acc + item.qty, 0);
       document.getElementById('top-cart-count').textContent = totalBadge;
 
+      const paymentType = document.getElementById('checkout-payment-type')?.value || 'cash';
+      const splitBox = document.getElementById('split-payment-box');
+      if (splitBox) {
+        splitBox.style.display = paymentType === 'split' ? 'block' : 'none';
+      }
+
       if (cart.length === 0) {
         container.innerHTML = '<div class="empty-state"><p>السلة فارغة حالياً / Cart is empty.</p></div>';
         document.getElementById('cart-final-total').textContent = formatMoney(0);
+        const splitRemEl = document.getElementById('cart-split-remaining-debt');
+        if (splitRemEl) splitRemEl.textContent = formatMoney(0);
         const changeEl = document.getElementById('cart-change-due');
         const boxEl = document.getElementById('customer-change-box');
         if (changeEl) { changeEl.textContent = formatMoney(0); changeEl.style.color = 'var(--primary-dark)'; }
@@ -2622,6 +2701,13 @@
       const discount = parseFloat(document.getElementById('checkout-discount').value) || 0;
       const finalTotal = Math.max(0, subtotal - discount);
       document.getElementById('cart-final-total').textContent = formatMoney(finalTotal);
+
+      const splitCashInput = parseFloat(document.getElementById('checkout-split-cash')?.value) || 0;
+      const splitRemaining = Math.max(0, finalTotal - splitCashInput);
+      const splitRemEl = document.getElementById('cart-split-remaining-debt');
+      if (splitRemEl) {
+        splitRemEl.textContent = formatMoney(splitRemaining);
+      }
 
       const cashGivenRaw = document.getElementById('checkout-cash-given')?.value;
       const cashGiven = parseFloat(cashGivenRaw);
@@ -2656,8 +2742,8 @@
       const discount = parseFloat(document.getElementById('checkout-discount').value) || 0;
       const note = document.getElementById('checkout-note').value.trim();
 
-      if (paymentType === 'debt' && !shopIdVal) {
-        alert('يرجى اختيار اسم المحل لتسجيل الفاتورة كدين (آجل) في ذمم العملاء!');
+      if ((paymentType === 'debt' || paymentType === 'split') && !shopIdVal) {
+        alert('يرجى اختيار اسم المحل لتسجيل الجزء الآجل في ذمم العملاء!');
         return;
       }
 
@@ -2676,6 +2762,24 @@
       const cashGiven = parseFloat(document.getElementById('checkout-cash-given')?.value) || 0;
       const changeDue = cashGiven > finalTotal ? (cashGiven - finalTotal) : 0;
 
+      let cashPart = 0;
+      let creditPart = 0;
+      if (paymentType === 'cash') {
+        cashPart = finalTotal;
+        creditPart = 0;
+      } else if (paymentType === 'debt') {
+        cashPart = 0;
+        creditPart = finalTotal;
+      } else if (paymentType === 'split') {
+        const enteredCash = parseFloat(document.getElementById('checkout-split-cash')?.value) || 0;
+        if (enteredCash < 0 || enteredCash > finalTotal) {
+          alert('المبلغ النقدي للدفعة الأولى يجب أن يكون بين 0 والمجموع النهائي.');
+          return;
+        }
+        cashPart = enteredCash;
+        creditPart = Math.max(0, finalTotal - enteredCash);
+      }
+
       let customerName = 'عميل نقدي / Cash';
       let shopIdNum = null;
       if (shopIdVal) {
@@ -2683,8 +2787,8 @@
         if (shop) {
           shopIdNum = shop.id;
           customerName = shop.name;
-          if (paymentType === 'debt') {
-            shop.debt = (shop.debt || 0) + finalTotal;
+          if (creditPart > 0) {
+            shop.debt = (shop.debt || 0) + creditPart;
           }
         }
       }
@@ -2697,6 +2801,8 @@
         shopId: shopIdNum,
         customer: customerName,
         paymentType,
+        cashPart,
+        creditPart,
         note,
         items: cart.map(c => ({ ...c })),
         discount,
@@ -2713,6 +2819,9 @@
       document.getElementById('checkout-note').value = '';
       if (document.getElementById('checkout-cash-given')) {
         document.getElementById('checkout-cash-given').value = '';
+      }
+      if (document.getElementById('checkout-split-cash')) {
+        document.getElementById('checkout-split-cash').value = '';
       }
 
       saveAllData();
@@ -2771,9 +2880,16 @@
       inv.total = Math.max(0, (Number(inv.total) || 0) - refundAmount);
       inv.profit = (Number(inv.profit) || 0) - refundProfit;
 
-      if (inv.paymentType === 'debt' && inv.shopId) {
+      if ((inv.paymentType === 'debt' || inv.paymentType === 'split') && inv.shopId) {
         const shop = shops.find(s => s.id === inv.shopId);
-        if (shop) shop.debt = Math.max(0, (Number(shop.debt) || 0) - refundAmount);
+        const currentCredit = Number(inv.creditPart ?? (inv.paymentType === 'debt' ? (inv.total + refundAmount) : 0));
+        const creditReduction = Math.min(currentCredit, refundAmount);
+        if (inv.paymentType === 'split') {
+          inv.creditPart = Math.max(0, currentCredit - creditReduction);
+        }
+        if (shop && creditReduction > 0) {
+          shop.debt = Math.max(0, (Number(shop.debt) || 0) - creditReduction);
+        }
       }
 
       if (item.qty <= 0) {
@@ -2799,10 +2915,11 @@
         if (prod) prod.qty = (Number(prod.qty) || 0) + (Number(item.qty) || 0);
       });
 
-      if (inv.paymentType === 'debt' && inv.shopId) {
+      if ((inv.paymentType === 'debt' || inv.paymentType === 'split') && inv.shopId) {
         const shop = shops.find(s => s.id === inv.shopId);
-        if (shop) {
-          shop.debt = Math.max(0, (shop.debt || 0) - (inv.total || 0));
+        const debtToReverse = inv.paymentType === 'debt' ? (inv.total || 0) : (Number(inv.creditPart) || 0);
+        if (shop && debtToReverse > 0) {
+          shop.debt = Math.max(0, (shop.debt || 0) - debtToReverse);
         }
       }
 
@@ -2815,9 +2932,13 @@
     }
 
     function renderInvoiceCard(inv, idxInAll) {
-      const typeBadge = inv.paymentType === 'debt'
-        ? '<span class="badge-pill badge-debt">آجل / Credit</span>'
-        : '<span class="badge-pill badge-cash">نقدي / Cash</span>';
+      let typeBadge = '<span class="badge-pill badge-cash">نقدي / Cash</span>';
+      if (inv.paymentType === 'debt') {
+        typeBadge = '<span class="badge-pill badge-debt">آجل / Credit</span>';
+      } else if (inv.paymentType === 'split') {
+        typeBadge = `<span class="badge-pill badge-split">دفعتين (نقدي ${formatMoney(inv.cashPart || 0)} + آجل ${formatMoney(inv.creditPart || 0)})</span>`;
+      }
+
       const retBadge = inv.returned
         ? '<span class="badge-pill badge-returned">مُرتجعة / Returned</span>'
         : '';
@@ -2843,6 +2964,58 @@
       `;
     }
 
+    function renderTopMovingItems() {
+      const tbody = document.getElementById('top-moving-items-tbody');
+      if (!tbody) return;
+
+      const map = new Map();
+      invoices.filter(inv => !inv.returned).forEach(inv => {
+        (inv.items || []).forEach(item => {
+          const key = String(item.id || item.name);
+          const qty = Number(item.qty) || 0;
+          const price = Number(item.price) || 0;
+          const cost = Number(item.cost) || 0;
+          const revenue = qty * price;
+          const profit = qty * (price - cost);
+
+          if (!map.has(key)) {
+            map.set(key, {
+              name: item.name,
+              category: item.category || detectCategoryFromName(item.name),
+              soldQty: 0,
+              billCount: 0,
+              revenue: 0,
+              profit: 0
+            });
+          }
+          const entry = map.get(key);
+          entry.soldQty += qty;
+          entry.billCount += 1;
+          entry.revenue += revenue;
+          entry.profit += profit;
+        });
+      });
+
+      const ranked = Array.from(map.values()).sort((a, b) => b.soldQty - a.soldQty || b.revenue - a.revenue);
+
+      if (ranked.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:16px;">لا توجد مبيعات كافية لحساب المواد الأكثر حركة بعد.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = ranked.map((r, i) => `
+        <tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="badge-pill badge-cat">${r.category}</span></td>
+          <td><strong style="color:var(--primary-dark);">${r.soldQty}</strong></td>
+          <td>${r.billCount}</td>
+          <td><strong style="color:var(--primary);">${formatMoney(r.revenue)}</strong></td>
+          <td style="color:var(--success); font-weight:700;">${formatMoney(r.profit)}</td>
+        </tr>
+      `).join('');
+    }
+
     function renderReports() {
       const todayISO = getTodayISO();
       document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('ar-IQ');
@@ -2854,8 +3027,16 @@
 
       const todayActive = todayEntries.filter(e => !e.inv.returned);
       const todaySales = todayActive.reduce((s, e) => s + e.inv.total, 0);
-      const todayCash = todayActive.filter(e => e.inv.paymentType !== 'debt').reduce((s, e) => s + e.inv.total, 0);
-      const todayDebt = todayActive.filter(e => e.inv.paymentType === 'debt').reduce((s, e) => s + e.inv.total, 0);
+      const todayCash = todayActive.reduce((s, e) => {
+        if (e.inv.paymentType === 'debt') return s;
+        if (e.inv.paymentType === 'split') return s + (Number(e.inv.cashPart) || 0);
+        return s + e.inv.total;
+      }, 0);
+      const todayDebt = todayActive.reduce((s, e) => {
+        if (e.inv.paymentType === 'debt') return s + e.inv.total;
+        if (e.inv.paymentType === 'split') return s + (Number(e.inv.creditPart) || 0);
+        return s;
+      }, 0);
       const totalProfit = activeInvoices.reduce((s, inv) => s + inv.profit, 0);
 
       document.getElementById('stat-today-sales').textContent = formatMoney(todaySales);
@@ -2870,6 +3051,8 @@
       } else {
         todayListEl.innerHTML = todayEntries.map(e => renderInvoiceCard(e.inv, e.idx)).join('');
       }
+
+      renderTopMovingItems();
 
       const list = document.getElementById('invoices-list');
       if (invoices.length === 0) {
